@@ -8019,7 +8019,7 @@ function addMics() {
 /* ---- page tips ---- */
 const PAGE_TIPS = {
   friends:'Your Minty number is at the top. Add friends by their Minty number or username: it works for any school and any country.',
-  mmail:'Minty Mail only goes between Minty users. Pick people from Contacts or type their Minty number.',
+  mmail:'Minty Mail only goes between Minty users. Pick people from Contacts, or type their Minty number or Minty Mail address (name@minty.com). Change your own address in Settings > My Minty ID.',
   notifs:'Everything new in one place: Minty Mail, school reminders and official Minty news. Tap one to open it.',
   meet:'Make a meet, send the code to a friend, and do your homework at the same time. Rikkie checks every message.',
   lab:'Three study methods that scientists say work best. Try one a day: each takes about 5 minutes.',
@@ -8165,7 +8165,7 @@ Tip: select words anywhere in Minty and tap **🌍 Translate**.`],
   ['reading', '📚', 'Reading Log', 'reading', `Log the books you read and set a goal for the school year.`],
   ['wellbeing', '💚', 'Wellbeing', 'wellbeing', `Check in with how you feel. If something is worrying you, talk to a parent, teacher or school counsellor.`],
   ['friends', '📇', 'Contacts', 'friends', `Contacts replaced the Friend Book (everyone you had is still there). At the top you see **your Minty number** (like +123 000 00 000 00) and Copy. Tap **Add contact**, type a friend's Minty number or exact username, check it is the right person, give them a name only you see, and Add. It works for Minty users in any school or country, and adding someone never sends them a message. You can also add someone without Minty (name, email, birthday). Tap a contact to rename, add a birthday, copy their number, open Minty Meet, write Minty Mail or Remove. Birthdays show on the calendar and in Notifications. The search box finds contacts by name, number or username.`],
-  ['mmail', '✉️', 'Minty Mail', 'mmail', `Minty Mail is mail inside Minty only, between Minty users anywhere in the world. It is not a Gmail or Outlook address. **Compose**: add people from Contacts or type a Minty number or username (up to 5), write a subject and message, then Send. Sent mail is in **Sent**, mail to you is in **Inbox** with a dot and a number when unread. Open a mail to see the whole conversation, **Reply**, **Archive** (and Move to Inbox) or delete your copy. The search box looks through names, subjects and messages. Tap a person's name to add them to contacts or **Block** them (you stop seeing their mail and they cannot write to you). To email a teacher with Gmail, use **Email a teacher (Gmail)** in Minty Mail: it opens the old Mail page where Minty can check spelling.`],
+  ['mmail', '✉️', 'Minty Mail', 'mmail', `Minty Mail is mail inside Minty only, between Minty users anywhere in the world. It is not a Gmail or Outlook address. Everyone has a **Minty Mail address** like name@minty.com: see it and change it in Settings > My Minty ID (Change, or Choose your Minty Mail address). **Compose**: add people from Contacts or type a Minty number or a Minty Mail address like name@minty.com (up to 5), write a subject and message, then Send. Sent mail is in **Sent**, mail to you is in **Inbox** with a dot and a number when unread. Open a mail to see the whole conversation, **Reply**, **Archive** (and Move to Inbox) or delete your copy. The search box looks through names, subjects and messages. Tap a person's name to add them to contacts or **Block** them (you stop seeing their mail and they cannot write to you). To email a teacher with Gmail, use **Email a teacher (Gmail)** in Minty Mail: it opens the old Mail page where Minty can check spelling.`],
   ['notifs', '🔔', 'Notifications', 'notifs', `The 🔔 bell (top bar on phones, Notifications in the menu) shows how many new things there are. Notifications has: new Minty Mail and replies, homework due today or tomorrow, calendar events tomorrow, contacts' birthdays, holiday mode, and **official Minty announcements** (new versions, new features, bug fixes, maintenance), marked with a green Official Minty badge. Filters: All, Unread, Mail, Minty news, School. Tap one to open it, tap ✓ to mark it read, or **Mark all as read**. They are saved, so they are still there after signing out or going offline.`],
   ['settings2', '🆔', 'Minty number, rating and feedback', 'settings', `**My Minty ID** in Settings shows your Minty number and username. It is the same number as Minty Chat: if you already use Minty Chat, open "Already use Minty Chat?" and type your Minty Chat number and PIN to use one number everywhere. **Rate Minty**: tap 1 to 5 stars, write a review if you like, and Post. Reviews are public with your Minty name, and you can update or delete yours. **Send feedback to the Minty developer**: pick Bug report, Feature request, Improvement idea, General feedback or Other, write a subject and what happened, add a screenshot if you want, and Send. Only the Minty developer can read feedback.`],
   ['mail', '✉️', 'Email a teacher (Gmail)', 'mail', `Open it from Minty Mail. Write emails to teachers. Minty can check your spelling and make your email polite before you send it.`],
@@ -13438,6 +13438,7 @@ const MH_ANN_KINDS = [['release', '🚀', 'New release'], ['feature', '✨', 'Ne
 
 const mhFmt = d => d ? `+${MH_PREFIX} ${d.slice(0, 3)} ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)}` : '';
 const mhDigits = s => String(s || '').replace(/\D/g, '').replace(new RegExp('^' + MH_PREFIX + '(?=\\d{10}$)'), '');
+const mhAddr = u => u ? String(u).toLowerCase() + '@minty.com' : '';
 const mhUKey = u => String(u || '').toLowerCase().replace(/\./g, ',');
 const mhTS = () => firebase.database.ServerValue.TIMESTAMP;
 function mhAgo(ts) {
@@ -13459,7 +13460,7 @@ function mhWhyOff() {
 }
 function mhOffHTML(retry = true) {
   const acct = !AIX.inClaude && SYNC.mode !== 'fb';
-  return `<div class="banner small mh-off">${MH.st === 'busy' ? `<i class='bx bx-loader-alt bx-spin'></i>` : '🌐'} <span>${esc(mhWhyOff())}</span>${acct ? `<button class="sm" onclick="acctBox(true)">${tx('Create a Minty account')}</button>` : retry && !AIX.inClaude && MH.st !== 'busy' ? `<button class="sm ghost" onclick="mhStart(true)"><i class='bx bx-refresh'></i> ${tx('Try again')}</button>` : ''}</div>`;
+  return `<div class="banner small mh-off">${MH.st === 'busy' ? `<i class='bx bx-loader-alt bx-spin'></i>` : '🌐'} <span>${esc(mhWhyOff())}</span>${acct ? `<button class="sm" onclick="acctBox(true)">${tx('Create a Minty account')}</button>` : retry && !AIX.inClaude && MH.st !== 'busy' && MH.st !== 'rules' ? `<button class="sm ghost" onclick="mhStart(true)"><i class='bx bx-refresh'></i> ${tx('Try again')}</button>` : ''}</div>`;
 }
 
 /* ---------- offline copy, so mail and notifications still show without internet ---------- */
@@ -13502,13 +13503,14 @@ async function mhClaimNumber(me) {
   }
   throw new Error(tx('Could not get a Minty number, try again.'));
 }
+function mhWantUser() { const a = D.mid && D.mid.addr; return String(a && /^[a-z0-9._-]{3,24}$/.test(a) ? a : SYNC.acct.user).toLowerCase(); }
 function mhMyName() { const n = String(D.name || '').trim(); return (n && n !== 'Student' ? n : (SYNC.acct && SYNC.acct.user) || 'Minty friend').slice(0, 40); }
 async function mhIdentity(u) {
   const me = u.uid, [mid, mem] = await Promise.all([mhGet('mid/' + me), mhGet('members/' + me).catch(() => null)]);
   let number = (mid && mid.number) || (mem && mem.number) || null;
   if (number) { const owner = await mhGet('numbers/' + number); if (owner && owner !== me) number = null; else if (!owner) { const r = await mhRef('numbers/' + number).transaction(c => (c === null || c === me) ? me : undefined); if (!r.committed) number = null; } }
   if (!number) number = await mhClaimNumber(me);
-  const chat = !!(mem && mem.name), name = chat ? String(mem.name).slice(0, 40) : mhMyName(), user = SYNC.acct.user;
+  const chat = !!(mem && mem.name), name = chat ? String(mem.name).slice(0, 40) : mhMyName(), user = mhWantUser();
   const rec = { name, number, user, emoji:chat && mem.emoji ? String(mem.emoji).slice(0, 8) : '🌿', colour:chat && mem.colour ? String(mem.colour).slice(0, 12) : '#34d399', chat };
   if (!mid || ['name', 'number', 'user', 'emoji', 'colour', 'chat'].some(k => mid[k] !== rec[k])) await mhRef('mid/' + me).set({ ...rec, at:(mid && mid.at) || mhTS() });
   if (chat && mem.number !== number) await mhRef('members/' + me + '/number').set(number).catch(() => {});
@@ -13518,7 +13520,7 @@ async function mhIdentity(u) {
   D.mid = { ...(D.mid || {}), uid:me, number }; save();
 }
 async function mhStart(manual) {
-  if (MH.p) return MH.p;
+  if (MH.p) return MH.p.catch(() => null);
   if (AIX.inClaude || SYNC.mode !== 'fb' || !SYNC.acct) { MH.st = 'off'; mhPaint(); return null; }
   if (!MH.uid) mhCacheLoad();
   MH.st = 'busy'; MH.err = ''; mhPaint();
@@ -13531,8 +13533,13 @@ async function mhStart(manual) {
     contactsMigrate();
     return MH.me;
   })();
-  MH.p.catch(e => { console.warn('Minty hub', e); MH.p = null; MH.st = 'err'; MH.err = e.message === 'NOACCT' ? '' : (e.message || String(e)); mhPaint(); if (manual) toast('⚠️ ' + MH.err, 5000); });
-  return MH.p;
+  MH.p.catch(e => {
+    console.warn('Minty hub', e); MH.p = null; MH.st = 'err'; MH.err = e.message === 'NOACCT' ? '' : (e.message || String(e));
+    /* signed in, but the database does not know the new Minty places yet: the new rules have to be published first */
+    try { const cu = FBS.app && FBS.app.auth().currentUser; if (mhDenied(e) && cu && !cu.isAnonymous) { MH.st = 'rules'; MH.uid = cu.uid; MH.err = tx('Minty Mail, Contacts search, ratings and feedback switch on once the new Minty database rules are published in Firebase. The Minty developer does this from Settings > My Minty ID.'); } } catch(x) {}
+    mhPaint(); if (manual) toast('⚠️ ' + MH.err, 6000);
+  });
+  return MH.p.catch(() => null);
 }
 function mhStop() { MH.offs.forEach(f => { try { f(); } catch(e) {} }); MH.offs = []; Object.assign(MH, { st:'off', p:null, uid:null, me:null, creator:null, mail:{}, notes:{}, ann:{}, rev:{}, fb:{}, blocks:{} }); document.body.classList.remove('mh-creator'); mhPaint(); }
 function mhOn(path, ev, fn, q) { const r = q || mhRef(path); const h = r.on(ev, fn, e => console.warn(path, e)); MH.offs.push(() => r.off(ev, h)); }
@@ -13605,7 +13612,7 @@ async function mhFind(q) {
   q = String(q || '').trim(); if (!q) throw new Error(tx('Type a Minty number or a username.'));
   const d = mhDigits(q); let id = null, how = '';
   if (d.length === 10 && /^[+\d\s()-]+$/.test(q)) { id = await mhGet('numbers/' + d); how = 'number'; }
-  else { const k = q.toLowerCase().replace(/^@/, ''); if (!/^[a-z0-9._-]{3,24}$/.test(k)) throw new Error(tx('Type the whole Minty number, like +123 000 00 000 00, or an exact username.')); id = await mhGet('muser/' + mhUKey(k)); how = 'user'; }
+  else { const k = q.toLowerCase().replace(/^@/, '').replace(/@minty(\.com)?$/, ''); if (!/^[a-z0-9._-]{3,24}$/.test(k)) throw new Error(tx('Type the whole Minty number, like +123 000 00 000 00, or a Minty Mail address like name@minty.com.')); id = await mhGet('muser/' + mhUKey(k)); how = 'user'; }
   if (!id) throw new Error(how === 'number' ? tx('No one has that Minty number. Check it with your friend.') : tx('No Minty user with that username.'));
   const p = await mhPerson(id, true);
   if (!p) throw new Error(tx('That Minty account no longer exists.'));
@@ -13639,7 +13646,7 @@ R.friends = () => {
   const me = MH.me;
   $('#p-friends').innerHTML = `
     <div class="page-head"><h2 class="page-title"><i class='bx bx-book-contact'></i>${tx('Contacts')}</h2><span class="spacer"></span><button onclick="contactNew()"><i class='bx bx-user-plus'></i> ${tx('Add contact')}</button></div>
-    ${mhOnline() && me ? `<div class="card mh-mynum"><div class="row">${mhAv(me, 46)}<div class="grow"><small class="muted">${tx('Your Minty number')}</small><b class="mh-num no-tr">${mhFmt(me.number)}</b>${me.user ? `<small class="muted no-tr">@${esc(me.user)}</small>` : ''}</div><button class="ghost sm" onclick="mhCopy('${me.number}')"><i class='bx bx-copy'></i> ${tx('Copy')}</button></div><p class="tiny muted mt">${tx('Give your Minty number to friends anywhere in the world so they can add you. Adding someone never sends them a message.')}</p></div>` : mhOffHTML()}
+    ${mhOnline() && me ? `<div class="card mh-mynum"><div class="row">${mhAv(me, 46)}<div class="grow"><small class="muted">${tx('Your Minty number')}</small><b class="mh-num no-tr">${mhFmt(me.number)}</b>${me.user ? `<small class="no-tr">✉️ ${tx('Minty Mail')}: <b>${esc(mhAddr(me.user))}</b></small>` : ''}</div><button class="ghost sm" onclick="mhCopy('${me.number}')"><i class='bx bx-copy'></i> ${tx('Copy')}</button></div><p class="tiny muted mt">${tx('Give your Minty number to friends anywhere in the world so they can add you. Adding someone never sends them a message.')}</p></div>` : mhOffHTML()}
     <div class="mh-search"><i class='bx bx-search'></i><input id="ct-q" placeholder="${tx('Search contacts')}" value="${esc(ui.ct.q)}" oninput="ui.ct.q=this.value; contactsListPaint()"></div>
     <div class="list" id="ct-list"></div>`;
   contactsListPaint();
@@ -13658,11 +13665,12 @@ function contactsListPaint() {
       ${f.mid ? `<button class="icon" title="${tx('Write Minty Mail')}" onclick="event.stopPropagation(); mmCompose({ to:['${f.mid}'] })"><i class='bx bx-envelope'></i></button><button class="icon" title="${tx('Minty Meet')}" onclick="event.stopPropagation(); nav('meet')"><i class='bx bx-video'></i></button>` : ''}
     </div>`; }).join('') || `<div class="card empty"><span class="big">📇</span>${q ? tx('No contact matches that.') : tx('No contacts yet. Tap Add contact and type a friend\'s Minty number.')}</div>`;
 }
+function mhCopyText(v) { (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast('📋 ' + tx('Copied'))).catch(() => toast(v, 6000)); }
 function mhCopy(num) { const v = mhFmt(num); (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast('📋 ' + tx('Copied'))).catch(() => toast(v, 6000)); }
 function contactNew() {
   modal(`<h3>➕ ${tx('Add contact')}</h3>
     <div class="mh-tabs"><button class="on" id="cn-t1" onclick="contactNewTab(1)">🌿 ${tx('Minty user')}</button><button id="cn-t2" onclick="contactNewTab(2)">📒 ${tx('Someone without Minty')}</button></div>
-    <div id="cn-1">${mhOnline() ? `<label class="lbl">${tx('Minty number or username')}</label><div class="row nowrap"><input id="cn-q" placeholder="+123 000 00 000 00" autocomplete="off" autofocus onkeydown="if(event.key==='Enter') contactFind()"><button id="cn-go" onclick="contactFind()"><i class='bx bx-search'></i></button></div>
+    <div id="cn-1">${mhOnline() ? `<label class="lbl">${tx('Minty number or Minty Mail address')}</label><div class="row nowrap"><input id="cn-q" placeholder="+123 000 00 000 00 or name@minty.com" autocomplete="off" autofocus onkeydown="if(event.key==='Enter') contactFind()"><button id="cn-go" onclick="contactFind()"><i class='bx bx-search'></i></button></div>
       <p class="tiny muted">${tx('Works for friends in any school or country. Adding someone does not send them anything.')}</p><div id="cn-res"></div>` : mhOffHTML()}</div>
     <div id="cn-2" class="hidden"><label class="lbl">${tx('Name')}</label><input id="cn-n" maxlength="40"><label class="lbl">${tx('Email (optional)')}</label><input id="cn-e" maxlength="80" inputmode="email"><label class="lbl">${tx('Birthday (optional)')}</label><input id="cn-b" type="date">
       <div class="row mt"><span class="spacer"></span><button onclick="contactPlain()"><i class='bx bx-plus'></i> ${tx('Add')}</button></div></div>
@@ -13674,7 +13682,7 @@ async function contactFind() {
   try {
     const p = await mhFind($('#cn-q').value); MH._found = p;
     const mine = p.uid === MH.uid, have = mhContactOf(p.uid);
-    res.innerHTML = `<div class="mh-person">${mhAv(p, 52)}<div class="grow"><b class="no-tr">${esc(p.name)}</b><small class="no-tr">${mhFmt(p.number)}${p.user ? ' · @' + esc(p.user) : ''}</small><small>${p.chat ? '💬 ' + tx('Minty Chat') : '🌿 ' + tx('Minty School Buddy')}${p.at ? ' · ' + tx('on Minty since {d}', { d:mhAgo(p.at) }) : ''}</small></div></div>
+    res.innerHTML = `<div class="mh-person">${mhAv(p, 52)}<div class="grow"><b class="no-tr">${esc(p.name)}</b><small class="no-tr">${mhFmt(p.number)}${p.user ? ' · ' + esc(mhAddr(p.user)) : ''}</small><small>${p.chat ? '💬 ' + tx('Minty Chat') : '🌿 ' + tx('Minty School Buddy')}${p.at ? ' · ' + tx('on Minty since {d}', { d:mhAgo(p.at) }) : ''}</small></div></div>
       ${mine ? `<p class="small">${tx('That is you!')}</p>` : have ? `<p class="small">${tx('{n} is already in your contacts.', { n:esc(have.name) })}</p>` : `<label class="lbl">${tx('Name in my contacts (only you see it)')}</label><input id="cn-as" maxlength="40" value="${esc(p.name)}"><div class="row mt"><span class="spacer"></span><button onclick="contactFoundAdd()"><i class='bx bx-user-plus'></i> ${tx('Add to contacts')}</button></div>`}`;
   } catch(e) { res.innerHTML = `<p class="small" style="color:var(--danger)">${esc(e.message || e)}</p>`; }
   btn.disabled = false;
@@ -13719,7 +13727,7 @@ R.mmail = () => {
         <button class="mm-new" onclick="mmCompose()"><i class='bx bx-edit'></i> ${tx('Compose')}</button>
         ${boxes.map(([b, ic, lb]) => `<button class="mm-box ${M.box === b && !M.compose ? 'on' : ''}" data-b="${b}" onclick="ui.mm.box='${b}'; ui.mm.open=null; ui.mm.compose=null; R.mmail()"><i class='bx ${ic}'></i>${tx(lb)}${b === 'in' && n ? `<span class="count">${n}</span>` : ''}</button>`).join('')}
         <button class="mm-box" onclick="nav('mail')"><i class='bx bx-mail-send'></i>${tx('Email a teacher')}</button>
-        <p class="tiny muted mm-note">🔒 ${tx('Minty Mail only works between Minty users, anywhere in the world. It is not a Gmail or Outlook address.')}</p>
+        <p class="tiny muted mm-note">🔒 ${tx('Minty Mail addresses (name@minty.com) only work inside Minty, between Minty users anywhere in the world. Mail from Gmail or Outlook cannot reach them.')}</p>
       </aside>
       <section class="mm-main card" id="mm-main"></section>
     </div>`;
@@ -13791,7 +13799,7 @@ function mmComposerPaint(el) {
   el.innerHTML = `<div class="mm-bar"><button class="ghost sm" onclick="mmDiscard()"><i class='bx bx-arrow-back'></i> ${tx('Back')}</button><span class="spacer"></span><b>${C.conv ? tx('Reply') : tx('New Minty Mail')}</b></div>
     <div class="mm-comp">
       <label class="lbl">${tx('To')}</label>
-      <div class="mm-to" onclick="$('#mm-to-in') && $('#mm-to-in').focus()"><span id="mm-chips"></span><input id="mm-to-in" list="mm-ct" placeholder="${C.to.length ? '' : tx('Contact name, Minty number or username')}" autocomplete="off" onkeydown="if(event.key==='Enter'||event.key===','){event.preventDefault(); mmAddTo(this.value)}" onchange="mmAddTo(this.value)"></div>
+      <div class="mm-to" onclick="$('#mm-to-in') && $('#mm-to-in').focus()"><span id="mm-chips"></span><input id="mm-to-in" list="mm-ct" placeholder="${C.to.length ? '' : tx('Contact, Minty number or name@minty.com')}" autocomplete="off" onkeydown="if(event.key==='Enter'||event.key===','){event.preventDefault(); mmAddTo(this.value)}" onchange="mmAddTo(this.value)"></div>
       <datalist id="mm-ct">${contacts.map(f => `<option value="${esc(f.name)}">${mhFmt(f.num)}</option>`).join('')}</datalist>
       ${contacts.length ? `<div class="mm-pick">${contacts.slice(0, 12).map(f => `<button class="chip" onclick="mmAddTo('${f.mid}', true)">${esc(f.name)}</button>`).join('')}</div>` : `<p class="tiny muted">${tx('Tip: add people in Contacts, then pick them here.')}</p>`}
       <p class="small" id="mm-to-err" style="color:var(--danger)"></p>
@@ -13801,7 +13809,7 @@ function mmComposerPaint(el) {
     </div>`;
   mmChips();
 }
-function mmChips() { const el = $('#mm-chips'); if (!el) return; el.innerHTML = ui.mm.compose.to.map(t => `<span class="mm-chip no-tr">${esc(mhName(t))}${MH.people[t] && MH.people[t].number ? ` <small>${mhFmt(MH.people[t].number)}</small>` : ''}<button onclick="event.stopPropagation(); ui.mm.compose.to=ui.mm.compose.to.filter(x=>x!=='${t}'); mmChips()">×</button></span>`).join(''); const i = $('#mm-to-in'); if (i) i.placeholder = ui.mm.compose.to.length ? '' : tx('Contact name, Minty number or username'); }
+function mmChips() { const el = $('#mm-chips'); if (!el) return; el.innerHTML = ui.mm.compose.to.map(t => `<span class="mm-chip no-tr">${esc(mhName(t))}${MH.people[t] && MH.people[t].number ? ` <small>${mhFmt(MH.people[t].number)}</small>` : ''}<button onclick="event.stopPropagation(); ui.mm.compose.to=ui.mm.compose.to.filter(x=>x!=='${t}'); mmChips()">×</button></span>`).join(''); const i = $('#mm-to-in'); if (i) i.placeholder = ui.mm.compose.to.length ? '' : tx('Contact, Minty number or name@minty.com'); }
 async function mmAddTo(v, isUid) {
   const C = ui.mm.compose, inp = $('#mm-to-in'), err = $('#mm-to-err'); v = String(v || '').trim(); if (!v) return; if (err) err.textContent = '';
   try {
@@ -13965,14 +13973,40 @@ function devAnnDel(id) { confirmBox(tx('Delete this announcement for everyone?')
 function midCardHTML() {
   const me = MH.me;
   return `<div class="card" id="mid-card"><h3><i class='bx bx-id-card'></i>${tx('My Minty ID')}</h3>
-    ${mhOnline() && me ? `<div class="row">${mhAv(me, 52)}<div class="grow"><small class="muted">${tx('Minty number')}</small><b class="mh-num no-tr">${mhFmt(me.number)}</b><small class="muted no-tr">${esc(me.name)}${me.user ? ' · @' + esc(me.user) : ''}${me.chat ? ' · 💬 ' + tx('connected to Minty Chat') : ''}</small></div><button class="ghost sm" onclick="mhCopy('${me.number}')"><i class='bx bx-copy'></i> ${tx('Copy')}</button></div>
+    ${mhOnline() && me ? `<div class="row">${mhAv(me, 52)}<div class="grow"><small class="muted">${tx('Minty number')}</small><b class="mh-num no-tr">${mhFmt(me.number)}</b><small class="muted no-tr">${esc(me.name)}${me.chat ? ' · 💬 ' + tx('connected to Minty Chat') : ''}</small>${me.user ? `<small class="no-tr">✉️ ${tx('Minty Mail address')}: <b>${esc(mhAddr(me.user))}</b> <button class="linkish" onclick="mhCopyText('${esc(mhAddr(me.user))}')">${tx('Copy')}</button> · <button class="linkish" onclick="mhAddrEdit()">${tx('Change')}</button></small>` : `<small>✉️ <button class="linkish" onclick="mhAddrEdit()"><b>${tx('Choose your Minty Mail address')}</b></button></small>`}</div><button class="ghost sm" onclick="mhCopy('${me.number}')"><i class='bx bx-copy'></i> ${tx('Copy')}</button></div>
       <p class="tiny muted mt">${tx('One Minty number for Minty School Buddy and Minty Chat. Friends find you with it in Contacts and Minty Mail.')}</p>
       ${me.chat ? '' : `<details class="mt"><summary class="small"><b>💬 ${tx('Already use Minty Chat? Use the same number here')}</b></summary>
         <p class="small muted mt">${tx('Type your Minty Chat number and PIN (set the PIN in Minty Chat Settings first). Your contacts move with you.')}</p>
         <div class="form-grid"><input id="mc-num" placeholder="+123 000 00 000 00" inputmode="numeric" autocomplete="off"><input id="mc-pin" type="password" inputmode="numeric" placeholder="${tx('Minty Chat PIN')}" autocomplete="off"></div>
         <p class="small" id="mc-err" style="color:var(--danger)"></p><div class="row"><span class="spacer"></span><button onclick="midConnectChat(this)"><i class='bx bx-link'></i> ${tx('Connect')}</button></div></details>`}
       <p class="tiny mt"><button class="linkish" onclick="devSetup()">${tx('Are you the Minty developer?')}</button></p>`
-    : mhOffHTML()}</div>`;
+    : MH.st === 'rules' ? `${mhOffHTML()}<p class="tiny mt"><button class="linkish" onclick="devSetup()">${tx('Are you the Minty developer?')}</button></p>` : mhOffHTML()}</div>`;
+}
+function mhAddrEdit() {
+  if (!mhOnline() || !MH.me) return toast(mhWhyOff());
+  const cur = MH.me.user || '';
+  modal(`<h3>✉️ ${tx('Your Minty Mail address')}</h3>
+    <p class="small muted">${tx('Anyone on Minty can write to you at this address. 3 to 24 letters, numbers, dots, dashes or _.')}</p>
+    <div class="row"><input id="ma-new" maxlength="24" value="${esc(cur)}" autocomplete="off" oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9._-]/g,'')" class="grow no-tr"><b class="no-tr">@minty.com</b></div>
+    <p class="small" id="ma-err" style="color:var(--danger)"></p>
+    <div class="row mt"><span class="spacer"></span><button class="ghost" onclick="closeModal()">${tx('Cancel')}</button><button id="ma-go" onclick="mhAddrSave()">${tx('Save')}</button></div>`);
+}
+async function mhAddrSave() {
+  const v = $('#ma-new').value.trim().toLowerCase(), err = $('#ma-err'), btn = $('#ma-go'), me = MH.uid; err.textContent = '';
+  if (!/^[a-z0-9._-]{3,24}$/.test(v) || /^[._-]|[._-]$|\.\./.test(v)) { err.textContent = tx('3 to 24 letters, numbers, dots, dashes or _. It cannot start or end with a dot.'); return; }
+  if (v === MH.me.user) return closeModal();
+  btn.disabled = true;
+  try {
+    const owner = await mhGet('muser/' + mhUKey(v));
+    if (owner && owner !== me) throw new Error(tx('Someone already has that address. Try another one.'));
+    if (!owner) await mhRef('muser/' + mhUKey(v)).set(me);
+    const old = MH.me.user;
+    await mhRef('mid/' + me + '/user').set(v);
+    if (old && old !== v && (await mhGet('muser/' + mhUKey(old)).catch(() => null)) === me) await mhRef('muser/' + mhUKey(old)).remove().catch(() => {});
+    D.mid = { ...(D.mid || {}), addr:v }; save(); syncNow();
+    MH.me = { ...MH.me, user:v }; if (MH.people[me]) MH.people[me].user = v; mhCacheSave();
+    closeModal(); toast('✉️ ' + tx('Your Minty Mail address is now {a}', { a:mhAddr(v) })); if (ui.page === 'settings') R.settings();
+  } catch(e) { btn.disabled = false; err.textContent = mhDenied(e) ? tx('Someone already has that address. Try another one.') : (e.message || String(e)); }
 }
 async function midConnectChat(btn) {
   const err = $('#mc-err'), d = mhDigits($('#mc-num').value), pin = $('#mc-pin').value.trim(); err.textContent = '';
@@ -13983,6 +14017,8 @@ async function midConnectChat(btn) {
     const email = await mhGet('logins/n' + d);
     if (!email) throw new Error(tx('No PIN has been set for that number. Set one in Minty Chat Settings first.'));
     const old = MH.uid, oldMail = MH.mail, oldNotes = MH.notes, auth = FBS.app.auth();
+    /* let the Minty Chat identity take over this Minty Mail address */
+    if (old && MH.me && MH.me.user) { const k = 'muser/' + mhUKey(MH.me.user); if ((await mhGet(k).catch(() => null)) === old) await mhRef(k).remove().catch(() => {}); }
     const cred = await auth.signInWithEmailAndPassword(email, 'minty-' + pin).catch(e => { throw new Error(/wrong-password|invalid-credential|invalid-login/i.test(e.code || e.message) ? tx('That PIN is not right.') : e.message); });
     const nu = cred.user.uid;
     if (nu !== old) {
@@ -13997,7 +14033,7 @@ async function midConnectChat(btn) {
   } catch(e) { err.textContent = e.message || String(e); btn.disabled = false; try { mhStop(); mhStart(); } catch(x) {} }
 }
 function devSetup() {
-  if (!mhOnline()) return toast(mhWhyOff());
+  if (!MH.uid || !(MH.st === 'on' || MH.st === 'rules')) return toast(mhWhyOff());
   const rules = MH_RULES.split('__CREATOR_UID__').join(MH.uid);
   window.__mhRules = rules;
   modal(`<h3>🛠️ ${tx('Minty developer setup')}</h3>
@@ -14010,7 +14046,7 @@ function devSetup() {
 }
 function devClaim(btn) {
   btn.disabled = true;
-  mhRef('mconf/creator').set(MH.uid).then(() => { MH.creator = MH.uid; mhCreatorCheck(); closeModal(); toast('🛠️ ' + tx('You are the Minty developer. Developer is in the menu.')); })
+  mhRef('mconf/creator').set(MH.uid).then(() => { MH.creator = MH.uid; if (MH.st !== 'on') { MH.p = null; mhStart().then(() => { MH.creator = MH.uid; mhCreatorCheck(); if (ui.page === 'settings') R.settings(); }); } mhCreatorCheck(); closeModal(); toast('🛠️ ' + tx('You are the Minty developer. Developer is in the menu.')); })
     .catch(e => { btn.disabled = false; $('#ds-err').textContent = mhDenied(e) ? tx('The new rules are not live yet, or they have a different Minty ID code. Check step 3.') : e.message; });
 }
 function fbCardHTML() {
