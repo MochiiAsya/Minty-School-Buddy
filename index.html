@@ -2364,7 +2364,7 @@ const I18N_ROWS = [
 ['Rikkie','Rikkie','Rikkie'],['Notes','Notes','Notlar'],['Flashcards','Cartes mémoire','Bilgi Kartları'],['Focus Timer','Minuteur','Odak Sayacı'],['Calculator','Calculatrice','Hesap Makinesi'],['Grades','Notes scolaires','Notlarım'],
 ['Reading Log','Carnet de lecture','Okuma Günlüğü'],['Wellbeing','Bien-être','İyi Oluş'],['Friend Book','Mes amis','Arkadaşlarım'],['Mail','Courrier','Posta'],['Avatar Studio','Studio Avatar','Avatar Stüdyosu'],['Settings','Réglages','Ayarlar'],
 ['Classes','Cours','Dersler'],['More','Plus','Daha fazla'],['Lock','Verrouiller','Kilitle'],['Menu','Menu','Menü'],['Quick add','Ajout rapide','Hızlı ekle'],
-['Minty School Buddy','Minty School Buddy','Minty Okul Arkadaşı'],['Vault Access','Accès au coffre','Kasa Girişi'],['Choose your own passcode in Settings first.','Choisis d\'abord ton propre code dans Réglages.','Önce Ayarlar\'da kendi şifreni seç.'],['No passcode: Minty opens without a lock.','Pas de code : Minty s\'ouvre sans verrou.','Şifre yok: Minty kilitsiz açılır.'],['Choose a passcode','Choisis un code','Bir şifre seç'],['IB MYP levels 1 to 8','IB PEI niveaux 1 à 8','IB MYP seviyeleri 1-8'],['IB DP grades 1 to 7','IB DP notes 1 à 7','IB DP notları 1-7'],['Enter passcode','Code secret','Şifreyi gir'],['Unlock','Déverrouiller','Kilidi aç'],['Incorrect passcode. Try again!','Code incorrect. Réessaie !','Yanlış şifre. Tekrar dene!'],
+['Minty School Buddy','Minty School Buddy','Minty Okul Arkadaşı'],['Vault Access','Accès au coffre','Kasa Girişi'],['Add from a report card (PDF or photo)','Ajouter depuis un bulletin (PDF ou photo)','Karneden ekle (PDF veya fotoğraf)'],['Add grades from a report card','Ajouter des notes depuis un bulletin','Karneden not ekle'],['Read my grades','Lire mes notes','Notlarımı oku'],['Check your grades','Vérifie tes notes','Notlarını kontrol et'],['{n} grades added','{n} notes ajoutées','{n} not eklendi'],['Choose a PDF or photo','Choisis un PDF ou une photo','Bir PDF veya fotoğraf seç'],['You already have this one.','Tu l\'as déjà.','Bu zaten var.'],['Pick a subject for every ticked grade.','Choisis une matière pour chaque note cochée.','İşaretli her not için bir ders seç.'],['Choose your own passcode in Settings first.','Choisis d\'abord ton propre code dans Réglages.','Önce Ayarlar\'da kendi şifreni seç.'],['No passcode: Minty opens without a lock.','Pas de code : Minty s\'ouvre sans verrou.','Şifre yok: Minty kilitsiz açılır.'],['Choose a passcode','Choisis un code','Bir şifre seç'],['IB MYP levels 1 to 8','IB PEI niveaux 1 à 8','IB MYP seviyeleri 1-8'],['IB DP grades 1 to 7','IB DP notes 1 à 7','IB DP notları 1-7'],['Enter passcode','Code secret','Şifreyi gir'],['Unlock','Déverrouiller','Kilidi aç'],['Incorrect passcode. Try again!','Code incorrect. Réessaie !','Yanlış şifre. Tekrar dene!'],
 ['Lv {n}','Niv. {n}','Sv. {n}'],['Level {n}','Niveau {n}','Seviye {n}'],['{a} / {b} XP to next level','{a} / {b} XP avant le niveau suivant','Sonraki seviyeye {a} / {b} XP'],['{n} day streak','série de {n} jours','{n} günlük seri'],
 ['{a} XP to Level {b}','{a} XP avant le niveau {b}','Seviye {b} için {a} XP'],
 ['Seedling','Graine','Fide'],['Sprout','Pousse','Filiz'],['Leaf','Feuille','Yaprak'],['Mint Explorer','Exploratrice Menthe','Nane Kaşifi'],['Mint Scholar','Savante Menthe','Nane Bilgini'],['Study Star','Star des études','Ders Yıldızı'],['Brain Champ','Championne du cerveau','Beyin Şampiyonu'],['Mint Master','Maître Menthe','Nane Ustası'],['Legend','Légende','Efsane'],['Mythic Mint','Menthe mythique','Efsanevi Nane'],
@@ -5777,7 +5777,7 @@ R.grades = () => {
     <div class="page-head"><h2 class="page-title"><i class='bx bx-bar-chart-alt-2'></i>Grades</h2></div>
     <div class="card"><h3><i class='bx bx-plus-circle'></i>Add a result</h3>
       <div class="form-grid"><select id="gr-s">${subjOpts('', 'Subject')}</select><input id="gr-t" placeholder="What was it? e.g. Unit 2 test"><div class="row nowrap"><input id="gr-sc" type="number" placeholder="Score" style="margin:0"><span>/</span><input id="gr-mx" type="number" placeholder="Out of" value="${(SCALES[D.school.grading] || SCALES.percent).max}" style="margin:0"></div><input id="gr-d" type="date" value="${today()}"></div>
-      <button class="mt" onclick="addGrade()"><i class='bx bx-plus'></i> Add</button></div>
+      <div class="row mt wrap"><button onclick="addGrade()"><i class='bx bx-plus'></i> Add</button><span class="spacer"></span><button class="ghost" onclick="grImportBox()"><i class='bx bx-upload'></i> ${tx('Add from a report card (PDF or photo)')}</button></div></div>
     <div class="dash-grid two12">
       <div class="card center"><h3><i class='bx bx-trophy'></i>Overall</h3>${overall !== null ? `<div class="grade-big" style="color:${col(overall)}">${fmtGrade(overall)}</div><div class="tiny muted">${esc(tx((SCALES[D.school.grading] || SCALES.percent).label))}${D.school.grading === 'ib7' || D.school.grading === 'letter' ? ' · ' + tx('approximate') : ''}</div><div class="muted small">from ${myGrades.length} results</div>` : '<div class="empty">Add your first result to see your average.</div>'}</div>
       <div class="card"><h3><i class='bx bx-bar-chart'></i>By subject</h3>${Object.keys(by).length ? Object.entries(by).map(([sid, arr]) => { const p = avg(arr), sj = subj(sid); return `<div class="grade-bar"><span class="nm">${sj.icon} ${esc(sj.name)}</span><div class="track"><div style="width:${Math.min(100, p)}%; background:${sj.color}"></div></div><span class="pct" style="color:${col(p)}">${fmtGrade(p)}</span></div>`; }).join('') : '<div class="empty">No results yet.</div>'}</div>
@@ -5791,6 +5791,73 @@ function addGrade() {
   if (!g.subjectId) return toast('Pick a subject');
   D.grades.push(g); save(); R.grades(); toast(gpct(g) >= 85 ? '🌟 Amazing result!' : 'Saved ✅');
   if (gpct(g) >= 85) confetti();
+}
+
+/* ---------- v5.14: read grades from a report card (PDF or photo) ---------- */
+const GR_LETTER = { 'A+':98, 'A':95, 'A-':91, 'B+':88, 'B':85, 'B-':81, 'C+':78, 'C':75, 'C-':71, 'D+':68, 'D':65, 'D-':61, 'E':55, 'F':50 };
+function grImportBox() {
+  ui.grImp = null;
+  modal(`<h3>📄 ${tx('Add grades from a report card')}</h3>
+    <p class="small muted">${tx('Choose a PDF or photo of your report card, test results or grade list. Minty reads it and fills in your grades, then you check them before they are added.')}</p>
+    <label class="nb-dropzone"><input type="file" id="gi-file" accept="application/pdf,image/*" hidden onchange="$('#gi-name').textContent = this.files[0] ? '📎 ' + this.files[0].name : ''"><span class="big">📂</span><b>${tx('Choose a PDF or photo')}</b><span class="small muted no-tr" id="gi-name"></span></label>
+    <p class="small mt" id="gi-st" style="font-weight:600; color:var(--accent-d)"></p>
+    <div class="row mt"><span class="spacer"></span><button class="ghost" onclick="closeModal()">${tx('Cancel')}</button><button id="gi-go" onclick="grImportRead()"><i class='bx bxs-magic-wand'></i> ${tx('Read my grades')}</button></div>`);
+}
+async function grImportRead() {
+  const f = $('#gi-file').files[0], st = $('#gi-st'), btn = $('#gi-go');
+  if (!f) return toast(tx('Choose a PDF or photo first'));
+  if (f.size > 15 * 1024 * 1024) return toast(tx('That file is too big (max 15 MB)'));
+  const sys = D.school.grading, scale = SCALES[sys] || SCALES.percent;
+  const subs = D.subjects.map(s => s.name).join(', ');
+  const schema = `Return ONLY a JSON object, no other text, in exactly this shape:
+{"results":[{"subject":"subject name as written","title":"what the result was for, e.g. Unit 2 test, Criterion A, Semester 1","score":0,"max":0,"letter":"","date":"YYYY-MM-DD or empty"}]}
+Rules: one entry for every mark or grade you can read. "score" and "max" are numbers exactly as printed (for example 6 out of 8, 17 out of 20, 85 out of 100). If only a letter grade is printed (A, B+, ...), put it in "letter" and leave score and max as 0. If a level is printed without a maximum, use this school's scale: ${scale.label} (maximum ${scale.max}). Use the date printed for that result, or the report date if there is only one, or leave it empty. Never invent marks you cannot read; leave them out. The student's subjects in Minty are: ${subs}. Use one of those names for "subject" when it clearly matches. Today is ${today()}.`;
+  btn.disabled = true; st.innerHTML = "<i class='bx bx-loader-alt bx-spin'></i> " + tx('Minty is reading your grades. This can take up to a minute...');
+  try {
+    let parts;
+    const isPdf = /pdf/.test(f.type) || /\.pdf$/i.test(f.name);
+    if (isPdf) {
+      const r = await pdfToText(await f.arrayBuffer());
+      if (r.text.replace(/--- Page \d+ ---/g, '').trim().length < 40 * r.pages) {
+        const imgs = await pdfPageImages(r.doc, 6);
+        parts = [...await Promise.all(imgs.map(async b => ({ inline_data:{ mime_type:'image/jpeg', data:await fileToB64(b) } }))), { text:`These are the pages of a school report card or grade list. ${schema}` }];
+      } else parts = [{ text:`This is the text of a school report card or grade list. ${schema}\n\nREPORT:\n${r.text.slice(0, 60000)}` }];
+    } else parts = [{ inline_data:{ mime_type:f.type || 'image/jpeg', data:await fileToB64(f) } }, { text:`This is a photo of a school report card or grade list. ${schema}` }];
+    const txt = await askGemini([{ role:'user', parts }], 'You carefully copy school grades from documents. Accuracy matters more than completeness.', true);
+    const j = parseJSONObj(txt), okD = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
+    const rows = (j.results || []).map(x => {
+      let score = +x.score, max = +x.max; const L = String(x.letter || '').trim().toUpperCase();
+      if (!(max > 0) && GR_LETTER[L] !== undefined) { score = GR_LETTER[L]; max = 100; }
+      if (!(max > 0) && score > 0 && score <= scale.max) max = scale.max;
+      if (!(max > 0) || !(score >= 0) || score > max * 1.2) return null;
+      const name = String(x.subject || '').trim(), low = name.toLowerCase();
+      const sj = D.subjects.find(s => s.name.toLowerCase() === low) || D.subjects.find(s => low && (s.name.toLowerCase().includes(low) || low.includes(s.name.toLowerCase())));
+      return { subj:name.slice(0, 40), subjectId:sj ? sj.id : '', title:String(x.title || L || 'Result').slice(0, 80), score, max, date:okD(x.date) && x.date <= today() ? x.date : today(), letter:L, pick:true };
+    }).filter(Boolean);
+    if (!rows.length) throw new Error(tx('Minty could not find any grades in that file. Try a clearer photo or another file.'));
+    rows.forEach(r => { r.dup = D.grades.some(g => g.orgId === D.orgId && same(g.subjectId, r.subjectId) && g.title === r.title && +g.score === r.score && +g.max === r.max); if (r.dup) r.pick = false; });
+    ui.grImp = rows; grImportPaint();
+  } catch(e) { btn.disabled = false; st.textContent = '❌ ' + aiErr(e); }
+}
+function grImportPaint() {
+  const rows = ui.grImp; if (!rows) return;
+  const n = rows.filter(r => r.pick).length;
+  modal(`<h3>📄 ${tx('Check your grades')}</h3>
+    <div class="banner pink small mb">⚠️ ${tx('Minty can make mistakes. Check each grade against your report, pick the right subject, and untick anything wrong.')}</div>
+    <div class="list gi-list" style="max-height:52vh; overflow:auto">${rows.map((r, i) => `<div class="item"><input type="checkbox" ${r.pick ? 'checked' : ''} onchange="ui.grImp[${i}].pick=this.checked; $('#gi-n').textContent=ui.grImp.filter(x=>x.pick).length" style="width:20px; height:20px; accent-color:var(--sec-d)">
+      <div class="grow"><input value="${esc(r.title)}" onchange="ui.grImp[${i}].title=this.value.trim()||'Result'" style="margin:0 0 4px">
+      <select onchange="ui.grImp[${i}].subjectId=this.value" style="margin:0 0 4px; width:100%">${subjOpts(r.subjectId, (r.subj ? '⚠️ ' + r.subj + ': ' : '') + tx('pick a subject'))}</select>
+      <div class="row nowrap"><input type="number" value="${r.score}" onchange="ui.grImp[${i}].score=+this.value" style="margin:0; width:70px"><span>/</span><input type="number" value="${r.max}" onchange="ui.grImp[${i}].max=+this.value||100" style="margin:0; width:70px"><input type="date" value="${r.date}" onchange="ui.grImp[${i}].date=this.value||today()" style="margin:0; flex:1; min-width:0"></div>
+      ${r.dup ? `<span class="tiny muted">${tx('You already have this one.')}</span>` : ''}</div></div>`).join('')}</div>
+    <p class="small" id="gi-err" style="color:var(--danger)"></p>
+    <div class="row mt"><button class="ghost" onclick="grImportBox()">${tx('Try another file')}</button><span class="spacer"></span><button onclick="grImportApply()"><i class='bx bx-check'></i> ${tx('Add')} <span id="gi-n">${n}</span></button></div>`);
+}
+function grImportApply() {
+  const rows = (ui.grImp || []).filter(r => r.pick);
+  if (!rows.length) return toast(tx('Tick at least one grade'));
+  if (rows.some(r => !r.subjectId)) { $('#gi-err').textContent = tx('Pick a subject for every ticked grade.'); return; }
+  rows.forEach(r => D.grades.push({ id:uid(), orgId:D.orgId, subjectId:r.subjectId, title:r.title, score:r.score, max:r.max, date:r.date }));
+  save(); ui.grImp = null; closeModal(); R.grades(); toast('📊 ' + tx('{n} grades added', { n:rows.length })); confetti();
 }
 
 /* ---------- READING ---------- */
@@ -8147,7 +8214,7 @@ Tip: select words anywhere in Minty and tap **🌍 Translate**.`],
   ['flashcards', '🃏', 'Flashcards', 'flashcards', `Make decks of cards, or let Minty make them for you. Study a little every day: cards you know come back less often, cards you miss come back soon.`],
   ['focus', '⏱️', 'Focus Timer', 'focus', `Choose how long to focus, then work until the timer ends. Minty reminds you to take a break.`],
   ['calculator', '🧮', 'Calculator', 'calculator', `A calculator for maths homework.`],
-  ['grades', '📊', 'Grades', 'grades', `Write down your marks for each subject to see how you are doing over the year.`],
+  ['grades', '📊', 'Grades', 'grades', `Write down your marks for each subject to see how you are doing over the year. Started using Minty late? Press **Add from a report card (PDF or photo)**: choose a PDF or photo of your report card or test results, Minty reads the grades, you check each one (subject, score, date), untick anything wrong and press Add. Grades you already have are found and left unticked. For IB MYP, levels go from 1 to 8 (4 is average, 5 and 6 are good).`],
   ['reading', '📚', 'Reading Log', 'reading', `Log the books you read and set a goal for the school year.`],
   ['wellbeing', '💚', 'Wellbeing', 'wellbeing', `Check in with how you feel. If something is worrying you, talk to a parent, teacher or school counsellor.`],
   ['friends', '📇', 'Contacts', 'friends', `Contacts replaced the Friend Book (everyone you had is still there). At the top you see **your Minty number** (like +123 000 00 000 00) and Copy. Tap **Add contact**, type a friend's Minty number or exact username, check it is the right person, give them a name only you see, and Add. It works for Minty users in any school or country, and adding someone never sends them a message. You can also add someone without Minty (name, email, birthday). Tap a contact to rename, add a birthday, copy their number, open Minty Meet, write Minty Mail or Remove. Birthdays show on the calendar and in Notifications. The search box finds contacts by name, number or username.`],
