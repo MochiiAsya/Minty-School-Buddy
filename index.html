@@ -1695,6 +1695,92 @@ html[dir=rtl] .fab { right:auto; left:26px; }
 .hol-row .grow { display:flex; flex-direction:column; min-width:0; } .hol-row small { opacity:.75; font-size:.78rem; }
 .hol-add { display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap; margin-bottom:8px; } .hol-add label { display:flex; flex-direction:column; gap:2px; } .hol-add label.grow { flex:1; min-width:160px; } .hol-add input { margin:0; } .hol-add small { opacity:.7; }
 .hol-dash { display:flex; align-items:center; gap:10px; background:#e3f4ff; color:#1f4d6b; border-radius:18px; padding:12px 16px; margin-bottom:14px; font-size:.95rem; } .hol-dash.on { background:#fff1d6; color:#6b4a00; } .hol-dash > :first-child { font-size:1.4rem; }
+/* v5.13 Minty hub: contacts, mail, notifications, developer, reviews */
+.nav-item[data-page="mail"] { display:none !important; }
+.mh-av { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; border-radius:50%; background:var(--sec-l); border:2px solid var(--line); line-height:1; }
+.mh-num { display:block; font-size:clamp(1.02rem, 4.6vw, 1.25rem); letter-spacing:.02em; white-space:nowrap; }
+.mh-mynum .grow, .mh-person .grow { display:flex; flex-direction:column; min-width:0; gap:1px; }
+.mh-off { display:flex; align-items:center; gap:10px; flex-wrap:wrap; } .mh-off span { flex:1; min-width:180px; }
+.mh-search { display:flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:0 12px; margin:0 0 12px; }
+.mh-search input { border:0; background:transparent; margin:0; padding:10px 0; box-shadow:none; } .mh-search i { opacity:.6; }
+.mh-tabs { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 12px; }
+.mh-tabs button { background:var(--field); color:var(--text); border-radius:999px; padding:7px 14px; font-size:.86rem; box-shadow:none; }
+.mh-tabs button.on { background:var(--accent); color:#fff; } .mh-tabs button .count { margin-left:4px; }
+.mh-tabs.small button { padding:5px 12px; font-size:.8rem; }
+.mh-ct { cursor:pointer; } .mh-ct:hover { background:var(--light); }
+.mh-person { display:flex; align-items:center; gap:12px; background:var(--field); border-radius:16px; padding:10px 12px; margin:10px 0; }
+.mh-person.big { background:none; padding:0; } .mh-person.big b { font-size:1.2rem; }
+.mh-person small { opacity:.8; font-size:.8rem; }
+.mh-steps { padding-left:20px; display:grid; gap:4px; margin:8px 0; }
+.mh-code { font-family:ui-monospace, Consolas, monospace; font-size:.72rem; }
+.linkish { background:none; border:0; padding:0; color:var(--accent-d); text-decoration:underline; cursor:pointer; box-shadow:none; font:inherit; }
+/* mail */
+.mm-wrap { display:grid; grid-template-columns:220px 1fr; gap:14px; align-items:start; }
+.mm-side { display:flex; flex-direction:column; gap:4px; padding:12px; position:sticky; top:10px; }
+.mm-new { margin-bottom:6px; }
+.mm-box { text-align:left; line-height:1.25; display:flex; align-items:center; gap:10px; background:transparent; color:var(--text); box-shadow:none; justify-content:flex-start; padding:9px 12px; border-radius:12px; font-weight:600; }
+.mm-box.on { background:var(--soft); color:var(--accent-d); } .mm-box:hover { background:var(--light); } .mm-box .count { margin-left:auto; }
+.mm-note { margin-top:8px; line-height:1.35; }
+.mm-main { min-height:320px; padding:14px; min-width:0; }
+.mm-list { display:flex; flex-direction:column; }
+.mm-row { display:flex; gap:12px; align-items:center; width:100%; text-align:left; background:transparent; color:var(--text); box-shadow:none; border-radius:14px; padding:10px; border-bottom:1px solid var(--line); font-weight:400; position:relative; }
+.mm-row:hover { background:var(--light); }
+.mm-row .grow { display:flex; flex-direction:column; min-width:0; gap:1px; }
+.mm-top { display:flex; align-items:center; gap:6px; } .mm-top small { opacity:.7; white-space:nowrap; }
+.mm-subj, .mm-prev { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .mm-prev { font-size:.84rem; opacity:.7; }
+.mm-row.unread b, .mm-row.unread .mm-subj { font-weight:800; }
+.mm-dot, .nf-row.unread::after { width:9px; height:9px; border-radius:50%; background:var(--accent); flex:0 0 auto; display:block; }
+.mm-cnt { font-size:.7rem; background:var(--field); border-radius:999px; padding:0 7px; }
+.mm-bar { display:flex; align-items:center; gap:6px; margin-bottom:6px; }
+.mm-h { margin:6px 0 2px; }
+.mm-thread { display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+.mm-msg { border:1px solid var(--line); border-radius:16px; padding:12px 14px; background:var(--card); }
+.mm-msg.mine { background:var(--light); }
+.mm-mh { display:flex; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+.mm-body { white-space:normal; overflow-wrap:anywhere; line-height:1.5; }
+.mm-comp textarea { min-height:180px; }
+.mm-to { display:flex; flex-wrap:wrap; gap:6px; align-items:center; background:var(--field); border-radius:14px; padding:6px 8px; min-height:44px; cursor:text; }
+.mm-to input { flex:1; min-width:180px; border:0; background:transparent; margin:0; box-shadow:none; padding:6px; }
+.mm-chip { display:inline-flex; align-items:center; gap:6px; background:var(--soft); color:var(--accent-d); border-radius:999px; padding:4px 6px 4px 12px; font-weight:700; font-size:.86rem; }
+.mm-chip small { font-weight:400; opacity:.75; } .mm-chip button { background:none; color:inherit; box-shadow:none; padding:0 6px; font-size:1rem; }
+.mm-pick { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.mm-pick .chip { background:var(--card); border:1px solid var(--line); color:var(--text); border-radius:999px; padding:4px 12px; font-size:.8rem; box-shadow:none; }
+@media (max-width:760px) { .mm-wrap { grid-template-columns:1fr; } .mm-side { position:static; flex-direction:row; flex-wrap:wrap; } .mm-side .mm-note, .mm-side .mm-new { display:none; } .mm-wrap.reading .mm-side { display:none; } }
+/* notifications */
+.nf-list { padding:6px; }
+.nf-row { display:flex; align-items:center; gap:12px; padding:12px; border-radius:14px; cursor:pointer; border-bottom:1px solid var(--line); }
+.nf-row:last-child { border-bottom:0; } .nf-row:hover { background:var(--light); }
+.nf-row.unread { background:color-mix(in srgb, var(--soft) 55%, transparent); } .nf-row.unread::after { content:''; }
+.nf-ic { font-size:1.5rem; width:36px; text-align:center; flex:0 0 auto; }
+.nf-row .grow { display:flex; flex-direction:column; gap:2px; min-width:0; } .nf-row small { font-size:.8rem; overflow:hidden; text-overflow:ellipsis; }
+.nf-t { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.nf-off { display:inline-flex; align-items:center; gap:3px; font-size:.7rem; font-weight:800; color:#0b7a55; background:#dcf7ec; border-radius:999px; padding:1px 8px; }
+.ann-head { display:flex; gap:12px; align-items:flex-start; } .ann-head h3 { margin:4px 0 2px; } .ann-ic { font-size:2.2rem; }
+.ann-body { background:var(--field); border-radius:14px; padding:12px 14px; margin-top:12px; line-height:1.55; overflow-wrap:anywhere; }
+.tb-btn { position:relative; }
+.tb-bell-n { position:absolute; top:2px; right:2px; background:var(--danger); color:#fff; font-size:.62rem; font-weight:800; min-width:16px; height:16px; border-radius:999px; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+.fb-shot { max-width:100%; max-height:420px; border-radius:12px; margin-top:12px; border:1px solid var(--line); }
+.fb-file { cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+/* reviews */
+.rv-pick { display:flex; gap:4px; margin:8px 0; } .rv-pick button { background:none; box-shadow:none; color:#f5b301; font-size:2rem; padding:0 2px; }
+.rv-stars { color:#f5b301; display:inline-flex; gap:1px; } .rv-stars.sm { font-size:.8rem; }
+.rv-sum { display:flex; gap:20px; align-items:center; flex-wrap:wrap; margin:8px 0 12px; }
+.rv-avg { display:flex; flex-direction:column; align-items:center; gap:2px; } .rv-avg b { font-size:2.2rem; line-height:1; }
+.rv-bars { flex:1; min-width:180px; display:grid; gap:3px; } .rv-bars div { display:flex; align-items:center; gap:8px; font-size:.78rem; }
+.rv-bars i { flex:1; height:8px; border-radius:99px; background:var(--field); position:relative; overflow:hidden; } .rv-bars i::after { content:''; position:absolute; inset:0 auto 0 0; width:var(--w); background:#f5b301; border-radius:99px; }
+.rv-list { display:grid; gap:8px; } .rv-item { display:flex; gap:10px; background:var(--field); border-radius:14px; padding:10px 12px; } .rv-item p { margin:4px 0 0; } .rv-item .grow { min-width:0; }
+.bx-book-contact{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 2H6a2 2 0 0 0-2 2v2H3v2h1v3H3v2h1v3H3v2h1v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 18H6V4h12zm-6-7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm-4.5 4.5h9c0-2-2-3.5-4.5-3.5s-4.5 1.5-4.5 3.5z'/%3E%3C/svg%3E")}
+.bx-star{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9zm0 4.6l-1.6 3.3-3.6.5 2.6 2.5-.6 3.6 3.2-1.7 3.2 1.7-.6-3.6 2.6-2.5-3.6-.5z'/%3E%3C/svg%3E")}
+.bxs-star{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E")}
+.bx-archive{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 3H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zM4 5h16v2H4zm15 14H5V9h14zM9 11h6v2H9z'/%3E%3C/svg%3E")}
+.bx-inbox{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 2v9h-4.2a4 4 0 0 1-7.6 0H4V5zM4 19v-3h2.8a6 6 0 0 0 10.4 0H20v3z'/%3E%3C/svg%3E")}
+.bx-reply{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 9V5l-7 7 7 7v-4.1c5 0 8.5 1.6 11 5.1-1-5-4-10-11-11z'/%3E%3C/svg%3E")}
+.bxs-badge-check{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.6 1.9 3.2-.2.9 3.1 2.6 1.9-1 3 1 3-2.6 1.9-.9 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-.9-3.1-2.6-1.9 1-3-1-3 2.6-1.9.9-3.1 3.2.2zm-1.2 13.3L7.9 12l-1.4 1.4 4.3 4.2 6.7-6.7-1.4-1.4z'/%3E%3C/svg%3E")}
+.bx-code-alt{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7.4 7L2.4 12l5 5 1.4-1.4L5.2 12l3.6-3.6zm9.2 0l-1.4 1.4 3.6 3.6-3.6 3.6 1.4 1.4 5-5zM10.2 20l1.9.5 3.7-16.5-1.9-.5z'/%3E%3C/svg%3E")}
+.bx-link{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.5 15.5l7-7 1.4 1.4-7 7zM11 6.3l1.8-1.8a4.5 4.5 0 0 1 6.4 6.4L17.4 12.7 16 11.3l1.8-1.8a2.5 2.5 0 0 0-3.5-3.5L12.4 7.7zM7.6 12.7L6 14.3a2.5 2.5 0 0 0 3.5 3.5l1.8-1.8 1.4 1.4-1.8 1.8a4.5 4.5 0 0 1-6.4-6.4l1.6-1.6z'/%3E%3C/svg%3E")}
+.bx-mail-send{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9v-2H4V8.3l8 5 8-5V13h2V6a2 2 0 0 0-2-2zm-8 7L4 6h16zm7 4l-1.4 1.4 1.6 1.6H15v2h4.2l-1.6 1.6L19 23l4-4z'/%3E%3C/svg%3E")}
+
+.mh-mynum .row > .grow, #mid-card .row > .grow { flex:1 1 170px; }
 /* v5.9 sidebar: find a page, and groups that fold away */
 .side-find { position:relative; margin:2px 4px 6px; }
 .side-find > i { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
@@ -1995,10 +2081,10 @@ const COLORS = ['#ff7aa2','#ff8a4c','#ffc94d','#7bd389','#36b3a8','#3aa0e0','#6c
 const MODELS = ['gemini-flash-latest','gemini-3.8-flash','gemini-3.5-flash-lite','gemini-3.5-flash'];
 
 const NAV = [
-  { g:'', items:[ ['dashboard','bx-grid-alt','Home'] ] },
+  { g:'', items:[ ['dashboard','bx-grid-alt','Home'], ['notifs','bx-bell','Notifications'] ] },
   { g:'Plan', items:[ ['homework','bx-task','Homework'], ['planner','bx-calendar-check','Plan my day'], ['week','bx-calendar-edit','My Week'], ['timetable','bx-table','Timetable'], ['calendar','bx-calendar','Calendar'], ['school','bx-buildings','My School'] ] },
   { g:'Study', items:[ ['chat','bx-paw','Rikkie'], ['maths','bx-math','Daily maths'], ['dailyread','bx-book-reader','Daily reading'], ['arena','bx-joystick','Quiz Arena'], ['lab','bx-bulb','Study Lab'], ['notebooks','bx-book-content','Notebooks'], ['files','bx-folder','Files'], ['geography','bx-world','Geography'], ['translate','bx-transfer','Translator'], ['notes','bx-notepad','Notes'], ['flashcards','bx-layer','Flashcards'], ['focus','bx-timer','Focus Timer'], ['calculator','bx-calculator','Calculator'], ['grades','bx-bar-chart-alt-2','Grades'] ] },
-  { g:'Life', items:[ ['reading','bx-book-reader','Reading Log'], ['wellbeing','bx-happy-heart-eyes','Wellbeing'], ['meet','bx-video','Minty Meet'], ['friends','bx-group','Friend Book'], ['mail','bx-envelope','Mail'] ] },
+  { g:'Life', items:[ ['reading','bx-book-reader','Reading Log'], ['wellbeing','bx-happy-heart-eyes','Wellbeing'], ['meet','bx-video','Minty Meet'], ['friends','bx-book-contact','Contacts'], ['mmail','bx-envelope','Minty Mail'], ['mail','bx-mail-send','Email (Gmail)'] ] },
   { g:'Me', items:[ ['shop','bx-store','Minty Shop'], ['studio','bx-palette','Avatar Studio'], ['settings','bx-cog','Settings'], ['help','bx-book-open','Manual'] ] },
 ];
 const BOTTOM = [ ['dashboard','bx-home-smile','Home'], ['homework','bx-task','Homework'], ['timetable','bx-table','Classes'], ['chat','bx-paw','Rikkie'], ['__more','bx-dots-horizontal-rounded','More'] ];
@@ -4189,6 +4275,20 @@ const I18N_ROWS = [
 ["See and hear each other while you work, up to 8 people. The call is on one side, your list and timer on the other.","Voyez-vous et entendez-vous pendant que vous travaillez, jusqu'à 8 personnes. L'appel est d'un côté, la liste et le minuteur de l'autre.","Çalışırken birbirinizi görün ve duyun, en fazla 8 kişi. Arama bir tarafta, listeniz ve sayacınız diğer tarafta."],
 ["A leaf means your friend uses Minty. Tap Meet to call them in Minty Meet.","Une feuille veut dire que ton ami utilise Minty. Touche Appel pour l'appeler dans Minty Meet.","Yaprak, arkadaşının Minty kullandığı anlamına gelir. Minty Buluşma'da aramak için Buluşma'ya dokun."],
 ["Meet","Appel","Buluşma"],
+["Notifications","Notifications","Bildirimler"],["Contacts","Contacts","Kişiler"],["Minty Mail","Minty Mail","Minty Posta"],["Email (Gmail)","E-mail (Gmail)","E-posta (Gmail)"],["Developer","Développeur","Geliştirici"],
+["Add contact","Ajouter un contact","Kişi ekle"],["Your Minty number","Ton numéro Minty","Minty numaran"],["Minty number","Numéro Minty","Minty numarası"],["Copy","Copier","Kopyala"],["Copied","Copié","Kopyalandı"],
+["Search contacts","Chercher un contact","Kişilerde ara"],["Minty user","Utilisateur Minty","Minty kullanıcısı"],["Someone without Minty","Quelqu'un sans Minty","Minty kullanmayan biri"],
+["Minty number or username","Numéro Minty ou nom d'utilisateur","Minty numarası ya da kullanıcı adı"],["Add to contacts","Ajouter aux contacts","Kişilere ekle"],["Write Minty Mail","Écrire un Minty Mail","Minty Posta yaz"],
+["Give your Minty number to friends anywhere in the world so they can add you. Adding someone never sends them a message.","Donne ton numéro Minty à tes amis partout dans le monde pour qu'ils t'ajoutent. Ajouter quelqu'un ne lui envoie jamais de message.","Minty numaranı dünyanın her yerindeki arkadaşlarına ver, seni ekleyebilsinler. Birini eklemek ona asla mesaj göndermez."],
+["Compose","Écrire","Yeni posta"],["Inbox","Boîte de réception","Gelen kutusu"],["Sent","Envoyés","Gönderilenler"],["Archive","Archiver","Arşivle"],["Search mail","Chercher dans le courrier","Postalarda ara"],
+["Reply","Répondre","Yanıtla"],["Send","Envoyer","Gönder"],["Subject","Objet","Konu"],["Message","Message","Mesaj"],["To","À","Kime"],["Sent!","Envoyé !","Gönderildi!"],["Back","Retour","Geri"],["Me","Moi","Ben"],
+["Minty Mail only works between Minty users, anywhere in the world. It is not a Gmail or Outlook address.","Minty Mail fonctionne seulement entre utilisateurs Minty, partout dans le monde. Ce n'est pas une adresse Gmail ou Outlook.","Minty Posta sadece Minty kullanıcıları arasında, dünyanın her yerinde çalışır. Gmail ya da Outlook adresi değildir."],
+["Mark all as read","Tout marquer comme lu","Tümünü okundu say"],["Mark as read","Marquer comme lu","Okundu say"],["All","Tout","Tümü"],["Unread","Non lus","Okunmamış"],["Mail","Courrier","Posta"],["Minty news","Infos Minty","Minty haberleri"],["School","École","Okul"],
+["Official Minty","Minty officiel","Resmî Minty"],["Official Minty announcement","Annonce officielle de Minty","Resmî Minty duyurusu"],["All caught up!","Tout est lu !","Hepsi okundu!"],["No notifications yet.","Pas encore de notifications.","Henüz bildirim yok."],
+["My Minty ID","Mon identifiant Minty","Minty kimliğim"],["Rate Minty","Noter Minty","Minty'yi puanla"],["Public ratings","Notes publiques","Herkese açık puanlar"],["Post review","Publier l'avis","Yorumu paylaş"],
+["Send feedback to the Minty developer","Envoyer un avis au développeur de Minty","Minty geliştiricisine geri bildirim gönder"],["Send feedback","Envoyer","Gönder"],["Bug report","Signaler un bug","Hata bildirimi"],["Feature request","Demande de fonction","Özellik isteği"],["Improvement idea","Idée d'amélioration","Geliştirme fikri"],["General feedback","Avis général","Genel görüş"],["Other","Autre","Diğer"],
+["Your streak ended (no streak breaks left that month). Start a new one today!","Ta série est terminée (plus de jokers ce mois-là). Recommence aujourd'hui !","Serin bitti (o ay seri molası kalmadı). Bugün yenisine başla!"],
+["You missed yesterday, so Minty used a streak break. {n} left this month.","Tu as manqué hier, Minty a utilisé un joker. Il en reste {n} ce mois-ci.","Dün gelmedin, Minty bir seri molası kullandı. Bu ay {n} tane kaldı."],
 ["Holidays and trips","Vacances et voyages","Tatiller ve geziler"],
 ["Going away, on a long flight or somewhere without Minty? Put the days in here. Your streaks stay safe on those days, daily maths counts as done and reminders stay quiet.","Tu pars, tu prends un long vol ou tu vas quelque part sans Minty ? Note les jours ici. Tes séries restent protégées ces jours-là, les maths du jour comptent comme faites et les rappels se taisent.","Bir yere mi gidiyorsun, uzun bir uçuşta mısın ya da Minty'nin olmadığı bir yerde mi olacaksın? Günleri buraya yaz. O günlerde serilerin korunur, günlük matematik yapılmış sayılır ve hatırlatmalar susar."],
 ["Holiday mode is on today.","Le mode vacances est activé aujourd'hui.","Tatil modu bugün açık."],
@@ -6759,12 +6859,7 @@ function checkReminders() {
    ========================================================= */
 function startApp() {
   window.__started = true;
-  if (!isPro()) { const y = ds(addDays(new Date(), -1)), P = proStreakInfo();
-    const first = D.activeDays.length ? D.activeDays.reduce((a, b) => a < b ? a : b) : null;
-    if (first && !D.activeDays.includes(y) && y > first && D.breakNoticed !== y) {
-      D.breakNoticed = y; save();
-      setTimeout(() => toast((P.used[y.slice(0, 7)] || 0) <= PRO_BREAKS ? `🛟 You missed yesterday, so Minty used a streak break. ${P.leftThisMonth} left this month.` : '💔 Your Pro streak ended (no streak breaks left that month). Start a new one today!'), 1200);
-    } }
+  if (!isPro()) streakMorning();
   D.bestStreak = Math.max(D.bestStreak || 0, streak());
   buildShell(); paintChrome();
   let start = 'dashboard'; try { start = sessionStorage.getItem('mintyPage') || 'dashboard'; } catch(e) {}
@@ -7923,6 +8018,9 @@ function addMics() {
 }
 /* ---- page tips ---- */
 const PAGE_TIPS = {
+  friends:'Your Minty number is at the top. Add friends by their Minty number or username: it works for any school and any country.',
+  mmail:'Minty Mail only goes between Minty users. Pick people from Contacts or type their Minty number.',
+  notifs:'Everything new in one place: Minty Mail, school reminders and official Minty news. Tap one to open it.',
   meet:'Make a meet, send the code to a friend, and do your homework at the same time. Rikkie checks every message.',
   lab:'Three study methods that scientists say work best. Try one a day: each takes about 5 minutes.',
   arena:'Pick any topic and play against Rikkie, or make a room and share the code with friends. Fast right answers score the most!',
@@ -8066,8 +8164,11 @@ Tip: select words anywhere in Minty and tap **🌍 Translate**.`],
   ['grades', '📊', 'Grades', 'grades', `Write down your marks for each subject to see how you are doing over the year.`],
   ['reading', '📚', 'Reading Log', 'reading', `Log the books you read and set a goal for the school year.`],
   ['wellbeing', '💚', 'Wellbeing', 'wellbeing', `Check in with how you feel. If something is worrying you, talk to a parent, teacher or school counsellor.`],
-  ['friends', '👫', 'Friend Book', 'friends', `Keep your friends' birthdays, favourite things and notes. A 🌿 leaf shows friends who use Minty.`],
-  ['mail', '✉️', 'Mail', 'mail', `Write emails to teachers. Minty can check your spelling and make your email polite before you send it.`],
+  ['friends', '📇', 'Contacts', 'friends', `Contacts replaced the Friend Book (everyone you had is still there). At the top you see **your Minty number** (like +123 000 00 000 00) and Copy. Tap **Add contact**, type a friend's Minty number or exact username, check it is the right person, give them a name only you see, and Add. It works for Minty users in any school or country, and adding someone never sends them a message. You can also add someone without Minty (name, email, birthday). Tap a contact to rename, add a birthday, copy their number, open Minty Meet, write Minty Mail or Remove. Birthdays show on the calendar and in Notifications. The search box finds contacts by name, number or username.`],
+  ['mmail', '✉️', 'Minty Mail', 'mmail', `Minty Mail is mail inside Minty only, between Minty users anywhere in the world. It is not a Gmail or Outlook address. **Compose**: add people from Contacts or type a Minty number or username (up to 5), write a subject and message, then Send. Sent mail is in **Sent**, mail to you is in **Inbox** with a dot and a number when unread. Open a mail to see the whole conversation, **Reply**, **Archive** (and Move to Inbox) or delete your copy. The search box looks through names, subjects and messages. Tap a person's name to add them to contacts or **Block** them (you stop seeing their mail and they cannot write to you). To email a teacher with Gmail, use **Email a teacher (Gmail)** in Minty Mail: it opens the old Mail page where Minty can check spelling.`],
+  ['notifs', '🔔', 'Notifications', 'notifs', `The 🔔 bell (top bar on phones, Notifications in the menu) shows how many new things there are. Notifications has: new Minty Mail and replies, homework due today or tomorrow, calendar events tomorrow, contacts' birthdays, holiday mode, and **official Minty announcements** (new versions, new features, bug fixes, maintenance), marked with a green Official Minty badge. Filters: All, Unread, Mail, Minty news, School. Tap one to open it, tap ✓ to mark it read, or **Mark all as read**. They are saved, so they are still there after signing out or going offline.`],
+  ['settings2', '🆔', 'Minty number, rating and feedback', 'settings', `**My Minty ID** in Settings shows your Minty number and username. It is the same number as Minty Chat: if you already use Minty Chat, open "Already use Minty Chat?" and type your Minty Chat number and PIN to use one number everywhere. **Rate Minty**: tap 1 to 5 stars, write a review if you like, and Post. Reviews are public with your Minty name, and you can update or delete yours. **Send feedback to the Minty developer**: pick Bug report, Feature request, Improvement idea, General feedback or Other, write a subject and what happened, add a screenshot if you want, and Send. Only the Minty developer can read feedback.`],
+  ['mail', '✉️', 'Email a teacher (Gmail)', 'mail', `Open it from Minty Mail. Write emails to teachers. Minty can check your spelling and make your email polite before you send it.`],
   ['studio', '🎨', 'Avatar Studio', 'studio', `Design your avatar, choose a theme and see your trophies. **Pro** unlocks with a 730-day streak.`],
   ['guide', '🌿', 'Minty Guide', 'settings', `In **Settings > Minty Guide**:
 - **Read Minty's answers aloud**, pick a **voice** and **speed**.
@@ -12202,8 +12303,8 @@ function hubPaint() { const h = $('#hub-row'); if (h) h.outerHTML = hubHTML(); }
 function snowOn() { const m = new Date().getMonth(); return (m === 11 || m < 2) && !D.noSnow; }
 function snowHTML() { return `<div class="snow" aria-hidden="true">${[...Array(16).keys()].map(i => `<i style="left:${(i * 6.4 + 2) % 100}%; animation-duration:${7 + (i * 37) % 8}s; animation-delay:-${(i * 53) % 9}s; font-size:${10 + (i * 7) % 12}px">❄</i>`).join('')}</div>`; }
 function newsBox() {
-  D.seenNew = '5.7'; save();
-  modal(`<h3 class="center">🎉 ${tx('Minty got a big update!')}</h3><div class="news-list">${[['📹', 'Minty Meet', 'Call your friends, share your screen and draw on it, with a shared homework list and one timer for everyone.', 'meet'], ['✈️', 'Holiday mode', 'Going away? Add your holiday in Settings and your streaks stay safe while you are travelling.', 'settings'], ['🎉', 'Just for fun games', 'Eight new break-time games in the Quiz Arena: Brick Bash, Lane Dash, Fruit Catch, Jungle Jump, Space Blaster, Stack Tower, Whack-a-Mole and Paddle Duel.', 'arena'], ['🔎', 'Find a page', 'Type in the box at the top of the menu to find any page, and fold away the groups you do not use.', 'help'], ['🧪', 'Study Lab', 'Brain Dump, Teach Rikkie and Mixed Review: the study methods that work best, plus a weekly league and badges.', 'lab'], ['🕹️', '31 mini games', 'Snake, 2048, Flappy Panda, Word Search, Four in a Row and many more, each with 10 levels.', 'arena'], ['🎮', 'Game modes', 'Treasure Hunt, Code Breakers, Reef Rush and Space Race, with power-ups and teams.', 'arena'], ['🎡', 'Daily spin and quests', 'Spin the wheel once a day and finish 3 daily quests on Home.', 'dashboard'], ['🎴', 'Stickers, ranks and friends', 'Fill the sticker album, climb the Arena ranks and race friends on the leaderboard.', 'arena']]
+  D.seenNew = '5.13'; save();
+  modal(`<h3 class="center">🎉 ${tx('Minty got a big update!')}</h3><div class="news-list">${[['📇', 'Contacts and your Minty number', 'Contacts replaces the Friend Book. Add friends from any school or country with their Minty number (the same one as in Minty Chat).', 'friends'], ['✉️', 'Minty Mail', 'Write to anyone on Minty, with Inbox, Sent, Archive and search. It stays inside Minty.', 'mmail'], ['🔔', 'Notifications', 'Mail, school reminders and official Minty news in one place.', 'notifs'], ['⭐', 'Rate Minty and send feedback', 'In Settings: rate Minty, read other reviews, and send bugs or ideas to the Minty developer.', 'settings'], ['📹', 'Minty Meet', 'Call your friends, share your screen and draw on it, with a shared homework list and one timer for everyone.', 'meet'], ['✈️', 'Holiday mode', 'Going away? Add your holiday in Settings and your streaks stay safe while you are travelling.', 'settings'], ['🎉', 'Just for fun games', 'Eight new break-time games in the Quiz Arena: Brick Bash, Lane Dash, Fruit Catch, Jungle Jump, Space Blaster, Stack Tower, Whack-a-Mole and Paddle Duel.', 'arena'], ['🔎', 'Find a page', 'Type in the box at the top of the menu to find any page, and fold away the groups you do not use.', 'help'], ['🧪', 'Study Lab', 'Brain Dump, Teach Rikkie and Mixed Review: the study methods that work best, plus a weekly league and badges.', 'lab'], ['🕹️', '31 mini games', 'Snake, 2048, Flappy Panda, Word Search, Four in a Row and many more, each with 10 levels.', 'arena'], ['🎮', 'Game modes', 'Treasure Hunt, Code Breakers, Reef Rush and Space Race, with power-ups and teams.', 'arena'], ['🎡', 'Daily spin and quests', 'Spin the wheel once a day and finish 3 daily quests on Home.', 'dashboard'], ['🎴', 'Stickers, ranks and friends', 'Fill the sticker album, climb the Arena ranks and race friends on the leaderboard.', 'arena']]
     .map(n => `<button class="news-row" onclick="closeModal(); nav('${n[3]}')"><span>${n[0]}</span><div><b>${tx(n[1])}</b><small>${tx(n[2])}</small></div></button>`).join('')}</div><div class="row"><span class="spacer"></span><button onclick="closeModal()">${tx('Let\'s go!')}</button></div>`);
 }
 const _rDash8 = R.dashboard;
@@ -12211,7 +12312,7 @@ R.dashboard = function(...a) { const r = _rDash8.apply(this, a);
   try { const el = $('#p-dashboard'); if (el && !el.querySelector('#hub-row')) { const ex = el.querySelector('.ex-row') || el.querySelector('.pl-dash'), head = el.querySelector('.page-head'); (ex ? ex : head).insertAdjacentHTML(ex ? 'beforebegin' : 'afterend', hubHTML()); }
     if (el && snowOn() && !el.querySelector('.snow')) el.insertAdjacentHTML('afterbegin', snowHTML());
     const head = el && el.querySelector('.page-head'); if (head && (new Date().getMonth() === 11 || new Date().getMonth() < 2) && !head.querySelector('.snow-sw')) head.insertAdjacentHTML('beforeend', `<button class="icon sm snow-sw" title="${tx('Snow on or off')}" aria-label="${tx('Snow on or off')}" onclick="D.noSnow=!D.noSnow; save(); rerender()">${D.noSnow ? '🌨️' : '❄️'}</button>`);
-    if (D.seenNew !== '5.7' && !ui.newsShown && $('#modal') && $('#modal').classList.contains('hidden')) { ui.newsShown = 1; setTimeout(() => { if (ui.page === 'dashboard' && $('#modal').classList.contains('hidden')) newsBox(); }, 1800); }
+    if (D.seenNew !== '5.13' && !ui.newsShown && $('#modal') && $('#modal').classList.contains('hidden')) { ui.newsShown = 1; setTimeout(() => { if (ui.page === 'dashboard' && $('#modal').classList.contains('hidden')) newsBox(); }, 1800); }
   } catch(e) { console.warn(e); } return r; };
 
 /* =========================================================
@@ -13281,6 +13382,715 @@ function holDel(id) { const h = hols().find(x => x.id === id); if (h && h.s < to
     : next && dayDiff(t, next.s) <= 3 ? `<div class="hol-dash">✈️ <span>${tx('Holiday from {d}: {w}. Your streaks will be safe while you are away.', { d:nice(next.s), w:next.note ? `<b class="no-tr">${esc(next.note)}</b>` : tx('Away') })}</span></div>` : '';
   if (html) el.insertAdjacentHTML('afterbegin', html); } } catch(e) { console.warn(e); } return r; }; }
 
+const MH_RULES = "{\n  \"rules\": {\n    \"$legacy\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null\"\n    },\n    \"numbers\": {\n      \"$d\": {\n        \".read\": \"auth != null\",\n        \".write\": \"auth != null && ((!data.exists() && newData.val() === auth.uid) || (data.exists() && data.val() === auth.uid) || (data.exists() && !newData.exists() && !newData.parent().parent().child('members').child(data.val()).exists() && !newData.parent().parent().child('mid').child(data.val()).exists()))\",\n        \".validate\": \"$d.matches(/^[0-9]{10}$/) && newData.isString()\"\n      }\n    },\n    \"mid\": {\n      \"$uid\": {\n        \".read\": \"auth != null\",\n        \".write\": \"auth != null && auth.uid === $uid\",\n        \".validate\": \"newData.hasChildren(['name', 'number', 'at']) && root.child('numbers').child(newData.child('number').val()).val() === $uid\",\n        \"name\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n        },\n        \"number\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9]{10}$/)\"\n        },\n        \"user\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 24\"\n        },\n        \"emoji\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 8\"\n        },\n        \"colour\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 12\"\n        },\n        \"chat\": {\n          \".validate\": \"newData.isBoolean()\"\n        },\n        \"at\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"$other\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"muser\": {\n      \"$name\": {\n        \".read\": \"auth != null\",\n        \".write\": \"auth != null && ((!data.exists() && newData.val() === auth.uid) || (data.val() === auth.uid && !newData.exists()))\",\n        \".validate\": \"$name.matches(/^[a-z0-9,_-]{3,24}$/) && newData.isString()\"\n      }\n    },\n    \"mrate\": {\n      \"$uid\": {\n        \".read\": \"auth != null && auth.uid === $uid\",\n        \".write\": \"auth != null && auth.uid === $uid\",\n        \".validate\": \"newData.isNumber() && newData.val() === now && (!data.exists() || data.val() <= now - 2000)\"\n      }\n    },\n    \"mmail\": {\n      \"$uid\": {\n        \".read\": \"auth != null && auth.uid === $uid\",\n        \"$id\": {\n          \".write\": \"auth != null && (auth.uid === $uid || (!data.exists() && newData.child('from').val() === auth.uid && newData.child('box').val() === 'in' && newData.parent().parent().parent().child('mrate').child(auth.uid).val() === now))\",\n          \".validate\": \"newData.hasChildren(['box', 'from', 'to', 'subj', 'body', 'at', 'conv']) && (!data.exists() || (data.child('from').val() === newData.child('from').val() && data.child('body').val() === newData.child('body').val() && data.child('at').val() === newData.child('at').val()))\",\n          \"box\": {\n            \".validate\": \"newData.val() === 'in' || newData.val() === 'sent'\"\n          },\n          \"from\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 40 && (newData.parent().child('box').val() === 'in' || newData.val() === $uid)\"\n          },\n          \"to\": {\n            \"$t\": {\n              \".validate\": \"$t.length <= 40 && newData.val() === true\"\n            }\n          },\n          \"subj\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 120\"\n          },\n          \"body\": {\n            \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 5000\"\n          },\n          \"at\": {\n            \".validate\": \"newData.isNumber() && (data.exists() || newData.val() === now || auth.uid === $uid)\"\n          },\n          \"conv\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 40\"\n          },\n          \"re\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 40\"\n          },\n          \"read\": {\n            \".validate\": \"newData.isBoolean() && auth.uid === $uid\"\n          },\n          \"arch\": {\n            \".validate\": \"newData.isBoolean() && auth.uid === $uid\"\n          },\n          \"$other\": {\n            \".validate\": false\n          }\n        }\n      }\n    },\n    \"mnote\": {\n      \"$uid\": {\n        \".read\": \"auth != null && auth.uid === $uid\",\n        \"$id\": {\n          \".write\": \"auth != null && (auth.uid === $uid || (!data.exists() && newData.child('from').val() === auth.uid && (newData.child('t').val() === 'mail' || (newData.child('t').val() === 'fb' && $uid === '__CREATOR_UID__'))))\",\n          \".validate\": \"newData.hasChildren(['t', 'from', 'at'])\",\n          \"t\": {\n            \".validate\": \"newData.val() === 'mail' || newData.val() === 'fb' || newData.val() === 'sys'\"\n          },\n          \"from\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 40\"\n          },\n          \"ref\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 40\"\n          },\n          \"conv\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 40\"\n          },\n          \"title\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 160\"\n          },\n          \"at\": {\n            \".validate\": \"newData.isNumber() && (data.exists() || newData.val() === now || auth.uid === $uid)\"\n          },\n          \"read\": {\n            \".validate\": \"newData.isBoolean() && auth.uid === $uid\"\n          },\n          \"$other\": {\n            \".validate\": false\n          }\n        }\n      }\n    },\n    \"mann\": {\n      \".read\": \"auth != null\",\n      \"$id\": {\n        \".write\": \"auth != null && auth.uid === '__CREATOR_UID__'\",\n        \".validate\": \"newData.hasChildren(['title', 'body', 'kind', 'at', 'by'])\",\n        \"title\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 100\"\n        },\n        \"body\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 3000\"\n        },\n        \"kind\": {\n          \".validate\": \"newData.val().matches(/^(release|feature|fix|maintenance|update|perf)$/)\"\n        },\n        \"ver\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 20\"\n        },\n        \"at\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"by\": {\n          \".validate\": \"newData.val() === auth.uid\"\n        },\n        \"$other\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"mconf\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === '__CREATOR_UID__'\",\n      \"creator\": {\n        \".validate\": \"newData.val() === '__CREATOR_UID__'\"\n      }\n    },\n    \"mfb\": {\n      \".read\": \"auth != null && auth.uid === '__CREATOR_UID__'\",\n      \"$id\": {\n        \".write\": \"auth != null && ((!data.exists() && newData.child('from').val() === auth.uid && newData.child('status').val() === 'new') || auth.uid === '__CREATOR_UID__')\",\n        \".validate\": \"newData.hasChildren(['from', 'cat', 'subj', 'body', 'at', 'status'])\",\n        \"from\": {\n          \".validate\": \"newData.isString() && (!data.exists() || data.val() === newData.val())\"\n        },\n        \"cat\": {\n          \".validate\": \"newData.val().matches(/^(bug|feature|idea|general|other)$/)\"\n        },\n        \"subj\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 120\"\n        },\n        \"body\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 4000\"\n        },\n        \"att\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 900000 && newData.val().beginsWith('data:image/')\"\n        },\n        \"ver\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 20\"\n        },\n        \"at\": {\n          \".validate\": \"newData.isNumber() && (data.exists() || newData.val() === now)\"\n        },\n        \"status\": {\n          \".validate\": \"newData.val().matches(/^(new|seen|done)$/)\"\n        },\n        \"$other\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"mrev\": {\n      \".read\": \"auth != null\",\n      \"$uid\": {\n        \".write\": \"auth != null && (auth.uid === $uid || (auth.uid === '__CREATOR_UID__' && !newData.exists()))\",\n        \".validate\": \"newData.hasChildren(['stars', 'at'])\",\n        \"stars\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 1 && newData.val() <= 5 && newData.val() % 1 === 0\"\n        },\n        \"text\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 600\"\n        },\n        \"ver\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 20\"\n        },\n        \"at\": {\n          \".validate\": \"newData.isNumber() && newData.val() === now\"\n        },\n        \"$other\": {\n          \".validate\": false\n        }\n      }\n    }\n  }\n}";
+/* =========================================================
+   v5.13 STREAKS: one chain for the daily streak and the Pro streak.
+   A missed day uses a streak break (15 a month, more with streak savers or Pro), holiday days are
+   skipped, and today never counts as missed. So a used break keeps the 🔥 streak instead of resetting it.
+   ========================================================= */
+function streakAllow(m) { return PRO_BREAKS + ((D.extraBreaks || {})[m] || 0) + (isPro() ? 2 : 0); }
+function streakChain() {
+  const set = new Set(D.activeDays), first = D.activeDays.length ? D.activeDays.reduce((a, b) => a < b ? a : b) : null;
+  const t = today(), used = {}; let n = 0, d = new Date(), brokeAt = null;
+  if (first) for (let i = 0; i < 4000; i++) {
+    const s = ds(d);
+    if (s < first) break;
+    if (set.has(s)) n++;
+    else if (s !== t && !isAway(s)) { const m = s.slice(0, 7); used[m] = (used[m] || 0) + 1; const al = streakAllow(m); if (used[m] > al) { used[m] = al + 1; brokeAt = s; break; } }
+    d = addDays(d, -1);
+  }
+  return { days:n, used, brokeAt };
+}
+streak = function() { return streakChain().days; };
+proStreakInfo = function() {
+  const C = streakChain(), m = today().slice(0, 7), allow = streakAllow(m), usedNow = Math.min(allow, C.used[m] || 0);
+  return { days:C.days, used:C.used, usedThisMonth:usedNow, leftThisMonth:allow - usedNow, brokeAt:C.brokeAt };
+};
+/* the morning message about yesterday: silent on holiday days, and it tells the truth about breaks */
+function streakMorning() {
+  const y = ds(addDays(new Date(), -1)), first = D.activeDays.length ? D.activeDays.reduce((a, b) => a < b ? a : b) : null;
+  if (!first || D.activeDays.includes(y) || y <= first || D.breakNoticed === y || isAway(y)) return;
+  D.breakNoticed = y; save();
+  const P = proStreakInfo();
+  setTimeout(() => toast(P.brokeAt === y ? '💔 ' + tx('Your streak ended (no streak breaks left that month). Start a new one today!') : '🛟 ' + tx('You missed yesterday, so Minty used a streak break. {n} left this month.', { n:P.leftThisMonth })), 1200);
+}
+
+/* =========================================================
+   v5.13 MINTY HUB: Minty ID and Minty number, Contacts, Minty Mail, Notification Center,
+   official announcements, private developer feedback and public reviews.
+   Everything lives in the minty-chat Realtime Database that Minty Chat already uses.
+   The database rules (MH_RULES below, published by a parent in the Firebase console) decide who can read what:
+     mid/<uid>          public profile: name, Minty number, username (one at a time, never a list)
+     numbers/<10 digits> -> uid   the same Minty numbers as Minty Chat (claimed once, never taken over)
+     muser/<username>   -> uid    find a School Buddy user by username
+     mmail/<uid>/<id>   that person's mail copies (inbox and sent); only they can read them
+     mnote/<uid>/<id>   that person's notifications
+     mann/<id>          official announcements; only the Minty developer can publish
+     mfb/<id>           private feedback; only the Minty developer can read it
+     mrev/<uid>         one public review per person
+   ========================================================= */
+const MH = { st:'off', err:'', uid:null, me:null, p:null, creator:null, mail:{}, notes:{}, ann:{}, rev:{}, fb:{}, blocks:{}, people:{}, offs:[], boot:Date.now(), cacheT:null };
+const MH_PREFIX = '123';
+const MH_RELEASE = { id:'rel-5.13', kind:'release', ver:'5.13', at:Date.UTC(2026, 11, 22, 9), title:'Minty 5.13: Contacts, Minty Mail and Notifications',
+  body:'• Contacts replaces the Friend Book. Your friends are still there. Add Minty users from any school or country with their Minty number.\n• Minty Mail: write to anyone on Minty, with Inbox, Sent, Archive and search.\n• Notifications: mail, school reminders and official Minty news in one place, with the 🔔 bell.\n• Your Minty number is in Settings. It is the same number as in Minty Chat.\n• Rate Minty and send feedback to the Minty developer from Settings.\n• Fixed: holiday days no longer say you missed a day, and a used streak break now keeps your 🔥 streak.' };
+const MH_FB_CATS = [['bug', '🐞', 'Bug report'], ['feature', '✨', 'Feature request'], ['idea', '💡', 'Improvement idea'], ['general', '💬', 'General feedback'], ['other', '📦', 'Other']];
+const MH_ANN_KINDS = [['release', '🚀', 'New release'], ['feature', '✨', 'New feature'], ['fix', '🛠️', 'Bug fixes'], ['perf', '⚡', 'Performance'], ['maintenance', '🔧', 'Maintenance'], ['update', '📣', 'Platform update']];
+
+const mhFmt = d => d ? `+${MH_PREFIX} ${d.slice(0, 3)} ${d.slice(3, 5)} ${d.slice(5, 8)} ${d.slice(8, 10)}` : '';
+const mhDigits = s => String(s || '').replace(/\D/g, '').replace(new RegExp('^' + MH_PREFIX + '(?=\\d{10}$)'), '');
+const mhUKey = u => String(u || '').toLowerCase().replace(/\./g, ',');
+const mhTS = () => firebase.database.ServerValue.TIMESTAMP;
+function mhAgo(ts) {
+  if (!ts) return ''; const s = Math.max(0, (Date.now() - ts) / 1000);
+  if (s < 60) return tx('just now'); if (s < 3600) return tx('{n} min ago', { n:Math.floor(s / 60) }); if (s < 86400) return tx('{n} h ago', { n:Math.floor(s / 3600) });
+  const d = new Date(ts); return new Intl.DateTimeFormat(LOCALE[D.lang] || 'en-GB', { day:'numeric', month:'short', year:d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }).format(d);
+}
+function mhDate(ts) { return ts ? new Intl.DateTimeFormat(LOCALE[D.lang] || 'en-GB', { day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' }).format(new Date(ts)) : ''; }
+function mhText(s) { return esc(s).replace(/\n/g, '<br>'); }
+function mhRef(p) { return p ? FBS.db.ref(p) : FBS.db.ref(); }
+async function mhGet(p) { return (await fbTimeout(mhRef(p).once('value'), 20000)).val(); }
+function mhDenied(e) { return /permission|PERMISSION_DENIED/i.test((e && (e.code || e.message)) || ''); }
+function mhOnline() { return MH.st === 'on' && MH.uid; }
+function mhWhyOff() {
+  if (AIX.inClaude) return tx('Minty Mail, Contacts search and Notifications from other people work in the Minty app in Chrome, not inside Claude.');
+  if (SYNC.mode !== 'fb') return tx('Create a Minty account (Settings > Account) to get your Minty number and use Minty Mail.');
+  if (MH.st === 'busy') return tx('Connecting to Minty...');
+  return MH.err || tx('Minty is offline right now. Your things show again when the internet is back.');
+}
+function mhOffHTML(retry = true) {
+  const acct = !AIX.inClaude && SYNC.mode !== 'fb';
+  return `<div class="banner small mh-off">${MH.st === 'busy' ? `<i class='bx bx-loader-alt bx-spin'></i>` : '🌐'} <span>${esc(mhWhyOff())}</span>${acct ? `<button class="sm" onclick="acctBox(true)">${tx('Create a Minty account')}</button>` : retry && !AIX.inClaude && MH.st !== 'busy' ? `<button class="sm ghost" onclick="mhStart(true)"><i class='bx bx-refresh'></i> ${tx('Try again')}</button>` : ''}</div>`;
+}
+
+/* ---------- offline copy, so mail and notifications still show without internet ---------- */
+function mhCacheKey() { return SYNC.acct ? 'mintyHub.' + SYNC.acct.id : null; }
+function mhCacheSave() { clearTimeout(MH.cacheT); MH.cacheT = setTimeout(() => { const k = mhCacheKey(); if (!k || !MH.uid) return; try { localStorage.setItem(k, JSON.stringify({ uid:MH.uid, me:MH.me, mail:MH.mail, notes:MH.notes, ann:MH.ann, people:MH.people, creator:MH.creator })); } catch(e) {} }, 800); }
+function mhCacheLoad() { const k = mhCacheKey(); if (!k) return; try { const c = JSON.parse(localStorage.getItem(k)); if (c && c.uid) Object.assign(MH, { uid:c.uid, me:c.me, mail:c.mail || {}, notes:c.notes || {}, ann:c.ann || {}, people:c.people || {}, creator:c.creator || null }); } catch(e) {} }
+
+/* ---------- Minty ID: a stable Firebase sign-in for this Minty account ---------- */
+async function mhCreds() {
+  if (D.mid && D.mid.chat && D.mid.chat.email && D.mid.chat.acct === (SYNC.acct && SYNC.acct.id)) return { email:D.mid.chat.email, pw:D.mid.chat.pw, chat:true };
+  let a = null; try { a = JSON.parse(localStorage.getItem('mintyAcct')); } catch(e) {}
+  if (!a || !a.jwk || !a.jwk.k) return null;
+  return { email:`sb.${a.id.slice(0, 32)}@minty-chat.app`, pw:'msb-' + (await sha('minty-id|' + a.jwk.k)).slice(0, 40) };
+}
+async function mhAuth() {
+  await fbTimeout(fbSdk(), 25000);
+  const auth = FBS.app.auth(), cr = await mhCreds(); if (!cr) throw new Error(tx('Sign in to your Minty account again.'));
+  const u = auth.currentUser;
+  if (u && u.email === cr.email) return u;
+  try { await fbTimeout(auth.signInWithEmailAndPassword(cr.email, cr.pw), 20000); }
+  catch(e) {
+    const c = e.code || '';
+    if (cr.chat) throw new Error(tx('Your Minty Chat PIN has changed. Connect Minty Chat again in Settings.'));
+    if (!/user-not-found|invalid-credential|invalid-login|wrong-password|INVALID_LOGIN/i.test(c + ' ' + e.message)) throw e;
+    try {
+      const cred = firebase.auth.EmailAuthProvider.credential(cr.email, cr.pw);
+      if (u && u.isAnonymous) await u.linkWithCredential(cred); else await auth.createUserWithEmailAndPassword(cr.email, cr.pw);
+    } catch(e2) {
+      if (/email-already-in-use|credential-already-in-use/.test(e2.code || '')) throw new Error(tx('This Minty ID is locked with another password. Ask a parent to check it.'));
+      throw e2;
+    }
+  }
+  return auth.currentUser;
+}
+async function mhClaimNumber(me) {
+  for (let i = 0; i < 8; i++) {
+    const d = String(Math.floor(100000000 + Math.random() * 900000000)).padStart(9, '0') + String(Math.floor(Math.random() * 10));
+    const r = await mhRef('numbers/' + d).transaction(cur => (cur === null || cur === me) ? me : undefined);
+    if (r.committed) return d;
+  }
+  throw new Error(tx('Could not get a Minty number, try again.'));
+}
+function mhMyName() { const n = String(D.name || '').trim(); return (n && n !== 'Student' ? n : (SYNC.acct && SYNC.acct.user) || 'Minty friend').slice(0, 40); }
+async function mhIdentity(u) {
+  const me = u.uid, [mid, mem] = await Promise.all([mhGet('mid/' + me), mhGet('members/' + me).catch(() => null)]);
+  let number = (mid && mid.number) || (mem && mem.number) || null;
+  if (number) { const owner = await mhGet('numbers/' + number); if (owner && owner !== me) number = null; else if (!owner) { const r = await mhRef('numbers/' + number).transaction(c => (c === null || c === me) ? me : undefined); if (!r.committed) number = null; } }
+  if (!number) number = await mhClaimNumber(me);
+  const chat = !!(mem && mem.name), name = chat ? String(mem.name).slice(0, 40) : mhMyName(), user = SYNC.acct.user;
+  const rec = { name, number, user, emoji:chat && mem.emoji ? String(mem.emoji).slice(0, 8) : '🌿', colour:chat && mem.colour ? String(mem.colour).slice(0, 12) : '#34d399', chat };
+  if (!mid || ['name', 'number', 'user', 'emoji', 'colour', 'chat'].some(k => mid[k] !== rec[k])) await mhRef('mid/' + me).set({ ...rec, at:(mid && mid.at) || mhTS() });
+  if (chat && mem.number !== number) await mhRef('members/' + me + '/number').set(number).catch(() => {});
+  let taken = null; try { taken = await mhGet('muser/' + mhUKey(user)); if (!taken) { await mhRef('muser/' + mhUKey(user)).set(me); taken = me; } } catch(e) { console.warn('username index', e); }
+  MH.me = { uid:me, ...rec, user:taken && taken !== me ? '' : user };
+  MH.people[me] = { uid:me, ...rec };
+  D.mid = { ...(D.mid || {}), uid:me, number }; save();
+}
+async function mhStart(manual) {
+  if (MH.p) return MH.p;
+  if (AIX.inClaude || SYNC.mode !== 'fb' || !SYNC.acct) { MH.st = 'off'; mhPaint(); return null; }
+  if (!MH.uid) mhCacheLoad();
+  MH.st = 'busy'; MH.err = ''; mhPaint();
+  MH.p = (async () => {
+    const u = await mhAuth();
+    if (MH.uid && MH.uid !== u.uid) { MH.mail = {}; MH.notes = {}; }
+    MH.uid = u.uid;
+    await mhIdentity(u);
+    MH.st = 'on'; mhListen(); mhCacheSave(); mhPaint();
+    contactsMigrate();
+    return MH.me;
+  })();
+  MH.p.catch(e => { console.warn('Minty hub', e); MH.p = null; MH.st = 'err'; MH.err = e.message === 'NOACCT' ? '' : (e.message || String(e)); mhPaint(); if (manual) toast('⚠️ ' + MH.err, 5000); });
+  return MH.p;
+}
+function mhStop() { MH.offs.forEach(f => { try { f(); } catch(e) {} }); MH.offs = []; Object.assign(MH, { st:'off', p:null, uid:null, me:null, creator:null, mail:{}, notes:{}, ann:{}, rev:{}, fb:{}, blocks:{} }); document.body.classList.remove('mh-creator'); mhPaint(); }
+function mhOn(path, ev, fn, q) { const r = q || mhRef(path); const h = r.on(ev, fn, e => console.warn(path, e)); MH.offs.push(() => r.off(ev, h)); }
+function mhListen() {
+  MH.offs.forEach(f => { try { f(); } catch(e) {} }); MH.offs = [];
+  const me = MH.uid, fresh = ts => ts && ts > MH.boot - 5000;
+  let mailReady = false, noteReady = false;
+  const box = mhRef('mmail/' + me);
+  mhOn('', 'value', s => { MH.mail = s.val() || {}; mailReady = true; mhPaint(); mhCacheSave(); }, box);
+  const nt = mhRef('mnote/' + me);
+  mhOn('', 'value', s => {
+    const before = MH.notes; MH.notes = s.val() || {};
+    if (noteReady) Object.entries(MH.notes).forEach(([id, n]) => { if (!before[id] && !n.read && fresh(n.at)) mhAlert(n, id); });
+    noteReady = true; mhPaint(); mhCacheSave();
+  }, nt);
+  mhOn('mann', 'value', s => {
+    const before = MH.ann, first = !MH._annSeen; MH.ann = s.val() || {}; MH._annSeen = true;
+    if (!first) Object.entries(MH.ann).forEach(([id, a]) => { if (!before[id] && MH.creator && a.by === MH.creator) { toast('📣 ' + tx('Official Minty news: {t}', { t:a.title })); mhDesk('Minty', a.title); } });
+    mhPaint(); mhCacheSave();
+  });
+  mhOn('mrev', 'value', s => { MH.rev = s.val() || {}; if (ui.page === 'settings') revPaint(); });
+  mhOn('blocks/' + me, 'value', s => { MH.blocks = s.val() || {}; mhPaint(); });
+  mhRef('mconf/creator').once('value').then(s => { MH.creator = s.val() || null; mhCreatorCheck(); mhCacheSave(); }).catch(() => {});
+}
+function mhIsCreator() { return !!(MH.uid && MH.creator && MH.creator === MH.uid); }
+function mhCreatorCheck() {
+  const on = mhIsCreator(); document.body.classList.toggle('mh-creator', on);
+  if (on && !NAV.some(g => g.items.some(i => i[0] === 'devbox'))) {
+    NAV.find(g => g.g === 'Me').items.splice(0, 0, ['devbox', 'bx-code-alt', 'Developer']);
+    const page = ui.page; buildShell(); paintChrome(); nav(page && R[page] ? page : 'dashboard');
+  }
+  if (on && !MH._fbOn) {
+    MH._fbOn = true;
+    mhOn('mfb', 'value', s => {
+      MH.fb = s.val() || {};
+      /* make sure every feedback item also has a notification for the developer */
+      Object.entries(MH.fb).forEach(([id, f]) => { if (!MH.notes[id] && f.status === 'new') mhRef('mnote/' + MH.uid + '/' + id).set({ t:'fb', from:MH.uid, ref:id, title:(mhCat(f.cat)[2] + ': ' + f.subj).slice(0, 160), at:mhTS() }).catch(() => {}); });
+      if (ui.page === 'devbox') R.devbox(); mhPaint();
+    });
+  }
+}
+function mhAlert(n, id) {
+  const who = mhName(n.from);
+  if (n.t === 'mail') { toast('✉️ ' + tx('New Minty Mail from {n}', { n:who })); mhDesk(tx('Minty Mail from {n}', { n:who }), n.title || ''); }
+  if (n.t === 'fb') { toast('📨 ' + tx('New feedback: {t}', { t:n.title || '' })); mhDesk(tx('New Minty feedback'), n.title || ''); }
+  try { if (D.settings.sound) { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.12, a.currentTime); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + .35); o.start(); o.stop(a.currentTime + .36); } } catch(e) {}
+}
+function mhDesk(title, body) { try { if ('Notification' in window && Notification.permission === 'granted' && document.visibilityState !== 'visible') new Notification(title, { body, icon:document.querySelector('link[rel=icon]') ? document.querySelector('link[rel=icon]').href : undefined }); } catch(e) {} }
+
+/* ---------- people ---------- */
+function mhContactOf(id) { return (D.friends || []).find(f => f.mid === id) || null; }
+function mhName(id) { if (!id) return tx('Minty user'); if (id === MH.uid) return tx('Me'); const c = mhContactOf(id); if (c) return c.name; const p = MH.people[id]; if (p && p.name) return p.name; mhPerson(id); return tx('Minty user'); }
+const MH_PEND = {};
+async function mhPerson(id, force) {
+  if (!id) return null; if (MH.people[id] && !force && MH.people[id]._t > Date.now() - 6e5) return MH.people[id];
+  if (MH_PEND[id]) return MH_PEND[id];
+  if (!mhOnline()) return MH.people[id] || null;
+  MH_PEND[id] = (async () => {
+    let p = null;
+    const mid = await mhGet('mid/' + id).catch(() => null);
+    if (mid && mid.number) p = { uid:id, name:mid.name, number:mid.number, user:mid.user || '', emoji:mid.emoji || '🌿', colour:mid.colour || '#34d399', chat:!!mid.chat, at:mid.at };
+    else { const m = await mhGet('members/' + id).catch(() => null); if (m && m.name) p = { uid:id, name:String(m.name).slice(0, 40), number:m.number || '', user:'', emoji:m.emoji || '🙂', colour:m.colour || '#34d399', chat:true, at:m.joined }; }
+    if (p) { p._t = Date.now(); MH.people[id] = p; mhCacheSave(); setTimeout(mhPaint, 0); }
+    return p;
+  })().finally(() => { delete MH_PEND[id]; });
+  return MH_PEND[id];
+}
+/* find someone by Minty number (+123 000 00 000 00) or by username */
+async function mhFind(q) {
+  q = String(q || '').trim(); if (!q) throw new Error(tx('Type a Minty number or a username.'));
+  const d = mhDigits(q); let id = null, how = '';
+  if (d.length === 10 && /^[+\d\s()-]+$/.test(q)) { id = await mhGet('numbers/' + d); how = 'number'; }
+  else { const k = q.toLowerCase().replace(/^@/, ''); if (!/^[a-z0-9._-]{3,24}$/.test(k)) throw new Error(tx('Type the whole Minty number, like +123 000 00 000 00, or an exact username.')); id = await mhGet('muser/' + mhUKey(k)); how = 'user'; }
+  if (!id) throw new Error(how === 'number' ? tx('No one has that Minty number. Check it with your friend.') : tx('No Minty user with that username.'));
+  const p = await mhPerson(id, true);
+  if (!p) throw new Error(tx('That Minty account no longer exists.'));
+  if (how === 'number' && p.number !== d) throw new Error(tx('No one has that Minty number. Check it with your friend.'));
+  return p;
+}
+function mhAv(p, size = 40) { const e = (p && p.emoji) || '🙂', c = (p && p.colour) || '#34d399'; return `<span class="mh-av" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .55)}px;background:${esc(c)}22;border-color:${esc(c)}55">${esc(e)}</span>`; }
+
+/* =========================================================
+   CONTACTS (replaces the Friend Book; entries stay in D.friends so birthdays and old friends carry over)
+   D.friends = [{ id, name, email, birthday, mid (Minty uid), num, user, added }]
+   ========================================================= */
+function contactsMigrate() {
+  if (!mhOnline()) return;
+  (D.friends || []).filter(f => f.mintyUid && !f.mid && !f._chk).forEach(async f => {
+    f._chk = 1; const p = await mhPerson(f.mintyUid).catch(() => null);
+    if (p && p.uid !== MH.uid && !mhContactOf(p.uid)) { f.mid = p.uid; f.num = p.number; f.user = p.user || ''; save(); if (ui.page === 'friends') R.friends(); }
+  });
+}
+function contactAdd(p, name) {
+  if (p.uid === MH.uid) return toast(tx('That is you!'));
+  const old = mhContactOf(p.uid); if (old) { toast(tx('{n} is already in your contacts.', { n:old.name })); return old; }
+  const byName = (D.friends || []).find(f => !f.mid && f.name.trim().toLowerCase() === String(name || p.name).trim().toLowerCase());
+  const c = byName || { id:uid(), name:'', email:'', birthday:'' };
+  Object.assign(c, { name:String(name || c.name || p.name).trim().slice(0, 40) || p.name, mid:p.uid, num:p.number, user:p.user || '', added:Date.now() });
+  if (!byName) D.friends.push(c);
+  save(); toast('✅ ' + tx('{n} added to your contacts.', { n:c.name })); return c;
+}
+R.friends = () => {
+  ui.ct = ui.ct || { q:'' };
+  const me = MH.me;
+  $('#p-friends').innerHTML = `
+    <div class="page-head"><h2 class="page-title"><i class='bx bx-book-contact'></i>${tx('Contacts')}</h2><span class="spacer"></span><button onclick="contactNew()"><i class='bx bx-user-plus'></i> ${tx('Add contact')}</button></div>
+    ${mhOnline() && me ? `<div class="card mh-mynum"><div class="row">${mhAv(me, 46)}<div class="grow"><small class="muted">${tx('Your Minty number')}</small><b class="mh-num no-tr">${mhFmt(me.number)}</b>${me.user ? `<small class="muted no-tr">@${esc(me.user)}</small>` : ''}</div><button class="ghost sm" onclick="mhCopy('${me.number}')"><i class='bx bx-copy'></i> ${tx('Copy')}</button></div><p class="tiny muted mt">${tx('Give your Minty number to friends anywhere in the world so they can add you. Adding someone never sends them a message.')}</p></div>` : mhOffHTML()}
+    <div class="mh-search"><i class='bx bx-search'></i><input id="ct-q" placeholder="${tx('Search contacts')}" value="${esc(ui.ct.q)}" oninput="ui.ct.q=this.value; contactsListPaint()"></div>
+    <div class="list" id="ct-list"></div>`;
+  contactsListPaint();
+};
+function contactsListPaint() {
+  const el = $('#ct-list'); if (!el) return;
+  const q = (ui.ct.q || '').trim().toLowerCase().replace(/\s/g, ''), t = today();
+  const next = f => { if (!f.birthday) return null; let d = `${t.slice(0, 4)}-${f.birthday.slice(5)}`; if (d < t) d = `${+t.slice(0, 4) + 1}-${f.birthday.slice(5)}`; return dayDiff(t, d); };
+  const list = (D.friends || []).slice().sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity:'base' }))
+    .filter(f => !q || [f.name, f.email, f.user, f.num, mhFmt(f.num)].some(v => String(v || '').toLowerCase().replace(/\s/g, '').includes(q)));
+  el.innerHTML = list.map(f => { const n = next(f), p = f.mid ? MH.people[f.mid] : null; if (f.mid && !p) mhPerson(f.mid);
+    return `<div class="item mh-ct" onclick="contactOpen('${f.id}')">${f.mid ? mhAv(p || { emoji:'🌿' }, 42) : `<span class="mh-av" style="width:42px;height:42px;font-size:22px">${n === 0 ? '🎂' : '😊'}</span>`}
+      <div class="grow"><b><span class="no-tr">${esc(f.name)}</span>${f.mid ? ' <span class="mint-leaf" title="' + tx('Minty user') + '">🌿</span>' : ''}</b>
+      <span class="small muted">${f.mid ? `<span class="no-tr">${mhFmt(f.num)}</span>${p && p.name && p.name !== f.name ? ` · <span class="no-tr">${esc(p.name)}</span>` : ''}` : esc(f.email || tx('Not on Minty'))}${f.birthday ? ` · 🎂 ${pd(f.birthday).getDate()} ${MONTHS[pd(f.birthday).getMonth()]}` : ''}</span></div>
+      ${n !== null && n <= 14 ? `<span class="badge ${n === 0 ? 'red' : 'warn'}">${n === 0 ? tx('Today!') : tx('in {n} days', { n })}</span>` : ''}
+      ${f.mid ? `<button class="icon" title="${tx('Write Minty Mail')}" onclick="event.stopPropagation(); mmCompose({ to:['${f.mid}'] })"><i class='bx bx-envelope'></i></button><button class="icon" title="${tx('Minty Meet')}" onclick="event.stopPropagation(); nav('meet')"><i class='bx bx-video'></i></button>` : ''}
+    </div>`; }).join('') || `<div class="card empty"><span class="big">📇</span>${q ? tx('No contact matches that.') : tx('No contacts yet. Tap Add contact and type a friend\'s Minty number.')}</div>`;
+}
+function mhCopy(num) { const v = mhFmt(num); (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast('📋 ' + tx('Copied'))).catch(() => toast(v, 6000)); }
+function contactNew() {
+  modal(`<h3>➕ ${tx('Add contact')}</h3>
+    <div class="mh-tabs"><button class="on" id="cn-t1" onclick="contactNewTab(1)">🌿 ${tx('Minty user')}</button><button id="cn-t2" onclick="contactNewTab(2)">📒 ${tx('Someone without Minty')}</button></div>
+    <div id="cn-1">${mhOnline() ? `<label class="lbl">${tx('Minty number or username')}</label><div class="row nowrap"><input id="cn-q" placeholder="+123 000 00 000 00" autocomplete="off" autofocus onkeydown="if(event.key==='Enter') contactFind()"><button id="cn-go" onclick="contactFind()"><i class='bx bx-search'></i></button></div>
+      <p class="tiny muted">${tx('Works for friends in any school or country. Adding someone does not send them anything.')}</p><div id="cn-res"></div>` : mhOffHTML()}</div>
+    <div id="cn-2" class="hidden"><label class="lbl">${tx('Name')}</label><input id="cn-n" maxlength="40"><label class="lbl">${tx('Email (optional)')}</label><input id="cn-e" maxlength="80" inputmode="email"><label class="lbl">${tx('Birthday (optional)')}</label><input id="cn-b" type="date">
+      <div class="row mt"><span class="spacer"></span><button onclick="contactPlain()"><i class='bx bx-plus'></i> ${tx('Add')}</button></div></div>
+    <div class="row mt"><span class="spacer"></span><button class="ghost" onclick="closeModal()">${tx('Close')}</button></div>`);
+}
+function contactNewTab(n) { $('#cn-t1').classList.toggle('on', n === 1); $('#cn-t2').classList.toggle('on', n === 2); $('#cn-1').classList.toggle('hidden', n !== 1); $('#cn-2').classList.toggle('hidden', n !== 2); }
+async function contactFind() {
+  const res = $('#cn-res'), btn = $('#cn-go'); res.innerHTML = `<p class="small muted"><i class='bx bx-loader-alt bx-spin'></i> ${tx('Looking...')}</p>`; btn.disabled = true;
+  try {
+    const p = await mhFind($('#cn-q').value); MH._found = p;
+    const mine = p.uid === MH.uid, have = mhContactOf(p.uid);
+    res.innerHTML = `<div class="mh-person">${mhAv(p, 52)}<div class="grow"><b class="no-tr">${esc(p.name)}</b><small class="no-tr">${mhFmt(p.number)}${p.user ? ' · @' + esc(p.user) : ''}</small><small>${p.chat ? '💬 ' + tx('Minty Chat') : '🌿 ' + tx('Minty School Buddy')}${p.at ? ' · ' + tx('on Minty since {d}', { d:mhAgo(p.at) }) : ''}</small></div></div>
+      ${mine ? `<p class="small">${tx('That is you!')}</p>` : have ? `<p class="small">${tx('{n} is already in your contacts.', { n:esc(have.name) })}</p>` : `<label class="lbl">${tx('Name in my contacts (only you see it)')}</label><input id="cn-as" maxlength="40" value="${esc(p.name)}"><div class="row mt"><span class="spacer"></span><button onclick="contactFoundAdd()"><i class='bx bx-user-plus'></i> ${tx('Add to contacts')}</button></div>`}`;
+  } catch(e) { res.innerHTML = `<p class="small" style="color:var(--danger)">${esc(e.message || e)}</p>`; }
+  btn.disabled = false;
+}
+function contactFoundAdd() { const p = MH._found; if (!p) return; contactAdd(p, $('#cn-as').value); closeModal(); if (ui.page === 'friends') R.friends(); }
+function contactPlain() { const name = $('#cn-n').value.trim(); if (!name) return toast(tx('Add a name')); D.friends.push({ id:uid(), name:name.slice(0, 40), email:$('#cn-e').value.trim(), birthday:$('#cn-b').value }); save(); closeModal(); R.friends(); }
+function contactOpen(cid) {
+  const f = D.friends.find(x => same(x.id, cid)); if (!f) return;
+  const p = f.mid ? (MH.people[f.mid] || {}) : null;
+  modal(`<div class="mh-person big">${f.mid ? mhAv(p, 60) : '<span class="mh-av" style="width:60px;height:60px;font-size:32px">😊</span>'}<div class="grow"><b class="no-tr">${esc(f.name)}</b>${f.mid ? `<small class="no-tr">${mhFmt(f.num)}${f.user ? ' · @' + esc(f.user) : ''}</small><small>${p && p.name ? tx('Their Minty name: {n}', { n:esc(p.name) }) : ''}</small>` : `<small>${tx('Not on Minty')}</small>`}</div></div>
+    <label class="lbl">${tx('Name in my contacts (only you see it)')}</label><input id="co-n" maxlength="40" value="${esc(f.name)}">
+    ${f.mid ? '' : `<label class="lbl">${tx('Email (optional)')}</label><input id="co-e" maxlength="80" value="${esc(f.email || '')}">`}
+    <label class="lbl">${tx('Birthday (optional)')}</label><input id="co-b" type="date" value="${esc(f.birthday || '')}">
+    <div class="row mt wrap">${f.mid ? `<button class="mint" onclick="closeModal(); mmCompose({ to:['${f.mid}'] })"><i class='bx bx-envelope'></i> ${tx('Write Minty Mail')}</button><button class="ghost" onclick="closeModal(); nav('meet')"><i class='bx bx-video'></i> ${tx('Meet')}</button><button class="ghost" onclick="mhCopy('${f.num}')"><i class='bx bx-copy'></i> ${tx('Copy number')}</button>` : f.email && f.email.includes('@') ? `<a class="btn ghost" href="https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(f.email)}" target="_blank" rel="noopener"><i class='bx bx-envelope'></i> ${tx('Email with Gmail')}</a>` : ''}
+      <span class="spacer"></span><button class="danger" onclick="contactDel('${f.id}')"><i class='bx bx-trash'></i> ${tx('Remove')}</button><button onclick="contactSave('${f.id}')">${tx('Save')}</button></div>`);
+}
+function contactSave(cid) { const f = D.friends.find(x => same(x.id, cid)); if (!f) return; f.name = $('#co-n').value.trim().slice(0, 40) || f.name; if ($('#co-e')) f.email = $('#co-e').value.trim(); f.birthday = $('#co-b').value; save(); closeModal(); R.friends(); toast(tx('Saved')); }
+function contactDel(cid) { const f = D.friends.find(x => same(x.id, cid)); if (!f) return; confirmBox(tx('Remove {n} from your contacts? They are not told, and your Minty Mail with them stays.', { n:f.name }), () => { D.friends = D.friends.filter(x => !same(x.id, cid)); save(); R.friends(); }, tx('Remove')); }
+function addFriend() { contactNew(); }
+function chatWith() { return nav('meet'); }
+
+/* =========================================================
+   MINTY MAIL  (inside Minty only: never a real email address)
+   ========================================================= */
+function mmList() { return Object.entries(MH.mail || {}).map(([id, m]) => ({ id, ...m })).filter(m => m && m.from && !(m.box === 'in' && MH.blocks[m.from])); }
+function mmUnread() { return mmList().filter(m => m.box === 'in' && !m.read && !m.arch).length; }
+function mmConvs(box, q) {
+  const byC = {}; mmList().forEach(m => { (byC[m.conv || m.id] = byC[m.conv || m.id] || []).push(m); });
+  let convs = Object.entries(byC).map(([c, ms]) => { ms.sort((a, b) => (a.at || 0) - (b.at || 0)); return { c, ms, last:ms[ms.length - 1] }; });
+  convs = convs.filter(v => box === 'arch' ? v.ms.every(m => m.arch) : box === 'sent' ? v.ms.some(m => m.box === 'sent') && !v.ms.every(m => m.arch) : v.ms.some(m => m.box === 'in') && !v.ms.every(m => m.arch));
+  if (q) { q = q.toLowerCase(); convs = convs.filter(v => v.ms.some(m => [m.subj, m.body, mhName(m.from), ...Object.keys(m.to || {}).map(mhName)].some(s => String(s || '').toLowerCase().includes(q)))); }
+  return convs.sort((a, b) => (b.last.at || 0) - (a.last.at || 0));
+}
+R.mmail = () => {
+  ui.mm = ui.mm || { box:'in', q:'', open:null };
+  const M = ui.mm, n = mmUnread(), boxes = [['in', 'bx-inbox', 'Inbox'], ['sent', 'bx-send', 'Sent'], ['arch', 'bx-archive', 'Archive']];
+  $('#p-mmail').innerHTML = `
+    <div class="page-head"><h2 class="page-title"><i class='bx bx-envelope'></i>${tx('Minty Mail')}</h2><span class="spacer"></span><button onclick="mmCompose()"><i class='bx bx-edit'></i> ${tx('Compose')}</button></div>
+    ${mhOnline() ? '' : mhOffHTML()}
+    <div class="mm-wrap ${M.open || M.compose ? 'reading' : ''}">
+      <aside class="mm-side card">
+        <button class="mm-new" onclick="mmCompose()"><i class='bx bx-edit'></i> ${tx('Compose')}</button>
+        ${boxes.map(([b, ic, lb]) => `<button class="mm-box ${M.box === b && !M.compose ? 'on' : ''}" data-b="${b}" onclick="ui.mm.box='${b}'; ui.mm.open=null; ui.mm.compose=null; R.mmail()"><i class='bx ${ic}'></i>${tx(lb)}${b === 'in' && n ? `<span class="count">${n}</span>` : ''}</button>`).join('')}
+        <button class="mm-box" onclick="nav('mail')"><i class='bx bx-mail-send'></i>${tx('Email a teacher')}</button>
+        <p class="tiny muted mm-note">🔒 ${tx('Minty Mail only works between Minty users, anywhere in the world. It is not a Gmail or Outlook address.')}</p>
+      </aside>
+      <section class="mm-main card" id="mm-main"></section>
+    </div>`;
+  mmMainPaint();
+};
+function mmMainPaint() {
+  const el = $('#mm-main'); if (!el) return; const M = ui.mm;
+  if (M.compose) return mmComposerPaint(el);
+  if (M.open) return mmConvPaint(el, M.open);
+  const convs = mmConvs(M.box, M.q.trim());
+  el.innerHTML = `<div class="mh-search"><i class='bx bx-search'></i><input id="mm-q" placeholder="${tx('Search mail')}" value="${esc(M.q)}" oninput="ui.mm.q=this.value; mmListOnly()"></div><div id="mm-list" class="mm-list"></div>`;
+  mmListOnly();
+}
+function mmListOnly() {
+  const el = $('#mm-list'); if (!el) return; const M = ui.mm, convs = mmConvs(M.box, M.q.trim());
+  el.innerHTML = convs.map(v => { const L = v.last, unread = v.ms.some(m => m.box === 'in' && !m.read && !m.arch), other = L.box === 'sent' ? Object.keys(L.to || {}) : [L.from];
+    const who = M.box === 'sent' ? tx('To: {n}', { n:Object.keys(L.to || {}).map(mhName).join(', ') }) : [...new Set(v.ms.map(m => m.box === 'sent' ? tx('Me') : mhName(m.from)))].join(', ');
+    return `<button class="mm-row ${unread ? 'unread' : ''}" onclick="mmOpen('${v.c}')">${mhAv(MH.people[other[0]] || {}, 38)}<span class="grow"><span class="mm-top"><b class="no-tr">${esc(who)}</b>${v.ms.length > 1 ? `<span class="mm-cnt">${v.ms.length}</span>` : ''}<span class="spacer"></span><small>${mhAgo(L.at)}</small></span><span class="mm-subj no-tr">${esc(v.ms[0].subj || tx('(no subject)'))}</span><span class="mm-prev no-tr">${esc(String(L.body || '').slice(0, 110))}</span></span>${unread ? '<i class="mm-dot"></i>' : ''}</button>`; }).join('')
+    || `<div class="empty"><span class="big">${M.box === 'in' ? '📭' : M.box === 'sent' ? '📤' : '🗄️'}</span>${M.q ? tx('No mail matches that.') : M.box === 'in' ? tx('No mail yet. When someone writes to you, it shows here.') : M.box === 'sent' ? tx('Mail you send shows here.') : tx('Archived mail shows here.')}</div>`;
+}
+function mmOpen(c) {
+  ui.mm = ui.mm || { box:'in', q:'' }; ui.mm.open = c; ui.mm.compose = null;
+  if (ui.page !== 'mmail') nav('mmail'); else R.mmail();
+  const me = MH.uid, ups = {};
+  mmList().filter(m => (m.conv || m.id) === c && m.box === 'in' && !m.read).forEach(m => { ups[`mmail/${me}/${m.id}/read`] = true; });
+  Object.entries(MH.notes).forEach(([id, n]) => { if (n.t === 'mail' && n.conv === c && !n.read) ups[`mnote/${me}/${id}/read`] = true; });
+  if (Object.keys(ups).length && mhOnline()) mhRef('').update(ups).catch(e => console.warn(e));
+}
+function mmConvPaint(el, c) {
+  const ms = mmList().filter(m => (m.conv || m.id) === c).sort((a, b) => (a.at || 0) - (b.at || 0));
+  if (!ms.length) { ui.mm.open = null; return mmMainPaint(); }
+  const arch = ms.every(m => m.arch), last = ms[ms.length - 1], people = new Set(); ms.forEach(m => { people.add(m.from); Object.keys(m.to || {}).forEach(t => people.add(t)); }); people.delete(MH.uid);
+  const others = [...people], blocked = others.filter(o => MH.blocks[o]);
+  el.innerHTML = `<div class="mm-bar"><button class="ghost sm" onclick="ui.mm.open=null; R.mmail()"><i class='bx bx-arrow-back'></i> ${tx('Back')}</button><span class="spacer"></span>
+      <button class="ghost sm" onclick="mmArchive('${c}', ${!arch})"><i class='bx ${arch ? 'bx-inbox' : 'bx-archive'}'></i> ${arch ? tx('Move to Inbox') : tx('Archive')}</button>
+      <button class="ghost sm" onclick="mmDelete('${c}')"><i class='bx bx-trash'></i></button></div>
+    <h3 class="mm-h no-tr">${esc(ms[0].subj || tx('(no subject)'))}</h3>
+    <p class="small muted">${tx('With')}: ${others.map(o => `<button class="linkish no-tr" onclick="mmPerson('${o}')">${esc(mhName(o))}</button>`).join(', ') || tx('Me')}</p>
+    <div class="mm-thread">${ms.map(m => `<div class="mm-msg ${m.box === 'sent' ? 'mine' : ''}"><div class="mm-mh">${mhAv(m.box === 'sent' ? MH.me : MH.people[m.from] || {}, 32)}<b class="no-tr">${esc(m.box === 'sent' ? tx('Me') : mhName(m.from))}</b><small class="muted">${m.box === 'sent' ? tx('to {n}', { n:Object.keys(m.to || {}).map(mhName).join(', ') }) : ''}</small><span class="spacer"></span><small class="muted" title="${esc(mhDate(m.at))}">${mhAgo(m.at)}</small></div><div class="mm-body no-tr">${mhText(m.body)}</div></div>`).join('')}</div>
+    ${blocked.length ? `<p class="small muted">🚫 ${tx('You blocked {n}. Their new mail is hidden.', { n:esc(blocked.map(mhName).join(', ')) })}</p>` : `<div class="row mt"><button onclick="mmReply('${c}')"><i class='bx bx-reply'></i> ${tx('Reply')}</button></div>`}`;
+  others.forEach(o => mhPerson(o));
+}
+function mmPerson(id) {
+  const p = MH.people[id] || {}, c = mhContactOf(id);
+  modal(`<div class="mh-person big">${mhAv(p, 60)}<div class="grow"><b class="no-tr">${esc(c ? c.name : p.name || tx('Minty user'))}</b><small class="no-tr">${mhFmt(p.number)}${p.user ? ' · @' + esc(p.user) : ''}</small></div></div>
+    <div class="row mt wrap">${c ? `<button class="ghost" onclick="closeModal(); nav('friends'); contactOpen('${c.id}')"><i class='bx bx-book-contact'></i> ${tx('Open contact')}</button>` : p.number ? `<button class="ghost" onclick="contactAdd(MH.people['${id}']); closeModal()"><i class='bx bx-user-plus'></i> ${tx('Add to contacts')}</button>` : ''}
+    <span class="spacer"></span>${MH.blocks[id] ? `<button class="ghost" onclick="mmBlock('${id}', false)">${tx('Unblock')}</button>` : `<button class="danger" onclick="mmBlock('${id}', true)"><i class='bx bx-block'></i> ${tx('Block')}</button>`}<button onclick="closeModal()">${tx('Close')}</button></div>`);
+}
+function mmBlock(id, on) {
+  const go = () => mhRef(`blocks/${MH.uid}/${id}`).set(on ? true : null).then(() => { closeModal(); toast(on ? tx('Blocked. You will not see their mail.') : tx('Unblocked')); R.mmail(); }).catch(e => toast(e.message));
+  if (on) confirmBox(tx('Block {n}? You will not see mail from them, and they cannot write to you. This also blocks them in Minty Chat.', { n:mhName(id) }), go, tx('Block')); else go();
+}
+function mmArchive(c, on) { const ups = {}; mmList().filter(m => (m.conv || m.id) === c).forEach(m => { ups[`mmail/${MH.uid}/${m.id}/arch`] = on ? true : null; }); mhRef('').update(ups).then(() => { toast(on ? tx('Archived') : tx('Moved to Inbox')); ui.mm.open = null; R.mmail(); }).catch(e => toast(e.message)); }
+function mmDelete(c) { confirmBox(tx('Delete this conversation from your Minty Mail? The other person keeps their copy.'), () => { const ups = {}; mmList().filter(m => (m.conv || m.id) === c).forEach(m => { ups[`mmail/${MH.uid}/${m.id}`] = null; }); mhRef('').update(ups).then(() => { ui.mm.open = null; R.mmail(); }).catch(e => toast(e.message)); }); }
+function mmReply(c) {
+  const ms = mmList().filter(m => (m.conv || m.id) === c).sort((a, b) => (a.at || 0) - (b.at || 0)), last = ms[ms.length - 1], to = new Set();
+  ms.forEach(m => { to.add(m.from); Object.keys(m.to || {}).forEach(t => to.add(t)); }); to.delete(MH.uid);
+  const s = ms[0].subj || ''; mmCompose({ to:[...to].filter(t => !MH.blocks[t]), subj:/^re:/i.test(s) ? s : 'Re: ' + s, conv:c, re:last.id });
+}
+function mmCompose(o = {}) {
+  ui.mm = ui.mm || { box:'in', q:'' };
+  ui.mm.compose = { to:(o.to || []).slice(0, 5), subj:o.subj || '', body:o.body || '', conv:o.conv || null, re:o.re || null };
+  ui.mm.open = null;
+  if (ui.page !== 'mmail') nav('mmail'); else R.mmail();
+  (o.to || []).forEach(t => mhPerson(t));
+}
+function mmComposerPaint(el) {
+  const C = ui.mm.compose, contacts = (D.friends || []).filter(f => f.mid);
+  el.innerHTML = `<div class="mm-bar"><button class="ghost sm" onclick="mmDiscard()"><i class='bx bx-arrow-back'></i> ${tx('Back')}</button><span class="spacer"></span><b>${C.conv ? tx('Reply') : tx('New Minty Mail')}</b></div>
+    <div class="mm-comp">
+      <label class="lbl">${tx('To')}</label>
+      <div class="mm-to" onclick="$('#mm-to-in') && $('#mm-to-in').focus()"><span id="mm-chips"></span><input id="mm-to-in" list="mm-ct" placeholder="${C.to.length ? '' : tx('Contact name, Minty number or username')}" autocomplete="off" onkeydown="if(event.key==='Enter'||event.key===','){event.preventDefault(); mmAddTo(this.value)}" onchange="mmAddTo(this.value)"></div>
+      <datalist id="mm-ct">${contacts.map(f => `<option value="${esc(f.name)}">${mhFmt(f.num)}</option>`).join('')}</datalist>
+      ${contacts.length ? `<div class="mm-pick">${contacts.slice(0, 12).map(f => `<button class="chip" onclick="mmAddTo('${f.mid}', true)">${esc(f.name)}</button>`).join('')}</div>` : `<p class="tiny muted">${tx('Tip: add people in Contacts, then pick them here.')}</p>`}
+      <p class="small" id="mm-to-err" style="color:var(--danger)"></p>
+      <label class="lbl">${tx('Subject')}</label><input id="mm-subj" maxlength="120" value="${esc(C.subj)}" oninput="ui.mm.compose.subj=this.value">
+      <label class="lbl">${tx('Message')}</label><textarea id="mm-body" rows="9" maxlength="5000" placeholder="${tx('Write your message...')}" oninput="ui.mm.compose.body=this.value">${esc(C.body)}</textarea>
+      <div class="row mt"><span class="tiny muted">${tx('Be kind. Never share your password, address or phone number.')}</span><span class="spacer"></span><button id="mm-send" onclick="mmSend()"><i class='bx bx-send'></i> ${tx('Send')}</button></div>
+    </div>`;
+  mmChips();
+}
+function mmChips() { const el = $('#mm-chips'); if (!el) return; el.innerHTML = ui.mm.compose.to.map(t => `<span class="mm-chip no-tr">${esc(mhName(t))}${MH.people[t] && MH.people[t].number ? ` <small>${mhFmt(MH.people[t].number)}</small>` : ''}<button onclick="event.stopPropagation(); ui.mm.compose.to=ui.mm.compose.to.filter(x=>x!=='${t}'); mmChips()">×</button></span>`).join(''); const i = $('#mm-to-in'); if (i) i.placeholder = ui.mm.compose.to.length ? '' : tx('Contact name, Minty number or username'); }
+async function mmAddTo(v, isUid) {
+  const C = ui.mm.compose, inp = $('#mm-to-in'), err = $('#mm-to-err'); v = String(v || '').trim(); if (!v) return; if (err) err.textContent = '';
+  try {
+    let id = null;
+    if (isUid) id = v;
+    else { const c = (D.friends || []).find(f => f.mid && f.name.toLowerCase() === v.toLowerCase()); if (c) id = c.mid; else { if (!mhOnline()) throw new Error(mhWhyOff()); const p = await mhFind(v); id = p.uid; } }
+    if (id === MH.uid) throw new Error(tx('That is you!'));
+    if (MH.blocks[id]) throw new Error(tx('You blocked {n}.', { n:mhName(id) }));
+    if (!C.to.includes(id)) { if (C.to.length >= 5) throw new Error(tx('Up to 5 people per Minty Mail.')); C.to.push(id); }
+    if (inp) inp.value = ''; await mhPerson(id); mmChips();
+  } catch(e) { if (err) err.textContent = e.message || String(e); }
+}
+function mmDiscard() { const C = ui.mm.compose; const go = () => { ui.mm.compose = null; R.mmail(); }; if (C && String(C.body || '').trim()) confirmBox(tx('Throw away this message?'), go, tx('Discard')); else go(); }
+async function mmSend() {
+  const C = ui.mm.compose, btn = $('#mm-send'), err = $('#mm-to-err');
+  const pend = ($('#mm-to-in') || {}).value; if (pend && pend.trim()) await mmAddTo(pend);
+  C.subj = $('#mm-subj').value.trim().slice(0, 120); C.body = $('#mm-body').value.replace(/\s+$/, '').slice(0, 5000);
+  if (!mhOnline()) return toast(mhWhyOff());
+  if (!C.to.length) { err.textContent = tx('Add who the mail is for.'); return; }
+  if (!C.body.trim()) return toast(tx('Write a message first.'));
+  btn.disabled = true; btn.innerHTML = `<i class='bx bx-loader-alt bx-spin'></i>`;
+  try {
+    const me = MH.uid;
+    for (const t of C.to) { const bl = await mhGet(`blocks/${t}/${me}`).catch(() => null); if (bl) throw new Error(tx('{n} is not taking Minty Mail from you.', { n:mhName(t) })); }
+    const id = mhRef('mmail').push().key, conv = C.conv || id, to = Object.fromEntries(C.to.map(t => [t, true]));
+    const msg = { from:me, to, subj:C.subj, body:C.body, at:mhTS(), conv, ...(C.re ? { re:C.re } : {}) };
+    const ups = { [`mmail/${me}/${id}`]:{ ...msg, box:'sent' }, [`mrate/${me}`]:mhTS() };
+    C.to.forEach(t => { ups[`mmail/${t}/${id}`] = { ...msg, box:'in' }; ups[`mnote/${t}/${id}`] = { t:'mail', from:me, ref:id, conv, title:(C.subj || C.body).slice(0, 160), at:mhTS() }; });
+    await fbTimeout(mhRef('').update(ups), 30000);
+    toast('📨 ' + tx('Sent!')); ui.mm.compose = null; ui.mm.open = conv; ui.mm.box = 'sent'; R.mmail();
+  } catch(e) { btn.disabled = false; btn.innerHTML = `<i class='bx bx-send'></i> ${tx('Send')}`; toast('⚠️ ' + (mhDenied(e) ? tx('Not sent. Wait a few seconds and try again.') : e.message || String(e)), 5000); }
+}
+
+/* =========================================================
+   NOTIFICATION CENTER
+   ========================================================= */
+function anns() {
+  const list = [{ ...MH_RELEASE, builtin:true }, ...Object.entries(MH.ann || {}).filter(([id, a]) => a && a.title && (!MH.creator || a.by === MH.creator)).map(([id, a]) => ({ id:'ann-' + id, key:id, ...a }))];
+  return list.sort((a, b) => (b.at || 0) - (a.at || 0));
+}
+function mhKind(k) { return MH_ANN_KINDS.find(x => x[0] === k) || MH_ANN_KINDS[5]; }
+function mhCat(k) { return MH_FB_CATS.find(x => x[0] === k) || MH_FB_CATS[4]; }
+/* school reminders become saved notifications, once each */
+function schoolNotifs() {
+  D.notifs = Array.isArray(D.notifs) ? D.notifs : []; const have = new Set(D.notifs.map(n => n.id)), t = today(), tm = ds(addDays(new Date(), 1)), add = [];
+  const push = (id, ic, title, sub, page) => { if (!have.has(id)) { add.push({ id, ic, title, sub, page, at:Date.now() }); have.add(id); } };
+  (D.tasks || []).filter(x => !x.done && !x.archived && x.due === tm).forEach(x => push(`hw:${x.id}:${tm}`, '📝', tx('Due tomorrow: {t}', { t:x.title }), tx('Homework'), 'homework'));
+  (D.tasks || []).filter(x => !x.done && !x.archived && x.due === t).forEach(x => push(`hwt:${x.id}:${t}`, '⏰', tx('Due today: {t}', { t:x.title }), tx('Homework'), 'homework'));
+  (D.events || []).filter(e => e.date === tm || e.start === tm).forEach(e => push(`ev:${e.id}:${tm}`, '📅', tx('Tomorrow: {t}', { t:e.title || e.name || '' }), tx('Calendar'), 'calendar'));
+  (D.friends || []).filter(f => f.birthday && f.birthday.slice(5) === t.slice(5)).forEach(f => push(`bd:${f.id}:${t}`, '🎂', tx('It is {n}\'s birthday today!', { n:f.name }), tx('Contacts'), 'friends'));
+  if (typeof awayNow === 'function' && awayNow()) push(`hol:${t}`, '🏖️', tx('Holiday mode is on. Your streaks are safe today.'), tx('Settings'), 'settings');
+  if (add.length) { D.notifs = [...add, ...D.notifs].filter(n => n.at > Date.now() - 60 * 864e5).slice(0, 200); save(); }
+  return D.notifs;
+}
+function notifItems() {
+  const read = D.annRead || {}, out = [];
+  Object.entries(MH.notes || {}).forEach(([id, n]) => {
+    if (n.t === 'mail' && MH.blocks[n.from]) return;
+    if (n.t === 'fb' && !mhIsCreator()) return;
+    out.push(n.t === 'mail' ? { key:'n:' + id, kind:'mail', ic:'✉️', title:tx('Minty Mail from {n}', { n:mhName(n.from) }), sub:n.title || '', at:n.at, read:!!n.read, open:() => mmOpen(n.conv || n.ref), mark:() => mhRef(`mnote/${MH.uid}/${id}/read`).set(true) }
+      : { key:'n:' + id, kind:'dev', ic:'📨', title:tx('New feedback'), sub:n.title || '', at:n.at, read:!!n.read, open:() => { ui.dev = ui.dev || {}; ui.dev.open = n.ref; nav('devbox'); }, mark:() => mhRef(`mnote/${MH.uid}/${id}/read`).set(true) });
+  });
+  anns().forEach(a => out.push({ key:'a:' + a.id, kind:'minty', ic:mhKind(a.kind)[1], official:true, title:a.title, sub:String(a.body || '').split('\n')[0].slice(0, 120), at:a.at, read:!!read[a.id], open:() => annOpen(a.id), mark:() => { D.annRead = { ...(D.annRead || {}), [a.id]:1 }; save(); } }));
+  schoolNotifs().forEach(s => out.push({ key:'s:' + s.id, kind:'school', ic:s.ic, title:s.title, sub:s.sub, at:s.at, read:!!s.read, open:() => nav(s.page || 'dashboard'), mark:() => { s.read = 1; save(); } }));
+  return out.sort((a, b) => (b.at || 0) - (a.at || 0));
+}
+function notifUnread() { try { return notifItems().filter(n => !n.read).length; } catch(e) { return 0; } }
+R.notifs = () => {
+  ui.nf = ui.nf || { f:'all' };
+  const items = notifItems(), F = ui.nf.f, n = items.filter(x => !x.read).length;
+  const show = items.filter(x => F === 'all' || (F === 'unread' ? !x.read : x.kind === F || (F === 'minty' && x.kind === 'dev')));
+  MH._nf = Object.fromEntries(items.map(x => [x.key, x]));
+  const filters = [['all', 'All'], ['unread', 'Unread'], ['mail', 'Mail'], ['minty', 'Minty news'], ['school', 'School']];
+  $('#p-notifs').innerHTML = `
+    <div class="page-head"><h2 class="page-title"><i class='bx bx-bell'></i>${tx('Notifications')}</h2><span class="spacer"></span>${n ? `<button class="ghost" onclick="notifAllRead()"><i class='bx bx-check-double'></i> ${tx('Mark all as read')}</button>` : ''}</div>
+    ${mhOnline() || AIX.inClaude ? '' : mhOffHTML()}
+    <div class="mh-tabs nf-tabs">${filters.map(([k, l]) => `<button class="${F === k ? 'on' : ''}" onclick="ui.nf.f='${k}'; R.notifs()">${tx(l)}${k === 'unread' && n ? ` <span class="count">${n}</span>` : ''}</button>`).join('')}</div>
+    <div class="nf-list card">${show.map(x => `<div class="nf-row ${x.read ? '' : 'unread'}" onclick="notifOpen('${x.key}')"><span class="nf-ic">${x.ic}</span><span class="grow"><span class="nf-t">${x.official ? `<span class="nf-off"><i class='bx bxs-badge-check'></i> ${tx('Official Minty')}</span>` : ''}<b class="no-tr">${esc(x.title)}</b></span>${x.sub ? `<small class="no-tr">${esc(x.sub)}</small>` : ''}<small class="muted">${mhAgo(x.at)}</small></span>${x.read ? '' : `<button class="icon sm" title="${tx('Mark as read')}" onclick="event.stopPropagation(); notifMark('${x.key}')"><i class='bx bx-check'></i></button>`}</div>`).join('')
+      || `<div class="empty"><span class="big">🔔</span>${F === 'unread' ? tx('All caught up!') : tx('No notifications yet.')}</div>`}</div>
+    ${F === 'minty' || F === 'all' ? '' : ''}`;
+}
+function notifOpen(k) { const x = MH._nf && MH._nf[k]; if (!x) return; if (!x.read) Promise.resolve(x.mark()).catch(() => {}); x.open(); mhPaint(); }
+function notifMark(k) { const x = MH._nf && MH._nf[k]; if (!x) return; Promise.resolve(x.mark()).then(() => { if (ui.page === 'notifs') R.notifs(); mhPaint(); }).catch(e => toast(e.message)); }
+function notifAllRead() {
+  const ups = {}; Object.entries(MH.notes || {}).forEach(([id, n]) => { if (!n.read) ups[`mnote/${MH.uid}/${id}/read`] = true; });
+  D.annRead = { ...(D.annRead || {}) }; anns().forEach(a => { D.annRead[a.id] = 1; }); (D.notifs || []).forEach(s => { s.read = 1; }); save();
+  (Object.keys(ups).length && mhOnline() ? mhRef('').update(ups) : Promise.resolve()).then(() => { R.notifs(); mhPaint(); toast(tx('All caught up!')); }).catch(e => toast(e.message));
+}
+function annOpen(id) {
+  const a = anns().find(x => x.id === id); if (!a) return; D.annRead = { ...(D.annRead || {}), [a.id]:1 }; save(); mhPaint();
+  const k = mhKind(a.kind);
+  modal(`<div class="ann-head"><span class="ann-ic">${k[1]}</span><div><span class="nf-off"><i class='bx bxs-badge-check'></i> ${tx('Official Minty announcement')}</span><h3 class="no-tr">${esc(a.title)}</h3><small class="muted">${tx(k[2])}${a.ver ? ' · v' + esc(a.ver) : ''} · ${esc(mhDate(a.at))}</small></div></div>
+    <div class="ann-body no-tr">${mhText(a.body || '')}</div>
+    <div class="row mt"><button class="ghost" onclick="closeModal(); ui.nf={f:'minty'}; nav('notifs')">${tx('All Minty news')}</button><span class="spacer"></span><button onclick="closeModal()">${tx('Close')}</button></div>`);
+  if (ui.page === 'notifs') R.notifs();
+}
+/* badges on the bell, the menu and the More button */
+function mhPaint() {
+  const n = notifUnread(), m = mmUnread();
+  [['#nf-count', n], ['#mm-count', m]].forEach(([s, v]) => { const el = $(s); if (el) { el.textContent = v > 99 ? '99+' : v; el.classList.toggle('hidden', !v); } });
+  const bell = $('#tb-bell-n'); if (bell) { bell.textContent = n > 99 ? '99+' : n; bell.classList.toggle('hidden', !n); }
+  const dot = $('#mc-dot'); if (dot) { dot.textContent = ''; dot.classList.toggle('hidden', !n); }
+  if (ui.page === 'notifs' && !$('#modal:not(.hidden)')) R.notifs();
+  if (ui.page === 'mmail' && ui.mm && !ui.mm.compose) { const c = $('.mm-box[data-b="in"]'); if (c) c.innerHTML = `<i class='bx bx-inbox'></i>${tx('Inbox')}${m ? `<span class="count">${m}</span>` : ''}`; if (ui.mm.open) mmMainPaint(); else mmListOnly(); }
+  if (ui.page === 'devbox' && !$('#modal:not(.hidden)') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) R.devbox();
+  if (ui.page === 'friends' && $('#ct-list') && !document.activeElement.closest('#p-friends .page-head, #modal')) contactsListPaint();
+}
+
+/* =========================================================
+   DEVELOPER: private feedback inbox and official announcements (only the Minty creator account)
+   ========================================================= */
+R.devbox = () => {
+  const el = $('#p-devbox'); if (!el) return;
+  if (!mhIsCreator()) { el.innerHTML = `<div class="page-head"><h2 class="page-title"><i class='bx bx-code-alt'></i>${tx('Developer')}</h2></div><div class="card empty"><span class="big">🔒</span>${tx('Only the Minty developer can open this page.')}</div>`; return; }
+  ui.dev = ui.dev || { f:'new', tab:'fb' };
+  const D2 = ui.dev, all = Object.entries(MH.fb || {}).map(([id, f]) => ({ id, ...f })).sort((a, b) => (b.at || 0) - (a.at || 0));
+  if (D2.open) return devOpen(D2.open);
+  const show = all.filter(f => D2.f === 'all' || f.status === D2.f || (D2.f === 'new' && f.status === 'seen'));
+  el.innerHTML = `<div class="page-head"><h2 class="page-title"><i class='bx bx-code-alt'></i>${tx('Developer')}</h2><span class="spacer"></span><span class="badge mint">🔒 ${tx('Only you can see this page')}</span></div>
+    <div class="mh-tabs"><button class="${D2.tab === 'fb' ? 'on' : ''}" onclick="ui.dev.tab='fb'; R.devbox()">📨 ${tx('Feedback inbox')}${all.filter(f => f.status === 'new').length ? ` <span class="count">${all.filter(f => f.status === 'new').length}</span>` : ''}</button><button class="${D2.tab === 'ann' ? 'on' : ''}" onclick="ui.dev.tab='ann'; R.devbox()">📣 ${tx('Announcements')}</button></div>
+    ${D2.tab === 'ann' ? devAnnHTML() : `<div class="mh-tabs small">${[['new', 'To do'], ['done', 'Done'], ['all', 'All']].map(([k, l]) => `<button class="${D2.f === k ? 'on' : ''}" onclick="ui.dev.f='${k}'; R.devbox()">${tx(l)}</button>`).join('')}</div>
+    <div class="nf-list card">${show.map(f => { const p = MH.people[f.from] || {}; if (!MH.people[f.from]) mhPerson(f.from); const c = mhCat(f.cat);
+      return `<div class="nf-row ${f.status === 'new' ? 'unread' : ''}" onclick="ui.dev.open='${f.id}'; R.devbox()"><span class="nf-ic">${c[1]}</span><span class="grow"><b class="no-tr">${esc(f.subj)}</b><small>${tx(c[2])} · <span class="no-tr">${esc(p.name || tx('Minty user'))}${p.user ? ' @' + esc(p.user) : ''} · ${mhFmt(p.number)}</span></small><small class="muted">${esc(mhDate(f.at))}${f.att ? ' · 📎' : ''}</small></span><span class="badge ${f.status === 'done' ? 'mint' : f.status === 'new' ? 'red' : ''}">${tx(f.status === 'done' ? 'Done' : f.status === 'new' ? 'New' : 'Seen')}</span></div>`; }).join('')
+      || `<div class="empty"><span class="big">📭</span>${tx('No feedback here yet.')}</div>`}</div>`}`;
+};
+function devOpen(id) {
+  const f = MH.fb[id], el = $('#p-devbox'); if (!f) { ui.dev.open = null; return R.devbox(); }
+  const p = MH.people[f.from] || {}, c = mhCat(f.cat);
+  if (f.status === 'new') mhRef(`mfb/${id}/status`).set('seen').catch(() => {});
+  const n = Object.entries(MH.notes).find(([k, x]) => x.t === 'fb' && x.ref === id && !x.read); if (n) mhRef(`mnote/${MH.uid}/${n[0]}/read`).set(true).catch(() => {});
+  el.innerHTML = `<div class="page-head"><button class="ghost sm" onclick="ui.dev.open=null; R.devbox()"><i class='bx bx-arrow-back'></i> ${tx('Back')}</button><span class="spacer"></span><span class="badge">${c[1]} ${tx(c[2])}</span></div>
+    <div class="card"><h3 class="no-tr">${esc(f.subj)}</h3>
+      <div class="mh-person">${mhAv(p, 44)}<div class="grow"><b class="no-tr">${esc(p.name || tx('Minty user'))}</b><small class="no-tr">${p.user ? '@' + esc(p.user) + ' · ' : ''}${mhFmt(p.number)}</small><small class="muted">${esc(mhDate(f.at))}${f.ver ? ' · Minty v' + esc(f.ver) : ''}</small></div></div>
+      <div class="ann-body no-tr">${mhText(f.body)}</div>
+      ${f.att ? `<a href="${esc(f.att)}" target="_blank" rel="noopener"><img class="fb-shot" src="${esc(f.att)}" alt="${tx('Screenshot')}"></a>` : ''}
+      <div class="row mt wrap"><button class="ghost" onclick="mmCompose({ to:['${f.from}'], subj:'Re: ${esc(String(f.subj).replace(/['\\]/g, ''))}' })"><i class='bx bx-reply'></i> ${tx('Reply with Minty Mail')}</button><span class="spacer"></span>
+        ${f.status === 'done' ? `<button class="ghost" onclick="devStatus('${id}', 'seen')">${tx('Not done yet')}</button>` : `<button class="mint" onclick="devStatus('${id}', 'done')"><i class='bx bx-check'></i> ${tx('Mark as done')}</button>`}</div></div>`;
+}
+function devStatus(id, s) { mhRef(`mfb/${id}/status`).set(s).then(() => { toast(s === 'done' ? tx('Marked as done') : tx('Saved')); ui.dev.open = null; R.devbox(); }).catch(e => toast(e.message)); }
+function devAnnHTML() {
+  const mine = Object.entries(MH.ann || {}).map(([id, a]) => ({ id, ...a })).sort((a, b) => (b.at || 0) - (a.at || 0));
+  return `<div class="card"><h3>📣 ${tx('Publish an official announcement')}</h3><p class="small muted">${tx('Everyone on Minty gets it in their Notifications, marked as official.')}</p>
+    <div class="form-grid"><select id="an-k">${MH_ANN_KINDS.map(k => `<option value="${k[0]}">${k[1]} ${tx(k[2])}</option>`).join('')}</select><input id="an-v" maxlength="20" placeholder="${tx('Version (optional), e.g. 2.4.0')}"></div>
+    <input id="an-t" class="mt" maxlength="100" placeholder="${tx('Title, e.g. Minty Mail is here!')}"><textarea id="an-b" class="mt" rows="6" maxlength="3000" placeholder="${tx('What is new? One line per point.')}"></textarea>
+    <div class="row mt"><span class="spacer"></span><button onclick="devAnnPost()"><i class='bx bx-send'></i> ${tx('Publish to everyone')}</button></div></div>
+    <div class="nf-list card">${[{ ...MH_RELEASE, builtin:true }, ...mine].map(a => `<div class="nf-row" onclick="annOpen('${a.builtin ? a.id : 'ann-' + a.id}')"><span class="nf-ic">${mhKind(a.kind)[1]}</span><span class="grow"><b class="no-tr">${esc(a.title)}</b><small class="muted">${esc(mhDate(a.at))}${a.builtin ? ' · ' + tx('built into this version') : ''}</small></span>${a.builtin ? '' : `<button class="icon sm" title="${tx('Delete')}" onclick="event.stopPropagation(); devAnnDel('${a.id}')"><i class='bx bx-trash'></i></button>`}</div>`).join('')}</div>`;
+}
+function devAnnPost() {
+  const t = $('#an-t').value.trim(), b = $('#an-b').value.trim(), k = $('#an-k').value, v = $('#an-v').value.trim();
+  if (!t) return toast(tx('Add a title')); if (!b) return toast(tx('Write what is new.'));
+  confirmBox(tx('Publish "{t}" to everyone on Minty? It shows up in every Notifications page.', { t }), () => {
+    const id = mhRef('mann').push().key;
+    mhRef('mann/' + id).set({ title:t.slice(0, 100), body:b.slice(0, 3000), kind:k, ...(v ? { ver:v.slice(0, 20) } : {}), at:Date.now(), by:MH.uid }).then(() => { toast('📣 ' + tx('Published!')); R.devbox(); }).catch(e => toast('⚠️ ' + (mhDenied(e) ? tx('Only the Minty developer can publish.') : e.message)));
+  }, tx('Publish'));
+}
+function devAnnDel(id) { confirmBox(tx('Delete this announcement for everyone?'), () => mhRef('mann/' + id).remove().then(() => R.devbox()).catch(e => toast(e.message))); }
+
+/* =========================================================
+   SETTINGS: Minty ID, feedback, ratings and reviews
+   ========================================================= */
+function midCardHTML() {
+  const me = MH.me;
+  return `<div class="card" id="mid-card"><h3><i class='bx bx-id-card'></i>${tx('My Minty ID')}</h3>
+    ${mhOnline() && me ? `<div class="row">${mhAv(me, 52)}<div class="grow"><small class="muted">${tx('Minty number')}</small><b class="mh-num no-tr">${mhFmt(me.number)}</b><small class="muted no-tr">${esc(me.name)}${me.user ? ' · @' + esc(me.user) : ''}${me.chat ? ' · 💬 ' + tx('connected to Minty Chat') : ''}</small></div><button class="ghost sm" onclick="mhCopy('${me.number}')"><i class='bx bx-copy'></i> ${tx('Copy')}</button></div>
+      <p class="tiny muted mt">${tx('One Minty number for Minty School Buddy and Minty Chat. Friends find you with it in Contacts and Minty Mail.')}</p>
+      ${me.chat ? '' : `<details class="mt"><summary class="small"><b>💬 ${tx('Already use Minty Chat? Use the same number here')}</b></summary>
+        <p class="small muted mt">${tx('Type your Minty Chat number and PIN (set the PIN in Minty Chat Settings first). Your contacts move with you.')}</p>
+        <div class="form-grid"><input id="mc-num" placeholder="+123 000 00 000 00" inputmode="numeric" autocomplete="off"><input id="mc-pin" type="password" inputmode="numeric" placeholder="${tx('Minty Chat PIN')}" autocomplete="off"></div>
+        <p class="small" id="mc-err" style="color:var(--danger)"></p><div class="row"><span class="spacer"></span><button onclick="midConnectChat(this)"><i class='bx bx-link'></i> ${tx('Connect')}</button></div></details>`}
+      <p class="tiny mt"><button class="linkish" onclick="devSetup()">${tx('Are you the Minty developer?')}</button></p>`
+    : mhOffHTML()}</div>`;
+}
+async function midConnectChat(btn) {
+  const err = $('#mc-err'), d = mhDigits($('#mc-num').value), pin = $('#mc-pin').value.trim(); err.textContent = '';
+  if (d.length !== 10) { err.textContent = tx('Type the whole Minty number, like +123 000 00 000 00.'); return; }
+  if (!/^\d{4,8}$/.test(pin)) { err.textContent = tx('PIN: 4 to 8 digits.'); return; }
+  btn.disabled = true;
+  try {
+    const email = await mhGet('logins/n' + d);
+    if (!email) throw new Error(tx('No PIN has been set for that number. Set one in Minty Chat Settings first.'));
+    const old = MH.uid, oldMail = MH.mail, oldNotes = MH.notes, auth = FBS.app.auth();
+    const cred = await auth.signInWithEmailAndPassword(email, 'minty-' + pin).catch(e => { throw new Error(/wrong-password|invalid-credential|invalid-login/i.test(e.code || e.message) ? tx('That PIN is not right.') : e.message); });
+    const nu = cred.user.uid;
+    if (nu !== old) {
+      /* bring this account's mail and notifications over to the Minty Chat identity */
+      const ups = {}; Object.entries(oldMail || {}).forEach(([id, m]) => { ups[`mmail/${nu}/${id}`] = { ...m, at:m.at || Date.now() }; }); Object.entries(oldNotes || {}).forEach(([id, n]) => { ups[`mnote/${nu}/${id}`] = n; });
+      for (const [k, v] of Object.entries(ups)) await mhRef(k).set(v).catch(() => {});
+    }
+    D.mid = { ...(D.mid || {}), chat:{ email, pw:'minty-' + pin, acct:SYNC.acct.id }, uid:nu, number:d }; save(); syncNow();
+    mhStop(); await mhStart(true);
+    if (old && old !== nu) { mhRef('mid/' + old).remove().catch(() => {}); }
+    toast('✅ ' + tx('Connected. Your Minty number is now {n}.', { n:mhFmt(d) })); R.settings();
+  } catch(e) { err.textContent = e.message || String(e); btn.disabled = false; try { mhStop(); mhStart(); } catch(x) {} }
+}
+function devSetup() {
+  if (!mhOnline()) return toast(mhWhyOff());
+  const rules = MH_RULES.split('__CREATOR_UID__').join(MH.uid);
+  window.__mhRules = rules;
+  modal(`<h3>🛠️ ${tx('Minty developer setup')}</h3>
+    <p class="small">${tx('This makes this account the only one that can read private feedback and publish official announcements. A parent does it once in the Firebase console.')}</p>
+    <ol class="small mh-steps"><li>${tx('Copy the database rules below. They already contain your Minty ID code.')}</li><li>${tx('Open console.firebase.google.com, project minty-chat, Realtime Database, Rules.')}</li><li>${tx('Replace everything there with these rules and press Publish.')}</li><li>${tx('Come back and press I published the rules.')}</li></ol>
+    <p class="tiny muted">${tx('Your Minty ID code')}: <b class="no-tr">${esc(MH.uid)}</b></p>
+    <textarea readonly rows="6" class="mh-code no-tr">${esc(rules)}</textarea>
+    <p class="small" id="ds-err" style="color:var(--danger)"></p>
+    <div class="row mt wrap"><button class="ghost" onclick="navigator.clipboard.writeText(window.__mhRules).then(() => toast('📋 ' + tx('Copied')))"><i class='bx bx-copy'></i> ${tx('Copy rules')}</button><span class="spacer"></span><button class="ghost" onclick="closeModal()">${tx('Close')}</button><button onclick="devClaim(this)">${tx('I published the rules')}</button></div>`);
+}
+function devClaim(btn) {
+  btn.disabled = true;
+  mhRef('mconf/creator').set(MH.uid).then(() => { MH.creator = MH.uid; mhCreatorCheck(); closeModal(); toast('🛠️ ' + tx('You are the Minty developer. Developer is in the menu.')); })
+    .catch(e => { btn.disabled = false; $('#ds-err').textContent = mhDenied(e) ? tx('The new rules are not live yet, or they have a different Minty ID code. Check step 3.') : e.message; });
+}
+function fbCardHTML() {
+  const mine = (D.myFeedback || []).slice(-5).reverse();
+  return `<div class="card" id="fb-card"><h3><i class='bx bx-message-square-dots'></i>${tx('Send feedback to the Minty developer')}</h3>
+    <p class="small muted">${tx('Found a bug or have an idea? It goes straight to the person who makes Minty. Only they can read it.')}</p>
+    <div class="form-grid"><select id="fb-cat">${MH_FB_CATS.map(c => `<option value="${c[0]}">${c[1]} ${tx(c[2])}</option>`).join('')}</select><input id="fb-subj" maxlength="120" placeholder="${tx('Subject')}"></div>
+    <textarea id="fb-body" class="mt" rows="5" maxlength="4000" placeholder="${tx('Tell us what happened or what you would like. For a bug: what did you do, and what went wrong?')}"></textarea>
+    <div class="row mt wrap"><label class="ghost btn sm fb-file"><i class='bx bx-paperclip'></i> <span id="fb-fname">${tx('Add a screenshot (optional)')}</span><input type="file" id="fb-att" accept="image/*" class="hidden" onchange="fbPick(this)"></label><span class="spacer"></span><button id="fb-go" onclick="fbSend()"><i class='bx bx-send'></i> ${tx('Send feedback')}</button></div>
+    ${mhOnline() ? '' : mhOffHTML(false)}
+    ${mine.length ? `<div class="mt small muted">${tx('You sent')}: ${mine.map(f => `<div>✅ ${esc(mhCat(f.cat)[1])} <span class="no-tr">${esc(f.subj)}</span> · ${mhAgo(f.at)}</div>`).join('')}</div>` : ''}</div>`;
+}
+function fbPick(inp) {
+  const f = inp.files && inp.files[0]; MH._att = null; if (!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => { const k = Math.min(1, 1280 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); let q = .8, d = c.toDataURL('image/jpeg', q); while (d.length > 880000 && q > .3) { q -= .15; d = c.toDataURL('image/jpeg', q); } URL.revokeObjectURL(url); if (d.length > 880000) return toast(tx('That picture is too big.')); MH._att = d; $('#fb-fname').textContent = '📎 ' + f.name.slice(0, 30); };
+  img.onerror = () => toast(tx('That file is not a picture.')); img.src = url;
+}
+async function fbSend() {
+  const cat = $('#fb-cat').value, subj = $('#fb-subj').value.trim(), body = $('#fb-body').value.trim(), btn = $('#fb-go');
+  if (!subj) return toast(tx('Add a subject')); if (!body) return toast(tx('Write your feedback first.'));
+  if (!mhOnline()) return toast(mhWhyOff());
+  btn.disabled = true;
+  try {
+    const id = mhRef('mfb').push().key, ver = MH_RELEASE.ver;
+    const ups = { [`mfb/${id}`]:{ from:MH.uid, cat, subj:subj.slice(0, 120), body:body.slice(0, 4000), at:mhTS(), status:'new', ver, ...(MH._att ? { att:MH._att } : {}) } };
+    const cr = MH.creator || await mhGet('mconf/creator').catch(() => null);
+    if (cr && cr !== MH.uid) ups[`mnote/${cr}/${id}`] = { t:'fb', from:MH.uid, ref:id, title:(mhCat(cat)[2] + ': ' + subj).slice(0, 160), at:mhTS() };
+    await fbTimeout(mhRef('').update(ups), 60000);
+    D.myFeedback = [...(D.myFeedback || []), { id, cat, subj:subj.slice(0, 120), at:Date.now() }].slice(-30); save(); MH._att = null;
+    toast('💌 ' + tx('Thank you! Your feedback was sent.')); const c = $('#fb-card'); if (c) c.outerHTML = fbCardHTML();
+  } catch(e) { btn.disabled = false; toast('⚠️ ' + e.message, 5000); }
+}
+function revStarsHTML(n, size = '') { return `<span class="rv-stars ${size}">${[1, 2, 3, 4, 5].map(i => `<i class='bx ${i <= Math.round(n) ? 'bxs-star' : 'bx-star'}'></i>`).join('')}</span>`; }
+function revCardHTML() {
+  const all = Object.entries(MH.rev || {}).map(([id, r]) => ({ id, ...r })).filter(r => r.stars >= 1).sort((a, b) => (b.at || 0) - (a.at || 0));
+  const mine = MH.uid ? MH.rev[MH.uid] : null, avg = all.length ? all.reduce((s, r) => s + r.stars, 0) / all.length : 0;
+  ui.rv = ui.rv || { s:mine ? mine.stars : 0, more:false };
+  const dist = [5, 4, 3, 2, 1].map(s => [s, all.filter(r => r.stars === s).length]);
+  return `<div class="card" id="rev-card"><h3><i class='bx bx-star'></i>${tx('Rate Minty')}</h3>
+    ${mhOnline() ? `<p class="small muted">${tx('Your rating and review are public: everyone on Minty sees them with your Minty name.')}</p>
+      <div class="rv-pick">${[1, 2, 3, 4, 5].map(i => `<button class="${i <= ui.rv.s ? 'on' : ''}" onclick="ui.rv.s=${i}; revPaint()" aria-label="${i}"><i class='bx ${i <= ui.rv.s ? 'bxs-star' : 'bx-star'}'></i></button>`).join('')}</div>
+      <textarea id="rv-t" rows="3" maxlength="600" placeholder="${tx('Write a review (optional)')}">${esc(ui.rv.t !== undefined ? ui.rv.t : mine && mine.text || '')}</textarea>
+      <div class="row mt">${mine ? `<button class="sm danger" onclick="revDel()"><i class='bx bx-trash'></i> ${tx('Delete my review')}</button>` : ''}<span class="spacer"></span><button onclick="revPost()"><i class='bx bx-send'></i> ${mine ? tx('Update my review') : tx('Post review')}</button></div>` : mhOffHTML(false)}
+    <h4 class="mt">${tx('Public ratings')}</h4>
+    ${all.length ? `<div class="rv-sum"><div class="rv-avg"><b>${avg.toFixed(1)}</b>${revStarsHTML(avg)}<small>${tx('{n} ratings', { n:all.length })}</small></div><div class="rv-bars">${dist.map(([s, c]) => `<div><span>${s}</span><i style="--w:${all.length ? c / all.length * 100 : 0}%"></i><small>${c}</small></div>`).join('')}</div></div>
+      <div class="rv-list">${all.filter(r => r.text).slice(0, ui.rv.more ? 100 : 6).map(r => { const p = MH.people[r.id]; if (!p) mhPerson(r.id); return `<div class="rv-item">${mhAv(p || {}, 34)}<div class="grow"><div class="row nowrap"><b class="no-tr">${esc(r.id === MH.uid ? tx('Me') : (p && p.name) || tx('Minty user'))}</b>${revStarsHTML(r.stars, 'sm')}<span class="spacer"></span><small class="muted">${mhAgo(r.at)}</small>${mhIsCreator() && r.id !== MH.uid ? `<button class="icon sm" title="${tx('Remove review')}" onclick="revMod('${r.id}')"><i class='bx bx-trash'></i></button>` : ''}</div><p class="small no-tr">${mhText(r.text)}</p></div></div>`; }).join('')}</div>
+      ${all.filter(r => r.text).length > 6 && !ui.rv.more ? `<button class="ghost sm" onclick="ui.rv.more=true; revPaint()">${tx('Show all reviews')}</button>` : ''}`
+    : `<p class="small muted">${tx('No ratings yet. Be the first!')}</p>`}</div>`;
+}
+function revPaint() { const c = $('#rev-card'); if (!c) return; const t = $('#rv-t'); if (t) ui.rv.t = t.value; c.outerHTML = revCardHTML(); }
+function revPost() {
+  const s = ui.rv.s, t = ($('#rv-t').value || '').trim().slice(0, 600); if (!(s >= 1)) return toast(tx('Tap the stars to choose a rating.'));
+  mhRef('mrev/' + MH.uid).set({ stars:s, ...(t ? { text:t } : {}), ver:MH_RELEASE.ver, at:mhTS() }).then(() => { delete ui.rv.t; toast('⭐ ' + tx('Thank you for rating Minty!')); }).catch(e => toast('⚠️ ' + e.message));
+}
+function revDel() { confirmBox(tx('Delete your review?'), () => mhRef('mrev/' + MH.uid).remove().then(() => { ui.rv = { s:0 }; revPaint(); }).catch(e => toast(e.message))); }
+function revMod(id) { confirmBox(tx('Remove this review for everyone?'), () => mhRef('mrev/' + id).remove().catch(e => toast(e.message))); }
+
+/* ---------- hooks into the rest of Minty ---------- */
+{ const _rs = R.settings; R.settings = function() { const r = _rs.apply(this, arguments); try { const a = $('#p-settings .card.acct'); if (a && !$('#mid-card')) a.insertAdjacentHTML('afterend', midCardHTML()); const h = $('#hol-card') || a; if (h && !$('#rev-card')) h.insertAdjacentHTML('afterend', revCardHTML() + fbCardHTML()); } catch(e) { console.warn(e); } return r; }; }
+{ const _ao = acctOpen; acctOpen = async function() { try { if (FBS.app && !FBS.app.auth().currentUser) await FBS.app.auth().signInAnonymously(); } catch(e) {} const r = await _ao.apply(this, arguments); mhStop(); setTimeout(() => mhStart(), 300); return r; }; }
+acctSignOut = function() {
+  confirmBox(tx('Sign out of your Minty account on this device? Your things stay on this device and in your account.'), () => {
+    mhStop(); try { if (FBS.app) FBS.app.auth().signOut().then(() => FBS.app.auth().signInAnonymously()).catch(() => {}); } catch(e) {}
+    localStorage.removeItem('mintyAcct'); SYNC.mode = null; SYNC.acct = null; SYNC.cryptoKey = null; SYNC.status = 'off'; syncPaint(); R.settings();
+  }, tx('Sign out'));
+};
+{ const _pc = paintChrome; paintChrome = function() { const r = _pc.apply(this, arguments); try { mhPaint(); } catch(e) {} return r; }; }
+{ const _bs = buildShell; buildShell = function() {
+  const r = _bs.apply(this, arguments);
+  try {
+    const add = (id, cid) => { const b = document.querySelector(`#sidebar .nav-item[data-page="${id}"]`); if (b && !b.querySelector('#' + cid)) b.insertAdjacentHTML('beforeend', `<span class="count hidden" id="${cid}"></span>`); };
+    add('notifs', 'nf-count'); add('mmail', 'mm-count');
+    const tb = document.querySelector('header.topbar'); if (tb && !$('#tb-bell')) { const s = tb.querySelector('.tb-btn'); s.insertAdjacentHTML('beforebegin', `<button class="tb-btn" id="tb-bell" onclick="nav('notifs')" aria-label="${tx('Notifications')}"><i class='bx bx-bell'></i><span class="tb-bell-n hidden" id="tb-bell-n"></span></button>`); }
+  } catch(e) { console.warn(e); }
+  return r;
+}; }
+setInterval(() => { try { schoolNotifs(); mhPaint(); } catch(e) {} }, 10 * 60000);
+window.addEventListener('online', () => { if (SYNC.mode === 'fb' && MH.st !== 'on') { MH.p = null; mhStart(); } });
+
 /* =========================================================
    v5.9 SIDEBAR FIND + FOLDING GROUPS, and a manual helper that knows the whole app
    ========================================================= */
@@ -13292,7 +14102,7 @@ function navFold(g, open) {
   try { localStorage.setItem('mintyNavFold', JSON.stringify(st)); } catch(e) {}
   $$(`#sidebar [data-g="${g}"]`).forEach(el => el.classList.toggle('shut', shut));
 }
-const NAV_WORDS = { arena:'games play fun break mini arcade quiz friends brick space jump stack mole fruit lane paddle jeux oyun', meet:'call video camera phone screen share draw friends together appel arama', homework:'tasks assignments due devoirs ödev', planner:'plan schedule day', timetable:'classes lessons schedule emploi ders programı', calendar:'events dates holidays', chat:'ai help ask tutor', maths:'math sums numbers', arena:'quiz game play friends', focus:'timer pomodoro study room together', flashcards:'cards revise memory', notes:'write notebook', files:'documents upload pdf pictures', friends:'birthdays people', mail:'email letter', shop:'buy minties coins', studio:'avatar clothes look', settings:'account passcode password language theme holiday holidays trip travel away vacation flight vacances tatil', help:'manual guide how', wellbeing:'feelings mood worry', reading:'books', dailyread:'reading story words' };
+const NAV_WORDS = { arena:'games play fun break mini arcade quiz friends brick space jump stack mole fruit lane paddle jeux oyun', meet:'call video camera phone screen share draw friends together appel arama', homework:'tasks assignments due devoirs ödev', planner:'plan schedule day', timetable:'classes lessons schedule emploi ders programı', calendar:'events dates holidays', chat:'ai help ask tutor', maths:'math sums numbers', arena:'quiz game play friends', focus:'timer pomodoro study room together', flashcards:'cards revise memory', notes:'write notebook', files:'documents upload pdf pictures', friends:'contacts contact people friends friend book birthdays add number minty number phone book address book find user search contacts amis répertoire kişiler rehber arkadaş', mmail:'minty mail mail email message messages inbox sent archive write letter post courrier message posta mesaj e-posta', notifs:'notifications notification bell alerts news announcements updates unread notifications cloche bildirim duyuru', devbox:'developer feedback inbox announcements publish', mail:'gmail email teacher letter', shop:'buy minties coins', studio:'avatar clothes look', settings:'account passcode password language theme holiday holidays trip travel away vacation flight vacances tatil', help:'manual guide how', wellbeing:'feelings mood worry', reading:'books', dailyread:'reading story words' };
 function sideWords(id, label) {
   const m = MANUAL.find(x => x[3] === id);
   return [label, tx(label), id, PAGE_TIPS[id] || '', m ? m[2] : '', NAV_WORDS[id] || ''].join(' ').toLowerCase();
@@ -13341,7 +14151,7 @@ async function helpAsk() {
   const ta = $('#help-q'), q = ((ta && ta.value) || '').trim(); if (!q) return;
   ta.value = '';
   const K = appKnowledge(), H = ui.helpHist = (ui.helpHist || []).filter(h => h.a).slice(-5);
-  const sys = `You are Rikkie, the friendly help guide inside the "Minty School Buddy" app, talking to a child. You know the whole app: every page, every button and every message is listed below. Answer the question about the app in ${LANG_NAME[D.lang] || 'English'}. Keep it short and friendly, use numbered steps when there is something to do, and use the exact names of pages and buttons. Only describe things that are really in the app information below. If something is not in the app, say so kindly and suggest the closest thing that is. Friend Chat has been taken out of the menu: to talk with friends, point to Minty Meet. Holidays: in Settings, under Holidays and trips, you can add the days you are away (or tap I am away today). On those days streaks are kept safe, daily maths counts as done and reminders are quiet. Rikkie is no longer a pet: there is no feeding, no levels, no hunger bars and no adventures any more, Rikkie is just the helper. When a page would help, end with [[open:PAGE_ID]] using the ids in square brackets from the MENU (at most 2). If the question is not about the app (for example homework help), say that Rikkie on the Rikkie page can help with that, and add [[open:chat]].
+  const sys = `You are Rikkie, the friendly help guide inside the "Minty School Buddy" app, talking to a child. You know the whole app: every page, every button and every message is listed below. Answer the question about the app in ${LANG_NAME[D.lang] || 'English'}. Keep it short and friendly, use numbered steps when there is something to do, and use the exact names of pages and buttons. Only describe things that are really in the app information below. If something is not in the app, say so kindly and suggest the closest thing that is. Friend Chat has been taken out of the menu: to talk with friends live, point to Minty Meet; to write to them, point to Minty Mail [mmail]. The Friend Book is now Contacts [friends]. Notifications [notifs] collects mail, school reminders and official Minty news. Settings has My Minty ID (Minty number), Rate Minty (public reviews) and Send feedback to the Minty developer (private). Streak breaks: a missed day automatically uses one of the monthly streak breaks and the streak is kept; holiday days do not use breaks. Holidays: in Settings, under Holidays and trips, you can add the days you are away (or tap I am away today). On those days streaks are kept safe, daily maths counts as done and reminders are quiet. Rikkie is no longer a pet: there is no feeding, no levels, no hunger bars and no adventures any more, Rikkie is just the helper. When a page would help, end with [[open:PAGE_ID]] using the ids in square brackets from the MENU (at most 2). If the question is not about the app (for example homework help), say that Rikkie on the Rikkie page can help with that, and add [[open:chat]].
 
 MENU (page names and their [ids]):
 ${K.menu}
@@ -13381,6 +14191,7 @@ setTimeout(() => $('#login-pass').focus(), 100);
 $('#lock-acct').innerHTML = AIX.inClaude ? `<span class="muted">☁️ ${tx('Saves to your Claude account')}</span>` : (localStorage.getItem('mintyAcct') ? '' : `<button onclick="acctBox(false, true)">☁️ ${tx('Sign in with your Minty account')}</button>`);
 syncStartup();
 gmStartup();
+setTimeout(() => { if (SYNC.mode === 'fb') mhStart(); else mhPaint(); }, 2500);
 if (!AIX.inClaude) setTimeout(() => mcCheckUpdate().catch(() => {}), 8000);
 </script>
 </body>
