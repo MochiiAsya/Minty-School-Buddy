@@ -2020,6 +2020,7 @@ button.icon.on, button.ghost.on { background:var(--sec-l); color:var(--sec-d); }
 .mt-chk{margin-top:8px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--card2,rgba(0,0,0,.03));border-radius:8px}
 .mt-final{border:2px solid var(--accent)!important}
 .mt-step{padding:6px 0;font-weight:600}
+#sidebar .nav-item[data-page="plans"]{display:none!important}
 /* v5.19 DND, agent, Elite, plans */
 .dnd-tog{flex-wrap:wrap}.dnd-tog select{width:auto;min-width:80px;padding:4px 8px}.dnd-tog small{flex-basis:100%;padding-left:24px;margin-top:-2px}
 #dnd-card label.co-tog{display:flex!important;gap:8px;align-items:center;margin:6px 0;font-weight:500}#dnd-card label.co-tog input{width:auto;margin:0}
@@ -15664,7 +15665,7 @@ function holAdd() {
 function holToday() { const t = today(); hols().push({ id:uid(), s:t, e:t, note:'' }); save(); toast('🏖️ ' + tx('Holiday mode is on today.')); holPaint(); }
 function holDel(id) { const h = hols().find(x => x.id === id); if (h && h.s < today()) { h.e = ds(addDays(new Date(), -1)); } else D.holidays = hols().filter(x => x.id !== id); save(); holPaint(); }
 { const _rs = R.settings; R.settings = function() { const r = _rs.apply(this, arguments); try { const h = $('#p-settings .page-head'); if (h && !$('#hol-card')) h.insertAdjacentHTML('afterend', holCardHTML()); } catch(e) { console.warn(e); } return r; }; }
-{ const _rs = R.settings; R.settings = function() { const r = _rs.apply(this, arguments); try { const h = $('#hol-card') || $('#p-settings .page-head'); if (h && !$('#co-set')) h.insertAdjacentHTML('afterend', coSetHTML()); const c2 = $('#co-set'); if (c2 && !$('#dnd-card') && typeof dndCardHTML === 'function') c2.insertAdjacentHTML('afterend', dndCardHTML()); const c3 = $('#dnd-card'); if (c3 && !$('#mt-keys') && typeof mtKeyCardHTML === 'function' && typeof mtCan === 'function' && mtCan('founder lead dev')) c3.insertAdjacentHTML('afterend', mtKeyCardHTML()); } catch(e) { console.warn(e); } return r; }; }
+{ const _rs = R.settings; R.settings = function() { const r = _rs.apply(this, arguments); try { const h = $('#hol-card') || $('#p-settings .page-head'); if (h && !$('#co-set')) h.insertAdjacentHTML('afterend', coSetHTML()); { const ph = $('#p-settings .page-head'); if (ph && !$('#plan-card') && typeof planCardHTML === 'function') ph.insertAdjacentHTML('afterend', planCardHTML()); } const c2 = $('#co-set'); if (c2 && !$('#dnd-card') && typeof dndCardHTML === 'function') c2.insertAdjacentHTML('afterend', dndCardHTML()); const c3 = $('#dnd-card'); if (c3 && !$('#mt-keys') && typeof mtKeyCardHTML === 'function' && typeof mtCan === 'function' && mtCan('founder lead dev')) c3.insertAdjacentHTML('afterend', mtKeyCardHTML()); } catch(e) { console.warn(e); } return r; }; }
 { const _rd = R.dashboard; R.dashboard = function() { const r = _rd.apply(this, arguments); try { const el = $('#p-dashboard'), a = awayNow(); if (el && !el.querySelector('.hol-dash')) { const t = today(), next = hols().filter(h => h.s > t).sort((x, y) => x.s < y.s ? -1 : 1)[0];
   const html = a ? `<div class="hol-dash on">🏖️ <span><b>${tx('Holiday mode is on.')}</b> ${tx('Your streaks are safe until {d}. Enjoy {w}!', { d:nice(a.e || a.s), w:a.note ? `<b class="no-tr">${esc(a.note)}</b>` : tx('your break') })}</span></div>`
     : next && dayDiff(t, next.s) <= 3 ? `<div class="hol-dash">✈️ <span>${tx('Holiday from {d}: {w}. Your streaks will be safe while you are away.', { d:nice(next.s), w:next.note ? `<b class="no-tr">${esc(next.note)}</b>` : tx('Away') })}</span></div>` : '';
@@ -17033,12 +17034,17 @@ const PL = [
 ];
 R.plans = () => {
   const cur = D.plan || 'free';
-  $('#p-plans').innerHTML = `<div class="page-head"><h2 class="page-title"><i class='bx bx-diamond'></i>${tx('Minty plans')}</h2></div>
+  $('#p-plans').innerHTML = `<div class="page-head"><h2 class="page-title"><i class='bx bx-diamond'></i>${tx('Minty plans')}</h2><span class="spacer"></span><button class="ghost sm" onclick="nav('settings')"><i class='bx bx-arrow-back'></i> ${tx('Back to Settings')}</button></div>
     <p class="small muted">${tx('Minty Free stays truly useful. Paid plans are coming: prices and limits are still being decided, so nothing can be bought yet.')}</p>
     <div class="pl-grid">${PL.map(p => `<div class="card pl-card ${p.k === cur ? 'on' : ''}" style="--c:${p.c}"><span class="el-big">${p.e}</span><h3>${tx(p.n)}</h3><small class="muted">${p.k === 'free' ? tx('Free forever') : tx('Price to be decided')}</small><ul>${p.f.map(x => `<li>${tx(x)}</li>`).join('')}</ul>
       ${p.k === cur ? `<span class="badge mint">✓ ${tx('My plan')}</span>` : `<button class="ghost" disabled>${tx('Coming soon')}</button>`}</div>`).join('')}</div>
     <p class="tiny muted">${tx('Your plan, your Minty Elite status and Minty developer access are three separate things: one never changes the others.')}${D.pro ? ' ' + tx('Your Minty Pro reward (from your streak or the Minty Shop) is a different thing and you keep it.') : ''}</p>`;
 };
+/* Plans live in Settings (not the menu): a "Your plan" card opens the plans page */
+function planCardHTML() { const cur = PL.find(p => p.k === (D.plan || 'free')) || PL[0]; let lv = null; try { lv = elLevel().lvl; } catch(e) {}
+  return `<div class="card" id="plan-card"><div class="row nowrap"><h3 style="margin:0">💎 ${tx('Your plan')}</h3><span class="spacer"></span><button onclick="nav('plans')">${tx('See all plans')}</button></div>
+  <p class="small" style="margin:8px 0 0">${tx('You are on')} <b>${esc(tx(cur.n))}</b>. ${tx('Paid plans are coming soon: nothing can be bought yet.')}</p>
+  ${lv ? `<p class="small muted" style="margin:6px 0 0">${lv.e} ${tx('Your Minty Elite status')}: <b>${esc(tx(lv.n))}</b> · <a href="#" onclick="event.preventDefault(); nav('elite')">${tx('Open Minty Elite')}</a></p>` : ''}</div>`; }
 
 syncStartup();
 gmStartup();
