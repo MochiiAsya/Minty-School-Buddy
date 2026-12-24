@@ -2021,6 +2021,75 @@ button.icon.on, button.ghost.on { background:var(--sec-l); color:var(--sec-d); }
 .mt-final{border:2px solid var(--accent)!important}
 .mt-step{padding:6px 0;font-weight:600}
 #sidebar .nav-item[data-page="plans"]{display:none!important}
+.mt-k{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:10px}.mt-k select{margin-top:4px}
+/* ===== Studio v2: dark, professional workspace (scoped to the Studio page) ===== */
+body[data-page="devbox"] main{padding:0!important;background:#1f1e1d}
+body[data-page="devbox"] .fab{display:none!important}
+#p-devbox.mt-pro{max-width:none!important;gap:0!important;--card:#262624;--card2:#2d2c2a;--field:#30302e;--line:#3d3c39;--text:#ecebe6;--muted:#a3a19a;--soft:#3a2c25;--accent:#d97757;--accent-d:#e8916f;color:var(--text);background:#1f1e1d;margin:0;padding:0;min-height:100dvh;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+#p-devbox.mt-pro .card{background:var(--card);border:1px solid var(--line);box-shadow:none;border-radius:12px;color:var(--text)}
+#p-devbox.mt-pro h3{color:var(--text);font-weight:600;font-family:inherit}
+#p-devbox.mt-pro input,#p-devbox.mt-pro select,#p-devbox.mt-pro textarea{background:var(--field);color:var(--text);border:1px solid var(--line)}
+#p-devbox.mt-pro button:not(.icon):not(.ghost):not(.mt-chip):not(.mt-ftab):not(.mt-btn):not(.mt-ib):not(.mt-send):not(.mt-clear){background:var(--accent);color:#fff;box-shadow:none;border-radius:8px}
+#p-devbox.mt-pro button.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none;border-radius:8px}
+#p-devbox.mt-pro .icon{color:var(--muted)}
+#p-devbox.mt-pro a{color:var(--accent-d)}
+#p-devbox.mt-pro .muted,#p-devbox.mt-pro small{color:var(--muted)}
+.mt-bar{display:flex;align-items:center;gap:12px;height:52px;padding:0 18px;background:#1a1918;border-bottom:1px solid #3d3c39;position:sticky;top:0;z-index:5}
+.mt-logo{font:600 13px ui-monospace,Consolas,monospace;color:#d97757;background:#3a2c25;border-radius:6px;padding:4px 7px}
+.mt-bar>b{font-size:15px;font-weight:600;color:#ecebe6;white-space:nowrap}
+.mt-nav{display:flex;gap:2px;margin-left:14px;overflow-x:auto}
+#p-devbox .mt-nav button{background:none!important;color:#a3a19a!important;box-shadow:none!important;border-radius:6px!important;padding:6px 12px;font-size:13.5px;font-weight:500;white-space:nowrap}
+#p-devbox .mt-nav button:hover{color:#ecebe6!important;background:#2d2c2a!important}
+#p-devbox .mt-nav button.on{color:#ecebe6!important;background:#30302e!important}
+.mt-n{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#d97757;color:#fff;font-size:11px;line-height:18px;text-align:center;margin-left:4px}
+.mt-role{font-size:12px;color:#a3a19a;border:1px solid #3d3c39;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.mt-ghl{color:#ecebe6!important;font-size:12.5px;border:1px solid #3d3c39;border-radius:6px;padding:3px 9px;text-decoration:none;white-space:nowrap}
+#p-devbox .mt-body{padding:18px;max-width:1100px;margin:0 auto}
+#p-devbox .mt-body.mt-full{max-width:none;padding:0}
+.mt-ws{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);height:calc(100dvh - 52px);min-height:520px}
+.mt-chat{display:flex;flex-direction:column;border-right:1px solid #3d3c39;background:#1f1e1d;min-height:0;position:relative}
+.mt-chat-h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #3d3c39;font-size:13px}
+.mt-tg{display:flex!important;align-items:center;gap:6px;font-size:12px;color:#a3a19a;font-weight:500;margin:0;cursor:pointer}.mt-tg input{width:auto;margin:0}
+.mt-ib,.mt-send,.mt-clear{background:none;border:0;box-shadow:none;color:#a3a19a;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:16px}
+.mt-ib:hover{color:#ecebe6;background:#2d2c2a}
+.mt-agents{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-bottom:1px solid #3d3c39}
+.mt-chip{display:inline-flex;align-items:center;gap:6px;background:#262624;color:#a3a19a;border:1px solid #3d3c39;border-radius:20px;padding:4px 10px;font-size:12px;box-shadow:none;cursor:pointer}
+.mt-chip>span:not(.mtx-dot){opacity:.7}.mt-chip.on{color:#ecebe6;border-color:#5a5853;background:#30302e}.mt-chip.nokey{border-style:dashed}.mt-chip.add{padding:4px 10px}
+.mtx-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#888;font-style:normal}.mtx-dot.p-claude{background:#d97757}.mtx-dot.p-openai{background:#10a37f}.mtx-dot.p-gemini{background:#4f8df5}
+.mt-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.mt-hello{color:#a3a19a;font-size:13px;margin:auto 0;text-align:center;padding:20px}.mt-hello b{color:#ecebe6;font-size:15px;display:block;margin-bottom:6px}
+.mt-turn{display:flex;flex-direction:column;gap:8px}
+.mt-me{align-self:flex-end;max-width:85%;background:#30302e;color:#ecebe6;border-radius:14px 14px 4px 14px;padding:8px 12px;font-size:13.5px;line-height:1.45}
+.mt-step{font-size:12px;color:#a3a19a;font-weight:500;padding:0}
+#p-devbox .mt-ans{background:#262624;border:1px solid #3d3c39;border-radius:10px;padding:8px 10px;margin:0;font-size:13px}
+#p-devbox .mt-ans summary{cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:600;font-size:12.5px;list-style:none}
+#p-devbox .mt-ans summary em{font-style:normal;font-weight:400;color:#a3a19a;margin-left:auto}
+#p-devbox .mt-ans .mt-md{margin-top:6px;color:#dcdad3;line-height:1.5}
+#p-devbox .mt-final{border:1px solid #d97757!important;background:#2a2421}
+#p-devbox .mt-chk{border-left:2px solid #d97757;background:#1f1e1d}
+#p-devbox .mt-pre{background:#1a1918;border:1px solid #3d3c39;color:#ecebe6}
+.mt-input{display:flex;gap:6px;align-items:flex-end;margin:10px 14px 14px;background:#262624;border:1px solid #3d3c39;border-radius:14px;padding:6px 6px 6px 12px}
+.mt-input textarea{flex:1;border:0!important;background:transparent!important;resize:none;box-shadow:none;outline:none;padding:6px 0;font-size:13.5px;min-height:0}
+.mt-send{background:#d97757!important;color:#fff!important;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:20px;border-radius:8px!important}
+.mt-clear{position:absolute;right:14px;bottom:76px;font-size:11.5px;background:#262624;border:1px solid #3d3c39}
+.mt-code2{display:flex;flex-direction:column;min-width:0;min-height:0;background:#1a1918}
+.mt-tabsbar{display:flex;align-items:stretch;overflow-x:auto;background:#1f1e1d;border-bottom:1px solid #3d3c39;min-height:38px}
+.mt-ftab{display:flex;align-items:center;gap:6px;background:none;border:0;border-right:1px solid #3d3c39;box-shadow:none;border-radius:0;color:#a3a19a;padding:0 14px;font:12.5px ui-monospace,Consolas,monospace;cursor:pointer;white-space:nowrap;margin:0}
+.mt-ftab.on{background:#1a1918;color:#ecebe6;box-shadow:inset 0 2px 0 #d97757}.mt-ftab.add{font-size:15px}
+.mt-loc{font-style:normal;color:#d9a557;font-size:9px}
+.mt-edh{display:flex;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid #3d3c39;font-size:12px}
+.mt-path{font:12px ui-monospace,Consolas,monospace;color:#ecebe6}
+.mt-btn{display:inline-flex;align-items:center;background:transparent;color:#ecebe6;border:1px solid #3d3c39;box-shadow:none;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;margin:0}
+.mt-btn.pri{background:#d97757;border-color:#d97757;color:#fff}
+#p-devbox .mt-editor{flex:1;margin:0;border-radius:0;height:auto;min-height:0;background:#1a1918}
+#p-devbox .mt-gut{background:#1a1918;color:#5f5d58;border-right:1px solid #2d2c2a}
+#p-devbox .mt-editor textarea{color:#ecebe6;font-size:13px}
+.mt-status{display:flex;gap:16px;padding:3px 14px;font:11px ui-monospace,Consolas,monospace;color:#a3a19a;background:#1f1e1d;border-top:1px solid #3d3c39}
+.mt-empty{margin:auto;text-align:center;color:#a3a19a;font-size:13px}.mt-empty b{color:#ecebe6;font-size:16px}.mt-empty .row{justify-content:center;gap:8px}
+.mt-stage{font-size:11px;border-radius:20px;padding:2px 8px;border:1px solid #3d3c39;white-space:nowrap}.mt-stage.released{color:#7fd1a8;border-color:#2f5a45}.mt-stage.testing{color:#d9a557;border-color:#5a4a2f}.mt-stage.planned{color:#a3a19a}
+.mt-relb{margin:6px 0 0;color:#cfcdc6}
+@media (max-width:900px){.mt-ws{grid-template-columns:1fr;height:auto}.mt-chat{border-right:0;border-bottom:1px solid #3d3c39;max-height:70vh}.mt-code2{height:75vh}}
+#p-devbox .mt-body{width:100%;box-sizing:border-box}#p-devbox .mt-body.mt-full{margin:0}
 /* v5.19 DND, agent, Elite, plans */
 .dnd-tog{flex-wrap:wrap}.dnd-tog select{width:auto;min-width:80px;padding:4px 8px}.dnd-tog small{flex-basis:100%;padding-left:24px;margin-top:-2px}
 #dnd-card label.co-tog{display:flex!important;gap:8px;align-items:center;margin:6px 0;font-weight:500}#dnd-card label.co-tog input{width:auto;margin:0}
@@ -16499,13 +16568,20 @@ async function mtLLM(p, system, user) {
   const K = mtKeys();
   if (typeof AIX !== 'undefined' && AIX.inClaude) return askGemini([{ role:'user', parts:[{ text:user }] }], system);
   if (p === 'gemini') return askGemini([{ role:'user', parts:[{ text:user }] }], system);
-  if (!K[p]) throw new Error(tx('No key yet for') + ' ' + MT_PROV[p].n + '. ' + tx('Add it in Settings, under AI coding agents.'));
+  if (!K[p]) throw new Error(tx('No key yet for') + ' ' + MT_PROV[p].n + '. ' + tx('Add it in Settings, under AI coding team.'));
   if (p === 'claude') {
     const r = await mtFetch('https://api.anthropic.com/v1/messages', { method:'POST', headers:{ 'content-type':'application/json', 'x-api-key':K.claude, 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true' }, body:JSON.stringify({ model:K.claudeModel || MT_PROV.claude.m, max_tokens:4096, system, messages:[{ role:'user', content:user }] }) });
     const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error('Claude: ' + ((j.error && j.error.message) || ('error ' + r.status)));
     return (j.content || []).filter(x => x.type === 'text').map(x => x.text).join('\n');
   }
-  const r = await mtFetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + K.openai }, body:JSON.stringify({ model:K.openaiModel || MT_PROV.openai.m, messages:[{ role:'system', content:system }, { role:'user', content:user }] }) });
+  const om = K.openaiModel || MT_PROV.openai.m;
+  if (/codex/.test(om)) { /* Codex models use OpenAI's Responses API */
+    const r = await mtFetch('https://api.openai.com/v1/responses', { method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + K.openai }, body:JSON.stringify({ model:om, instructions:system, input:user }) });
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error('ChatGPT Codex: ' + ((j.error && j.error.message) || ('error ' + r.status)) + ' ' + tx('(You can pick GPT-5 instead in Settings.)'));
+    if (j.output_text) return j.output_text;
+    return (j.output || []).flatMap(o => o.content || []).filter(c => c.type === 'output_text' || c.text).map(c => c.text).join('\n');
+  }
+  const r = await mtFetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + K.openai }, body:JSON.stringify({ model:om, messages:[{ role:'system', content:system }, { role:'user', content:user }] }) });
   const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error('ChatGPT: ' + ((j.error && j.error.message) || ('error ' + r.status)));
   return ((j.choices || [])[0] || {}).message ? j.choices[0].message.content || '' : '';
 }
@@ -16568,6 +16644,125 @@ async function mtAsk() {
   } catch(e) { fin.firstElementChild.innerHTML = `<b>✅ ${tx('Team answer')}</b><div class="small">⚠️ ${esc(typeof aiErr === 'function' ? aiErr(e) : e.message)}</div>`; }
 }
 function mtUseCode(b) { const c = b.closest('.mt-ans').querySelector('pre').textContent, t = $('#mt-src'); if (!t) return; confirmBox(tx('Replace the editor text with this code? (It is not saved until you press Save.)'), () => { t.value = c; t.dispatchEvent(new Event('input')); closeModal(); }, tx('Replace')); }
+/* ===== Studio v2 (2026-12-24): a professional dark workspace. Code first: chat with the AI team on the left, editor on the right.
+   Tasks, Testing, Design and Overview are no longer tabs (their data and functions stay). Releases = published announcements + planned releases. ===== */
+const MT_TABS2 = [['code', 'Code', 'founder lead dev'], ['rel', 'Releases', 'all'], ['fb', 'Feedback', 'all'], ['rev', 'Reviews', 'all'], ['bugs', 'Bugs', 'all'], ['team', 'Team', 'founder lead']];
+function mtLocal() { if (!D.devFiles || typeof D.devFiles !== 'object') D.devFiles = {}; return D.devFiles; }
+function mtAllFiles() { const out = {}; Object.entries(MH.code || {}).forEach(([id, f]) => { if (f && f.name) out[id] = { ...f, id, cloud:true }; }); Object.entries(mtLocal()).forEach(([id, f]) => { if (f && f.name) out[id] = { ...f, id, cloud:false }; }); return out; }
+R.devbox = () => {
+  const el = $('#p-devbox'); if (!el) return;
+  el.classList.add('mt-pro');
+  const role = mtRole();
+  if (!role) { el.innerHTML = `<div class="mt-bar"><span class="mt-logo">&lt;/&gt;</span><b>Minty Studio</b></div><div class="card empty"><span class="big">🔒</span>${tx('Only the Minty development team can open this page.')}</div>`; return; }
+  ui.dev = ui.dev || {}; if (ui.dev.open && ui.dev.tab === 'fb') return devOpen(ui.dev.open);
+  const tabs = MT_TABS2.filter(t => mtCan(t[2])); if (!tabs.some(t => t[0] === ui.dev.tab)) ui.dev.tab = tabs[0][0];
+  const R0 = MT_ROLES[role], tab = ui.dev.tab;
+  const bodies = { code:mtCodeHTML, rel:mtRelHTML, fb:mtFbHTML, rev:mtRevHTML, bugs:mtBugsHTML, team:mtTeamHTML };
+  el.innerHTML = `<div class="mt-bar"><span class="mt-logo">&lt;/&gt;</span><b>Minty Studio</b>
+      <nav class="mt-nav">${tabs.map(([k, n]) => `<button class="${tab === k ? 'on' : ''}" onclick="ui.dev.tab = '${k}'; ui.dev.open = null; R.devbox()">${tx(n)}${mtCount(k) ? ` <span class="mt-n">${mtCount(k)}</span>` : ''}</button>`).join('')}</nav>
+      <span class="spacer"></span><span class="mt-role">${tx(R0.n)}</span>${MH.gh ? `<a class="mt-ghl" href="${esc(MH.gh)}" target="_blank" rel="noopener" title="GitHub">GitHub ↗</a>` : ''}</div>
+    <div class="mt-body ${tab === 'code' ? 'mt-full' : ''}">${bodies[tab]()}</div>`;
+  if (tab === 'code') mtCodeAfter();
+};
+function mtCodeHTML() {
+  const all = mtAllFiles(), files = Object.values(all).sort((a, b) => a.name < b.name ? -1 : 1), cur = ui.dev.file && all[ui.dev.file] ? ui.dev.file : (files[0] || {}).id; ui.dev.file = cur;
+  const f = all[cur], A = mtAgents(), lang = f ? (f.name.split('.').pop() || '').toUpperCase() : '';
+  return `<div class="mt-ws">
+    <section class="mt-chat"><div class="mt-chat-h"><b>${tx('AI team')}</b><span class="spacer"></span><label class="mt-tg" title="${tx('The agents answer, check each other for mistakes, then agree on one team answer.')}"><input type="checkbox" ${D.devCheck !== false ? 'checked' : ''} onchange="D.devCheck = this.checked; save()"> ${tx('Check each other')}</label><button class="mt-ib" onclick="nav('settings')" title="${tx('AI keys in Settings')}">⚙</button></div>
+      <div class="mt-agents">${A.map((a, i) => `<button class="mt-chip ${a.on ? 'on' : ''} ${mtHasKey(a.p) ? '' : 'nokey'}" onclick="mtAgents()[${i}].on = !mtAgents()[${i}].on; save(); R.devbox()" oncontextmenu="event.preventDefault(); mtAgentEdit(${i})" title="${esc(a.job)}${mtHasKey(a.p) ? '' : ' · ' + tx('No key yet')}"><span class="mtx-dot p-${a.p}"></span>${esc(a.n)} <span>${MT_PROV[a.p].n}</span></button>`).join('')}${A.length < 5 ? `<button class="mt-chip add" onclick="mtAgentEdit(-1)">+</button>` : ''}</div>
+      <div class="mt-log" id="mt-out">${ui.dev.chatHTML || `<div class="mt-hello"><b>${tx('Ask your AI team')}</b><p>${tx('Claude, ChatGPT and Gemini read the open file, answer, check each other and agree on one answer. Right-click an agent to change it.')}</p></div>`}</div>
+      <div class="mt-input"><textarea id="mt-ask" rows="2" placeholder="${tx('Ask about this file, e.g. Add a dark mode button')}" onkeydown="if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); mtAsk(); }"></textarea><button class="mt-send" onclick="mtAsk()" title="${tx('Send')}">↑</button></div>
+      ${ui.dev.chatHTML ? `<button class="mt-clear" onclick="ui.dev.chatHTML = ''; R.devbox()">${tx('Clear chat')}</button>` : ''}</section>
+    <section class="mt-code2"><div class="mt-tabsbar">${files.map(x => `<button class="mt-ftab ${x.id === cur ? 'on' : ''}" onclick="ui.dev.file = '${x.id}'; R.devbox()" title="${x.cloud ? tx('Shared with the team') : tx('Only on this device')}"><span class="no-tr">${esc(x.name.split('/').pop())}</span>${x.cloud ? '' : '<i class="mt-loc">●</i>'}</button>`).join('')}<button class="mt-ftab add" onclick="mtFileNew()" title="${tx('New file')}">+</button><label class="mt-ftab add" title="${tx('Open a file from your computer')}">${tx('Open')}<input type="file" hidden onchange="mtFileImport(this)"></label></div>
+      ${f ? `<div class="mt-edh"><span class="no-tr mt-path">${esc(f.name)}</span><small>${f.cloud ? esc(mtWho(f.by)) + ' · ' + esc(mhDate(f.at)) : tx('Only on this device')}</small><span class="spacer"></span><button class="mt-btn" onclick="mtFileDl()">${tx('Download')}</button><button class="mt-btn" onclick="mtFileDel()">${tx('Delete')}</button><button class="mt-btn pri" onclick="mtFileSave()">${tx('Save')}</button></div>
+      <div class="mt-editor"><pre class="mt-gut" id="mt-gut"></pre><textarea id="mt-src" spellcheck="false" wrap="off">${esc(f.body || '')}</textarea></div><div class="mt-status"><span>${lang}</span><span id="mt-pos">Ln 1, Col 1</span><span>${f.cloud ? tx('Team') : tx('Local')}</span></div>`
+      : `<div class="mt-empty"><b>${tx('No files yet')}</b><p>${tx('Make a new file, or open one from your computer.')}</p><div class="row"><button class="mt-btn pri" onclick="mtFileNew()">${tx('New file')}</button><label class="mt-btn">${tx('Open file')}<input type="file" hidden onchange="mtFileImport(this)"></label></div></div>`}</section></div>`;
+}
+{ const _ca = mtCodeAfter; mtCodeAfter = function() { _ca(); const t = $('#mt-src'), p = $('#mt-pos'); if (t && p) { const up = () => { const b = t.value.slice(0, t.selectionStart).split('\n'); p.textContent = `Ln ${b.length}, Col ${b[b.length - 1].length + 1}`; }; ['keyup', 'click', 'input'].forEach(e => t.addEventListener(e, up)); } const l = $('#mt-out'); if (l) l.scrollTop = l.scrollHeight; }; }
+function mtFileMake() { const n = $('#mt-fn').value.trim(); if (!/^[A-Za-z0-9_.\/-]{1,80}$/.test(n)) return toast(tx('Use letters, numbers, dots, dashes and slashes only.')); mtFileAdd(n, ''); }
+function mtFileAdd(n, body) {
+  const loc = () => { const id = 'l' + uid(); mtLocal()[id] = { name:n, body, at:Date.now() }; save(); closeModal(); ui.dev.file = id; R.devbox(); toast(tx('Saved on this device. It will be shared with the team once the new database rules are published.')); };
+  if (body.length > 200000) return loc();
+  const id = mhRef('mcode').push().key; mhRef('mcode/' + id).set({ name:n, body, by:MH.uid, at:Date.now() }).then(() => { closeModal(); ui.dev.file = id; R.devbox(); }).catch(e => mhDenied(e) ? loc() : mtErr(e));
+}
+function mtFileImport(inp) { const f = inp.files && inp.files[0]; if (!f) return; if (f.size > 8e6) return toast(tx('That file is too big to open here (max 8 MB).')); const r = new FileReader(); r.onload = () => mtFileAdd(f.name.replace(/[^A-Za-z0-9_.\/-]/g, '-').slice(0, 80), String(r.result)); r.readAsText(f); }
+function mtFileSave() {
+  const id = ui.dev.file, all = mtAllFiles(), f = all[id], b = ($('#mt-src') || {}).value; if (!f || b == null) return;
+  if (!f.cloud) { mtLocal()[id] = { ...mtLocal()[id], body:b, at:Date.now() }; save(); return toast('💾 ' + tx('Saved on this device.')); }
+  if (b.length > 200000) return toast(tx('This file is too big to share (max 200,000 characters). Download it instead.'));
+  mhRef('mcode/' + id).set({ name:f.name, body:b, by:MH.uid, at:Date.now() }).then(() => toast('💾 ' + tx('Saved for the team.'))).catch(mtErr);
+}
+function mtFileDl() { const f = mtAllFiles()[ui.dev.file]; if (!f) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([($('#mt-src') || {}).value ?? f.body], { type:'text/plain' })); a.download = f.name.split('/').pop(); a.click(); }
+function mtFileDel() { const id = ui.dev.file, f = mtAllFiles()[id]; if (!f) return; if (f.cloud) return mtDel('mcode', id); confirmBox(tx('Delete this file from this device?'), () => { delete mtLocal()[id]; save(); ui.dev.file = null; closeModal(); R.devbox(); }, tx('Delete')); }
+/* chat with the AI team: each question becomes a turn in the conversation */
+async function mtAsk() {
+  const q = ($('#mt-ask') || {}).value.trim(), f = mtAllFiles()[ui.dev.file], src = ($('#mt-src') || {}).value || (f && f.body) || '', A = mtAgents().filter(a => a.on);
+  if (!q) return toast(tx('Ask something first.')); if (!A.length) return toast(tx('Turn on at least one agent.'));
+  const T = 't' + uid().slice(0, 8), team = D.devCheck !== false && A.length > 1, hd = a => `<span class="mtx-dot p-${a.p}"></span>${esc(a.n)} <span class="muted">${MT_PROV[a.p].n}</span>`;
+  const snap = () => { const l = $('#mt-out'); if (l) { ui.dev.chatHTML = l.innerHTML; l.scrollTop = l.scrollHeight; } };
+  const box = id => $('#' + T + id);
+  const task = `File: ${f ? f.name : '(none)'}\n\`\`\`\n${src.slice(0, 30000)}\n\`\`\`\n\nTask from the developer: ${q}`;
+  const log = $('#mt-out'); if (!ui.dev.chatHTML) log.innerHTML = '';
+  log.insertAdjacentHTML('beforeend', `<div class="mt-turn"><div class="mt-me">${mhText(q)}</div>${team ? `<div class="mt-step" id="${T}st">${tx('Each agent is working on its own answer…')}</div>` : ''}${A.map((a, i) => `<details class="mt-ans" id="${T}a${i}" ${team ? '' : 'open'}><summary>${hd(a)} <em>${tx('Working…')}</em></summary></details>`).join('')}<div id="${T}fin"></div></div>`);
+  $('#mt-ask').value = ''; snap();
+  const put = (i, a, html, note) => { const b = box('a' + i); if (b) b.innerHTML = `<summary>${hd(a)} <em>${note || ''}</em></summary>${html}`; snap(); };
+  const ans = await Promise.all(A.map(async (a, i) => { try {
+    const s = String(await mtLLM(a.p, `You are "${a.n}", one of up to five AI coding agents on the Minty developer team. Your job: ${a.job} Answer for this file. Keep it short and practical. Put any code in one fenced block.`, task));
+    put(i, a, mtAnsHTML('', s), tx('answered')); return s;
+  } catch(e) { put(i, a, `<div class="small">⚠️ ${esc(typeof aiErr === 'function' ? aiErr(e) : e.message)}</div>`, '⚠️'); const b = box('a' + i); if (b) b.open = true; snap(); return null; } }));
+  const ok = A.map((a, i) => ({ a, i, s:ans[i] })).filter(x => x.s);
+  if (!team) return;
+  const st = t => { const b = box('st'); if (b) b.textContent = t; snap(); };
+  if (ok.length < 2) { if (ok.length === 1) { const b = box('a' + ok[0].i); if (b) b.open = true; } return st('⚠️ ' + tx('The agents need at least two answers to check each other. Check the keys in Settings.')); }
+  st(tx('The agents are checking each other for mistakes…'));
+  const others = me => ok.filter(x => x !== me).map(x => `--- Answer from "${x.a.n}" (${MT_PROV[x.a.p].n}) ---\n${x.s.slice(0, 12000)}`).join('\n\n');
+  const chk = await Promise.all(ok.map(async me => { try {
+    const r = String(await mtLLM(me.a.p, `You are "${me.a.n}" (${MT_PROV[me.a.p].n}) on the Minty developer team. Other AI agents answered the same task. Check their answers carefully for real mistakes: bugs, wrong facts, missing steps, security problems, code that would not run. Be fair and specific. If an answer is right, say so. Do not invent problems. Reply in at most 6 short bullet points. If everything is right, reply only: Looks right.`, `${task}\n\nThe other agents' answers:\n\n${others(me)}`));
+    const b = box('a' + me.i); if (b) b.insertAdjacentHTML('beforeend', `<div class="mt-chk small"><b>${tx('Checked the others')}:</b><div class="no-tr">${mhText(r)}</div></div>`); snap(); return { me, r };
+  } catch(e) { return null; } }));
+  const lead = ok[0], notes = chk.filter(Boolean).map(c => `--- "${c.me.a.n}" (${MT_PROV[c.me.a.p].n}) found ---\n${c.r.slice(0, 6000)}`).join('\n\n');
+  st(tx('Putting together one checked team answer…'));
+  const fin = box('fin'); if (fin) fin.innerHTML = `<div class="mt-ans mt-final"><b>${tx('Team answer')}</b><div class="small muted">${esc(lead.a.n)} ${tx('is fixing the mistakes the team found…')}</div></div>`; snap();
+  try {
+    const all = ok.map(x => `--- "${x.a.n}" (${MT_PROV[x.a.p].n}) ---\n${x.s.slice(0, 12000)}`).join('\n\n');
+    const t = String(await mtLLM(lead.a.p, `You lead the Minty AI coding team. Write ONE final answer to the developer's task, using the best parts of every agent's answer and fixing every real mistake the agents found. Briefly say which mistakes were fixed. Put the final code in one fenced block.`, `${task}\n\nThe agents' answers:\n\n${all}\n\nMistakes the agents found when checking each other:\n\n${notes || '(none)'}`));
+    const f2 = box('fin'); if (f2) f2.firstElementChild.innerHTML = mtAnsHTML(`${tx('Team answer')} <span class="muted">· ${tx('checked by')} ${ok.map(x => MT_PROV[x.a.p].n).filter((v, k, z) => z.indexOf(v) === k).join(', ')}</span>`, t);
+    st('✓ ' + tx('Done: the agents answered, checked each other and agreed on one answer.'));
+  } catch(e) { const f2 = box('fin'); if (f2) f2.firstElementChild.innerHTML = `<b>${tx('Team answer')}</b><div class="small">⚠️ ${esc(typeof aiErr === 'function' ? aiErr(e) : e.message)}</div>`; snap(); }
+}
+function mtUseCode(b) { const c = b.closest('.mt-ans').querySelector('pre').textContent, t = $('#mt-src'); if (!t) return toast(tx('Open a file first.')); confirmBox(tx('Replace the editor text with this code? (It is not saved until you press Save.)'), () => { t.value = c; t.dispatchEvent(new Event('input')); closeModal(); }, tx('Replace')); }
+/* Releases: everything already announced to Minty users, plus planned releases */
+function mtRelHTML() {
+  const pub = (typeof anns === 'function' ? anns() : []).map(a => ({ ...a, pub:true })), plan = mtList(MH.rels).filter(r => r.stage !== 'released' || !r.ann), w = mtManager(), F = mtFounder();
+  const rows = [...plan.map(r => ({ ver:r.ver, title:r.title, body:r.notes, at:r.at, stage:r.stage, id:r.id })), ...pub.map(a => ({ ver:a.ver, title:a.title, body:a.body, at:a.at, stage:'released', pubId:a.builtin ? a.id : a.id, key:a.key, kind:a.kind, builtin:a.builtin }))].sort((a, b) => (b.at || 0) - (a.at || 0));
+  return `${F || w ? `<div class="card"><h3>${tx('New release')}</h3><div class="form-grid"><input id="rl-v" maxlength="20" placeholder="${tx('Version, e.g. 5.17')}"><input id="rl-t" maxlength="100" placeholder="${tx('Name, e.g. Minty Courses')}"></div>
+    <textarea id="rl-n" class="mt" rows="4" maxlength="3000" placeholder="${tx('What is new? One line per point.')}"></textarea>
+    <div class="row mt">${F ? `<button onclick="mtRelGo(true)"><i class='bx bx-send'></i> ${tx('Release and tell everyone')}</button>` : ''}<button class="ghost" onclick="mtRelGo(false)">${tx('Save as planned')}</button></div>
+    <p class="small muted">${F ? tx('"Release and tell everyone" puts it in every Minty user\'s Notifications.') : ''}</p></div>` : ''}
+    <div class="card mt-rels"><h3>${tx('All releases')} <span class="muted small">${rows.length}</span></h3>${rows.map(r => `<div class="mt-rel"><div class="row nowrap"><span class="mt-stage ${r.stage}">${tx(r.stage === 'released' ? 'Released' : r.stage === 'testing' ? 'Testing' : 'Planned')}</span><b class="no-tr grow">${r.ver ? 'v' + esc(r.ver) + ' · ' : ''}${esc(r.title || '')}</b><small class="muted">${esc(mhDate(r.at))}${r.builtin ? ' · ' + tx('built in') : ''}</small>
+      ${r.id && w ? `<button class="ghost sm" onclick="mtRelStage('${r.id}', '${r.stage === 'planned' ? 'testing' : 'planned'}')">${r.stage === 'planned' ? tx('Move to testing') : tx('Back to planned')}</button>${F ? `<button class="ghost sm" onclick="mtRelShip('${r.id}')">${tx('Release')}</button>` : ''}<button class="icon" onclick="mtDel('mrel', '${r.id}')"><i class='bx bx-trash'></i></button>` : ''}
+      ${r.key && F ? `<button class="icon" onclick="devAnnDel('${r.key}')" title="${tx('Delete')}"><i class='bx bx-trash'></i></button>` : ''}</div>${r.body ? `<div class="small no-tr mt-relb">${mhText(String(r.body).slice(0, 600))}</div>` : ''}</div>`).join('') || `<p class="small muted">${tx('No releases yet.')}</p>`}</div>`;
+}
+function mtRelGo(now) {
+  const v = $('#rl-v').value.trim(), t = $('#rl-t').value.trim(), n = $('#rl-n').value.trim();
+  if (!t) return toast(tx('Add a name first.')); if (now && !n) return toast(tx('Write what is new.'));
+  if (now) return confirmBox(tx('Release "{t}" and tell everyone on Minty? It shows up in every Notifications page.', { t }), () => { const id = mhRef('mann').push().key; mhRef('mann/' + id).set({ title:(v ? 'v' + v + ': ' : '') + t, body:n || t, kind:'release', ...(v ? { ver:v.slice(0, 20) } : {}), at:Date.now(), by:MH.uid }).then(() => { closeModal(); toast('🚀 ' + tx('Released!')); R.devbox(); }).catch(mtErr); }, tx('Release'));
+  const id = mhRef('mrel').push().key; mhRef('mrel/' + id).set({ ver:(v || '-').slice(0, 20), title:t.slice(0, 100), notes:n.slice(0, 4000), stage:'planned', checks:'', by:MH.uid, at:Date.now() }).then(() => toast(tx('Saved as planned.'))).catch(mtErr);
+}
+function mtRelShip(id) { const r = MH.rels[id]; if (!r) return; $('#rl-v').value = r.ver === '-' ? '' : r.ver; $('#rl-t').value = r.title || ''; $('#rl-n').value = r.notes || ''; mtRelGo(true); }
+/* AI keys card: pick the model from a list instead of typing its id */
+const MT_MODELS = { claude:[['claude-sonnet-5-6', 'Claude Sonnet 5.6 (recommended: fast and smart)'], ['claude-opus-5-6', 'Claude Opus 5.6 (smartest, costs more)'], ['claude-haiku-5-5', 'Claude Haiku 5.5 (fastest, cheapest)']],
+  openai:[['gpt-5-codex', 'GPT-5 Codex (recommended: made for coding)'], ['gpt-5', 'GPT-5'], ['gpt-5-mini', 'GPT-5 mini (faster, cheaper)']] };
+MT_PROV.openai.m = 'gpt-5-codex';
+function mtModelSel(p, id) { const K = mtKeys(), cur = K[p === 'claude' ? 'claudeModel' : 'openaiModel'] || MT_MODELS[p][0][0], L = MT_MODELS[p].some(m => m[0] === cur) ? MT_MODELS[p] : [...MT_MODELS[p], [cur, cur]];
+  return `<select id="${id}">${L.map(([v, n]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`; }
+function mtKeyCardHTML() { const K = mtKeys(), inC = typeof AIX !== 'undefined' && AIX.inClaude, has = k => K[k] ? '✅ ' + tx('Key saved') : tx('No key yet');
+  return `<div class="card" id="mt-keys"><h3>🤖 ${tx('AI coding team')}</h3><p class="small muted">${tx('Your Studio agents are Claude, ChatGPT and Gemini. Each company gives you a secret key (a long password for apps). Paste each one here and pick which model to use. Keys stay with your Minty data.')}</p>${inC ? `<p class="small">ℹ️ ${tx('Inside the Claude app, every agent uses Claude and no key is needed.')}</p>` : ''}
+  <div class="mt-k"><div class="row nowrap"><b class="grow">🟠 Claude</b><small class="muted">${has('claude')}</small><a class="small" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">${tx('Get a key')} ↗</a></div><input id="mk-c" type="password" autocomplete="off" value="${esc(K.claude || '')}" placeholder="${tx('Starts with')} sk-ant-…"><label class="small mt">${tx('Model')}</label>${mtModelSel('claude', 'mk-cm')}</div>
+  <div class="mt-k"><div class="row nowrap"><b class="grow">🟢 ChatGPT</b><small class="muted">${has('openai')}</small><a class="small" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">${tx('Get a key')} ↗</a></div><input id="mk-o" type="password" autocomplete="off" value="${esc(K.openai || '')}" placeholder="${tx('Starts with')} sk-…"><label class="small mt">${tx('Model')}</label>${mtModelSel('openai', 'mk-om')}</div>
+  <div class="mt-k"><div class="row nowrap"><b class="grow">🔵 Gemini</b><small class="muted">${D.apiKey ? '✅ ' + tx('Key saved') : tx('No key yet')}</small></div><p class="small" style="margin:4px 0 0">${tx('Gemini uses the AI key in the AI card above (it starts with AIza), and the model you picked there.')}</p></div>
+  <p class="small muted">${tx('Each company may charge for its key. A parent should check the prices first.')}</p>
+  <div class="row mt"><span class="spacer"></span><button onclick="mtKeySave()">${tx('Save')}</button></div></div>`; }
 
 
 /* =========================================================
