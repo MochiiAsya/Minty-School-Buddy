@@ -2178,6 +2178,10 @@ body.dark .tt-hl{color:#111}
 .tt-match{border:1px dashed var(--line,rgba(0,0,0,.15));border-radius:12px;padding:10px 12px;margin:0 0 12px;display:block}
 .tt-match summary{cursor:pointer;font-weight:700}
 .tt-match label{display:block;margin:10px 0 4px}.tt-match select,.tt-match textarea{width:100%}
+.tt-old{background:#fff4d6;color:#6b4e00;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}.tt-old button{margin-left:6px}
+.tt-basis{margin:0 0 10px}
+.tt-plan{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.tt-up{display:inline!important;margin:0!important;color:var(--accent,#2f9e77);cursor:pointer;font-weight:700}
 /* v5.9 sidebar: find a page, and groups that fold away */
 .side-find { position:relative; margin:2px 4px 6px; }
 .side-find > i { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
@@ -2764,7 +2768,7 @@ const LOCALE = { en:'en-GB', fr:'fr-FR', tr:'tr-TR', es:'es-ES', pt:'pt-PT', de:
 const LANG_NAME = { en:'English', fr:'French', tr:'Turkish', es:'Spanish', pt:'Portuguese', de:'German', it:'Italian', nl:'Dutch', ar:'Arabic', wo:'Wolof', sw:'Swahili', ru:'Russian', pl:'Polish', zh:'Simplified Chinese', ja:'Japanese', ko:'Korean', hi:'Hindi', id:'Indonesian' };
 const RTL_LANGS = ['ar'];
 const I18N_ROWS = [
-['Textbook','Manuel','Ders kitabı'],['Test book','Cahier d\'exercices','Test kitabı'],['Textbooks','Manuels','Ders kitapları'],['Test books','Cahiers d\'exercices','Test kitapları'],['My book','Mon livre','Kitabım'],['This year','Cette année','Bu yıl'],['Earlier years','Années précédentes','Önceki yıllar'],['My own books','Mes livres','Kendi kitaplarım'],['Highlights and bookmarks','Surlignages et signets','Vurgular ve yer imleri'],['Add my own book','Ajouter mon livre','Kendi kitabımı ekle'],['Your books for','Tes livres pour','Kitapların:'],['Change grade','Changer de classe','Sınıfı değiştir'],['Library','Bibliothèque','Kütüphane'],['Contents','Sommaire','İçindekiler'],['Bookmark','Signet','Yer imi'],['Bookmarked','Marqué','İşaretlendi'],['Highlight','Surligner','Vurgula'],['Note','Note','Not'],['Remove','Retirer','Kaldır'],['Open the book','Ouvrir le livre','Kitabı aç'],['Check my answers','Vérifier mes réponses','Cevaplarımı kontrol et'],['Your answer','Ta réponse','Cevabın'],['A good answer','Une bonne réponse','İyi bir cevap'],['Answer','Réponse','Cevap'],['Last time','La dernière fois','Geçen sefer'],['Make a new version of this test','Nouvelle version de ce test','Bu testin yeni sürümünü yap'],['Not started','Pas commencé','Başlanmadı'],['Not opened yet','Pas encore ouvert','Henüz açılmadı'],['chapters','chapitres','bölüm'],['tests done','tests faits','test yapıldı'],['marks','points','puan'],['Added by you','Ajouté par toi','Senin eklediğin'],['Remove book','Retirer le livre','Kitabı kaldır'],['Plan the chapters again','Refaire les chapitres','Bölümleri yeniden planla'],['Try again','Réessayer','Tekrar dene'],['Match my class','Comme ma classe','Sınıfıma uyarla'],['my topics','mes thèmes','konularım'],['My phase','Ma phase','Seviyem (phase)'],['My level','Mon niveau','Seviyem'],['Not sure','Je ne sais pas','Emin değilim'],['What is your class learning this year? (optional)','Que fait ta classe cette année ? (facultatif)','Sınıfın bu yıl ne öğreniyor? (isteğe bağlı)'],['Minty writes the book for this level and these topics.','Minty écrit le livre pour ce niveau et ces thèmes.','Minty kitabı bu seviye ve konulara göre yazar.'],['Nothing changed','Rien n\'a changé','Hiçbir şey değişmedi'],['Saved. Minty will write this book for your class.','Enregistré. Minty écrit ce livre pour ta classe.','Kaydedildi. Minty bu kitabı sınıfına göre yazacak.'],
+['Textbook','Manuel','Ders kitabı'],['Test book','Cahier d\'exercices','Test kitabı'],['Textbooks','Manuels','Ders kitapları'],['Test books','Cahiers d\'exercices','Test kitapları'],['My book','Mon livre','Kitabım'],['This year','Cette année','Bu yıl'],['Earlier years','Années précédentes','Önceki yıllar'],['My own books','Mes livres','Kendi kitaplarım'],['Highlights and bookmarks','Surlignages et signets','Vurgular ve yer imleri'],['Add my own book','Ajouter mon livre','Kendi kitabımı ekle'],['Your books for','Tes livres pour','Kitapların:'],['Change grade','Changer de classe','Sınıfı değiştir'],['Library','Bibliothèque','Kütüphane'],['Contents','Sommaire','İçindekiler'],['Bookmark','Signet','Yer imi'],['Bookmarked','Marqué','İşaretlendi'],['Highlight','Surligner','Vurgula'],['Note','Note','Not'],['Remove','Retirer','Kaldır'],['Open the book','Ouvrir le livre','Kitabı aç'],['Check my answers','Vérifier mes réponses','Cevaplarımı kontrol et'],['Your answer','Ta réponse','Cevabın'],['A good answer','Une bonne réponse','İyi bir cevap'],['Answer','Réponse','Cevap'],['Last time','La dernière fois','Geçen sefer'],['Make a new version of this test','Nouvelle version de ce test','Bu testin yeni sürümünü yap'],['Not started','Pas commencé','Başlanmadı'],['Not opened yet','Pas encore ouvert','Henüz açılmadı'],['chapters','chapitres','bölüm'],['tests done','tests faits','test yapıldı'],['marks','points','puan'],['Added by you','Ajouté par toi','Senin eklediğin'],['Remove book','Retirer le livre','Kitabı kaldır'],['Plan the chapters again','Refaire les chapitres','Bölümleri yeniden planla'],['Try again','Réessayer','Tekrar dene'],['Minty is reading your planner…','Minty lit ton planning…','Minty planını okuyor…'],['Make every book follow your real lessons','Que chaque livre suive tes vrais cours','Her kitap gerçek derslerini takip etsin'],['Upload planners','Envoyer les plannings','Planları yükle'],['Rewrite them all','Tout réécrire','Hepsini yeniden yaz'],['from a PDF','depuis un PDF','PDF\'den'],['Minty will rewrite each book carefully when you open it.','Minty réécrira chaque livre quand tu l\'ouvres.','Minty her kitabı açtığında dikkatle yeniden yazacak.'],['Report a mistake','Signaler une erreur','Hata bildir'],['Fix it','Corriger','Düzelt'],['Checking…','Vérification…','Kontrol ediliyor…'],['Rewrite this book','Réécrire ce livre','Bu kitabı yeniden yaz'],['Follows','Suit','Takip ettiği program'],['Minty is looking up your curriculum…','Minty cherche ton programme…','Minty müfredatını araştırıyor…'],['Minty is checking every answer…','Minty vérifie chaque réponse…','Minty her cevabı kontrol ediyor…'],['Minty is checking this chapter for mistakes…','Minty vérifie ce chapitre…','Minty bu bölümde hata arıyor…'],['Thanks! Minty checked it and fixed this part.','Merci ! Minty a vérifié et corrigé.','Teşekkürler! Minty kontrol edip düzeltti.'],['Tell Minty what is wrong. It checks it and fixes this part of the book.','Dis à Minty ce qui ne va pas. Il vérifie et corrige.','Minty\'ye neyin yanlış olduğunu söyle. Kontrol edip düzeltir.'],['Match my class','Comme ma classe','Sınıfıma uyarla'],['my topics','mes thèmes','konularım'],['My phase','Ma phase','Seviyem (phase)'],['My level','Mon niveau','Seviyem'],['Not sure','Je ne sais pas','Emin değilim'],['What is your class learning this year? (optional)','Que fait ta classe cette année ? (facultatif)','Sınıfın bu yıl ne öğreniyor? (isteğe bağlı)'],['Minty writes the book for this level and these topics.','Minty écrit le livre pour ce niveau et ces thèmes.','Minty kitabı bu seviye ve konulara göre yazar.'],['Nothing changed','Rien n\'a changé','Hiçbir şey değişmedi'],['Saved. Minty will write this book for your class.','Enregistré. Minty écrit ce livre pour ta classe.','Kaydedildi. Minty bu kitabı sınıfına göre yazacak.'],
 ['Minty Agent','Agent Minty','Minty Ajanı'],['Minty Elite','Minty Elite','Minty Elite'],['Minty plans','Formules Minty','Minty planları'],['Do Not Disturb','Ne pas déranger','Rahatsız Etme'],['AI Priority Notifications','Notifications IA prioritaires','Öncelikli yapay zekâ bildirimleri'],
 ['Approve','Approuver','Onayla'],['Approve all steps','Tout approuver','Tüm adımları onayla'],['Skip','Passer','Atla'],['Make a plan','Faire un plan','Plan yap'],['Permissions','Autorisations','İzinler'],['Always allow','Toujours autoriser','Her zaman izin ver'],['Ask me','Me demander','Bana sor'],
 ['My status','Mon statut','Durumum'],['Levels and benefits','Niveaux et avantages','Seviyeler ve avantajlar'],['Coming soon','Bientôt','Yakında'],['My plan','Ma formule','Planım'],['Free forever','Gratuit pour toujours','Sonsuza dek ücretsiz'],['Price to be decided','Prix à définir','Fiyat henüz belli değil'],
@@ -10580,6 +10584,8 @@ Everywhere: **Copy image** puts a picture on the clipboard so you can paste it (
 **Match my class** (🎯 in each book): choose your **phase** for languages (IB MYP Language acquisition Phase 1 to 6, so French can be Phase 3 even in MYP 1), your **level** (DP SL or HL, MYP maths Standard or Extended, GCSE Foundation or Higher), and type the **units your class is doing** this year. Minty then writes the book for exactly that, and keeps your phase when you move up a grade. Language books have their texts in that language and the explanations in yours.
 **Test books:** each chapter is a practice test. Tap an answer to choose it, then **Check my answers** to see what is right, with explanations and good answers for written questions. Your score is saved, and you can make a new version of a test.
 **Add my own book:** add a PDF or text file of a book you own to read and highlight it. It stays on this device.
+**Your real lessons:** on the library page, **Upload planners** takes your school's unit planners or course outlines (PDF). Minty reads them and gives every subject its real units (and phase or level, if the file says). Each book's Match my class box also has 📎 from a PDF.
+**Accuracy:** before planning a book, Minty looks up your real curriculum online (IB guides, exam boards, national programmes) and shows which one the book follows (📋). A second check goes over every chapter and solves every test question to make sure the answers are right. If you still find a mistake, select it and press **⚠️ Report a mistake**: Minty checks it and fixes that part. Books made before this have a **Rewrite this book** button.
 Minty's books are written by Minty AI for your grade and school system. They are not the official books from your school, so always check with your teacher.`],
   ['notebooks', '📒', 'Notebooks', 'notebooks', `Make a notebook for a subject or project and **add sources**: PDFs, Word files, photos of worksheets, pasted text or your notes.
 **Chat** answers only from your sources. Numbers like **[1]** show which source a fact came from; tap them to see it.
@@ -17421,7 +17427,7 @@ R.books = () => {
 function ttProg(b) { if (b.kind === 'test') { const r = Object.values(ttS().res[b.id] || {}); return r.length ? `${r.length} ${tx('tests done')}` : tx('Not started'); } const n = (b.toc || []).length, d = Object.keys(b.read || {}).length; return n ? `${d}/${n} ${tx('chapters')}` : tx('Not opened yet'); }
 function ttOpen(id) { ui.tt.book = id; ui.tt.ch = null; R.books(); }
 function ttBack() { if (ui.tt.ch != null) { ui.tt.ch = null; } else { ui.tt.book = null; } R.books(); }
-async function ttAI(prompt, system, json) { return askGemini([{ role:'user', parts:[{ text:prompt }] }], system, json); }
+async function ttAI(prompt, system, json, opts) { return askGemini([{ role:'user', parts:[{ text:prompt }] }], system, json, opts || {}); }
 const TT_LANGS = /french|fran[cç]ais|english|anglais|spanish|espa[nñ]ol|german|deutsch|arabic|chinese|mandarin|italian|portuguese|japanese|korean|russian|turkish|t[üu]rk[çc]e|wolof|hindi|dutch|latin|language|langue|dil\b/i;
 function ttIsLang(b) { return b.kind !== 'own' && TT_LANGS.test(b.subj || ''); }
 function ttGi(b) { return ttLvIdx(b.sys, b.g); }
@@ -17580,13 +17586,120 @@ setTimeout(() => { try { ttSync(false); } catch(e) {} }, 3000);
 function ttMatchHTML(b) { const L = ttLevels(b), open = !b.lvl && !b.topics && (L.length && ttIsLang(b));
   return `<details class="tt-match" ${open ? 'open' : ''}><summary>🎯 ${tx('Match my class')}${b.lvl || b.topics ? ` <span class="muted small no-tr">${esc([b.lvl, b.topics ? tx('my topics') : ''].filter(Boolean).join(' · '))}</span>` : ''}</summary>
     ${L.length ? `<label class="small">${ttIsLang(b) && b.sys === 'ib' && ttGi(b) < 5 ? tx('My phase') : tx('My level')}</label><select id="tt-lvl"><option value="">${tx('Not sure')}</option>${L.map(x => `<option ${b.lvl === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>` : ''}
-    <label class="small">${tx('What is your class learning this year? (optional)')}</label><textarea id="tt-top" rows="3" maxlength="1500" placeholder="${tx('For example: Unit 1 My town, Unit 2 Food and health, Unit 3 Holidays… Copy them from your unit planner or ask your teacher.')}">${esc(b.topics || '')}</textarea>
+    <label class="small">${tx('What is your class learning this year? (optional)')} · <label class="tt-up">📎 ${tx('from a PDF')}<input type="file" accept=".pdf,.txt" hidden onchange="ttPlanner(this, '${b.id}')"></label></label><textarea id="tt-top" rows="3" maxlength="1500" placeholder="${tx('For example: Unit 1 My town, Unit 2 Food and health, Unit 3 Holidays… Copy them from your unit planner or ask your teacher.')}">${esc(b.topics || '')}</textarea>
     <div class="row mt"><span class="small muted grow">${tx('Minty writes the book for this level and these topics.')}</span><button onclick="ttMatchSave('${b.id}')">${tx('Save')}</button></div></details>`; }
 async function ttMatchSave(id) { const b = ttS().books[id], lv = ($('#tt-lvl') || {}).value || '', tp = ($('#tt-top').value || '').trim();
   if (lv === (b.lvl || '') && tp === (b.topics || '')) return toast(tx('Nothing changed'));
   b.lvl = lv; b.topics = tp;
   if (b.toc) { for (let i = 0; i < b.toc.length; i++) await idbDel('tt:' + id + ':' + i).catch(() => {}); b.toc = null; b.read = {}; }
   save(); toast('🎯 ' + tx('Saved. Minty will write this book for your class.')); R.books(); ttMakeToc(b); }
+
+/* ===== v5.18b accuracy: research the real curriculum, check every chapter and test, report mistakes ===== */
+const TT_VER = 2;
+const TT_WEB = [{ google_search:{} }];
+function ttJ(raw) { return JSON.parse(String(raw).replace(/^\s*```(json)?/, '').replace(/```\s*$/, '').trim()); }
+async function ttWeb(prompt, sys) { try { return await ttAI(prompt, sys, false, { tools:TT_WEB }); } catch(e) { if (/NOKEY|key|busy|internet/i.test(e.message || '')) throw e; return ttAI(prompt, sys, false); } }
+const TT_SRC = 'Use official sources first: IBO subject guides and the MYP/DP curriculum for IB; the National Curriculum, Cambridge, Pearson Edexcel, AQA or OCR specifications for British schools; Common Core and state standards or College Board (AP) for American schools; Eduscol and the Bulletin officiel programmes for French schools; MEB (Talim ve Terbiye Kurulu) programs for Turkish schools; the official national curriculum for any other country.';
+async function ttMakeToc(b) {
+  const box = $('#tt-toc'), say = t => { const x = $('#tt-toc'); if (x && ui.tt && ui.tt.book === b.id) x.innerHTML = `<p class="muted">⏳ ${t}</p>`; };
+  say(tx('Minty is looking up your curriculum…'));
+  try {
+    const res = await ttWeb(`Find out exactly what is taught this school year in: ${ttWho(b)}. ${TT_SRC}
+List the units and topics in the usual teaching order, with the key skills for each. ${b.topics ? 'The class topics given above come first; only check that they fit the course.' : ''} Then write "SOURCES:" and the names of the documents you used (no made-up sources; if you are unsure, say so).`, TT_SYS);
+    say(tx('Minty is planning the chapters for this book…'));
+    const raw = await ttAI(`Using ONLY this research about the course, plan an original ${b.kind === 'test' ? 'test book (practice tests)' : 'textbook'} for: ${ttWho(b)}.
+RESEARCH:
+${String(res).slice(0, 12000)}
+${b.topics ? 'Build the chapters from the class topics.' : 'Follow the units in the research, in order.'} Write the chapter titles in ${ttIsLang(b) ? b.subj + ' (with a short ' + ttLang() + ' translation in brackets)' : ttLang()}.
+Reply as JSON: {"chapters":[{"t":"chapter title","about":"one sentence"}],"basis":"one short line naming the official curriculum or guide this follows"} with 8 to 12 chapters.${b.kind === 'test' ? ' Each chapter is one practice test on one unit, and the last one is an end-of-year test.' : ''}`, TT_SYS, true);
+    const j = ttJ(raw), toc = (j.chapters || []).filter(c => c && c.t).slice(0, 14).map(c => ({ t:String(c.t).slice(0, 90), about:String(c.about || '').slice(0, 200) }));
+    if (!toc.length) throw new Error(tx('Minty could not plan this book. Try again.'));
+    b.toc = toc; b.basis = String(j.basis || '').slice(0, 160); b.ver = TT_VER; save(); R.books();
+  } catch(e) { const x = $('#tt-toc'); if (x) x.innerHTML = `<p>⚠️ ${esc(typeof aiErr === 'function' ? aiErr(e) : e.message)}</p><button onclick="ttMakeToc(ttS().books['${b.id}'])">${tx('Try again')}</button>`; }
+}
+function ttStep(t) { const p = $('#tt-page'); if (p && p.firstElementChild && p.firstElementChild.classList.contains('muted')) p.firstElementChild.textContent = '⏳ ' + t; }
+async function ttCheckText(b, c, text, fix) {
+  return String(await ttWeb(`You are a strict, expert teacher checking a chapter of a school textbook for: ${ttWho(b)}. Chapter: "${c.t}".
+${fix ? 'A student reported this mistake: "' + fix + '". Check it carefully. If it is right, fix it everywhere.\n' : ''}Check every fact, date, name, number, formula, worked example, spelling and grammar${ttIsLang(b) ? ' (including the ' + b.subj + ' language itself: accents, agreement, verb forms)' : ''}, and that it matches the official curriculum and this level. Fix every mistake. Remove anything you cannot verify.
+Return ONLY the full corrected chapter in the same format ("# ", "## ", "- ", plain paragraphs), with no comments about what you changed.
+
+CHAPTER:
+${text}`, TT_SYS)).trim();
+}
+async function ttCheckTest(b, c, v, fix) {
+  const raw = await ttAI(`You are a strict, expert teacher checking a practice test for: ${ttWho(b)}. Test: "${c.t}".
+${fix ? 'A student reported this mistake: "' + fix + '". Check it carefully and fix it if it is right.\n' : ''}Solve every question yourself first. For each multiple-choice question make sure EXACTLY ONE option is correct and "a" is the index (0 to 3) of that option; rewrite the question or options if none or more than one is correct. Check every model answer, explanation, fact, number, spelling and grammar, and that each question fits this level. Fix every mistake.
+Reply with the corrected test as JSON in exactly the same shape:
+${JSON.stringify({ intro:v.intro, qs:v.qs })}`, TT_SYS, true);
+  const j = ttJ(raw); if (!Array.isArray(j.qs) || !j.qs.length) return v;
+  const qs = j.qs.filter(q => q && q.q && (q.type !== 'mc' || (Array.isArray(q.opts) && q.opts.length >= 2 && +q.a >= 0 && +q.a < q.opts.length)));
+  return qs.length ? { test:true, intro:String(j.intro || v.intro || ''), qs:qs.slice(0, 12), checked:1 } : v;
+}
+{ const _ch = ttChapter; ttChapter = async function(b, i) {
+  const key = 'tt:' + b.id + ':' + i; let v = await idbGet(key).catch(() => null); if (v || b.kind === 'own') return v;
+  const c = b.toc[i];
+  if (b.kind === 'test') { v = await _ch(b, i); ttStep(tx('Minty is checking every answer…')); try { v = await ttCheckTest(b, c, v); } catch(e) {} }
+  else {
+    const prev = b.toc.slice(0, i).map(x => x.t).join('; ');
+    const t = await ttWeb(`Write chapter ${i + 1} "${c.t}" (${c.about}) of an original textbook for: ${ttWho(b)}. Earlier chapters: ${prev || 'none'}. Write in ${ttLang()}. ${TT_SRC} Make sure every fact is correct and matches what this course really teaches at this level.
+Use about 900 to 1,300 words in this simple format: start with "# " and the chapter title; use "## " for each section; "- " for list items; plain paragraphs otherwise; no tables, no images, no HTML, no links, no source numbers.
+Include: what you will learn, clear explanations, at least one worked example, a "## Key words" section, and a "## Check yourself" section with 3 short questions.`, TT_SYS);
+    ttStep(tx('Minty is checking this chapter for mistakes…'));
+    let text = String(t).trim(); try { const k = await ttCheckText(b, c, text); if (k.length > text.length * 0.5) text = k; } catch(e) {}
+    v = { text:text.replace(/\[\d+(,\s*\d+)*\]/g, ''), checked:1 };
+  }
+  await idbSet(key, v).catch(() => {}); return v; }; }
+/* report a mistake: Minty checks it and rewrites the chapter or test */
+function ttReport() { const sel = String(getSelection() || '').trim().slice(0, 300); ttTipHide();
+  modal(`<h3>⚠️ ${tx('Report a mistake')}</h3><p class="small muted">${tx('Tell Minty what is wrong. It checks it and fixes this part of the book.')}</p><textarea id="tt-rp" rows="4" maxlength="800" placeholder="${tx('For example: question 3 says 5 x 6 = 35, but it is 30.')}">${sel ? esc('"' + sel + '" ') : ''}</textarea><div class="row mt"><span class="spacer"></span><button id="tt-rpb" onclick="ttReportGo()">${tx('Fix it')}</button></div>`); }
+async function ttReportGo() {
+  const fix = $('#tt-rp').value.trim(); if (!fix) return; const btn = $('#tt-rpb'); btn.disabled = true; btn.textContent = '⏳ ' + tx('Checking…');
+  const b = ttS().books[ui.tt.book], i = ui.tt.ch, key = 'tt:' + b.id + ':' + i, c = b.toc[i];
+  try { const v = await idbGet(key); let nv;
+    if (v.test) nv = await ttCheckTest(b, c, v, fix); else { const t = await ttCheckText(b, c, v.text, fix); nv = { text:t.length > v.text.length * 0.5 ? t : v.text, checked:1 }; }
+    await idbSet(key, nv); closeModal(); toast('✅ ' + tx('Thanks! Minty checked it and fixed this part.')); ttReader();
+  } catch(e) { btn.disabled = false; btn.textContent = tx('Fix it'); toast('⚠️ ' + (typeof aiErr === 'function' ? aiErr(e) : e.message)); }
+}
+/* books written before the careful mode can be rewritten (highlights and scores are kept) */
+async function ttRewrite(id) { const b = ttS().books[id]; for (let i = 0; i < (b.toc || []).length; i++) await idbDel('tt:' + id + ':' + i).catch(() => {}); b.toc = null; b.read = {}; save(); R.books(); ttMakeToc(b); }
+{ const _bh = ttBookHome; ttBookHome = function() { _bh(); const b = ttS().books[ui.tt.book], h = $('#p-books .tt-home .card.grow'); if (!b || !h || b.kind === 'own') return;
+  const x = document.createElement('div');
+  if (b.toc && b.ver !== TT_VER) { x.className = 'tt-old'; x.innerHTML = `⚠️ ${tx('This book was written before Minty checked its books. Rewrite it so it follows your real curriculum and is checked for mistakes.')} <button class="sm" onclick="ttRewrite('${b.id}')">${tx('Rewrite this book')}</button>`; }
+  else if (b.basis) { x.className = 'tt-basis small muted'; x.innerHTML = `📋 ${tx('Follows')}: <span class="no-tr">${esc(b.basis)}</span>`; }
+  else return; const t = h.querySelector('.tt-match') || h.querySelector('#tt-toc'); h.insertBefore(x, t); }; }
+{ const _rd = ttReader; ttReader = async function() { const pr = _rd(); const hd = $('#p-books .tt-rhead'), b = ttS().books[ui.tt.book]; if (hd && b && b.kind !== 'own' && !hd.querySelector('.tt-rep')) { const k = document.createElement('button'); k.className = 'ghost sm tt-rep'; k.textContent = '⚠️ ' + tx('Report a mistake'); k.onclick = ttReport; hd.appendChild(k); } await pr; }; }
+
+/* the school's own unit planners / course outlines: Minty reads them and gives every book its real topics */
+async function ttPlanner(inp, only) {
+  const fs = [...(inp.files || [])].slice(0, 6); if (!fs.length) return; inp.value = '';
+  toast('⏳ ' + tx('Minty is reading your planner…'));
+  try {
+    let text = '';
+    for (const f of fs) { if (f.size > 40e6) continue; let t = ''; if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') t = (await pdfToText(await f.arrayBuffer())).text || ''; else if (/^text\/|\.(txt|md|csv)$/i.test(f.type || f.name)) t = await f.text();
+      text += `\n\n[FILE ${f.name}]\n` + t.slice(0, 60000); }
+    if (text.replace(/\[FILE[^\]]*\]/g, '').trim().length < 30) throw new Error(tx('Minty could not find any text in that file. Use a PDF with text, a Word file saved as PDF, or copy the units into the box.'));
+    const T = ttS(), g = ttGrade(), books = Object.values(T.books).filter(b => b.kind !== 'own' && b.g === g && (!only || b.id === only));
+    const subs = [...new Set(books.map(b => b.subj))];
+    const raw = await ttAI(`These are a student's own school documents (unit planners, course outlines or a curriculum overview) for ${g}, ${ttSysLabel()}.
+For each of these subjects, list the units/topics the student's class does this year, in order, using ONLY what the documents say: ${subs.join(', ')}.
+If the documents name a language phase or level (for example "Phase 3", "SL", "Extended"), give it too. Leave a subject out if the documents say nothing about it. Never invent units.
+Reply as JSON: {"subjects":[{"name":"subject exactly as listed above","units":"Unit 1 ..., Unit 2 ...","level":"or empty"}]}
+DOCUMENTS:${text.slice(0, 150000)}`, TT_SYS, true);
+    const j = ttJ(raw); let n = 0;
+    for (const x of j.subjects || []) { if (!x || !x.units) continue; const name = String(x.name || '').toLowerCase();
+      for (const b of books.filter(b => b.subj.toLowerCase() === name)) { b.topics = String(x.units).slice(0, 1500); const lv = ttLevels(b).find(l => x.level && l.toLowerCase() === String(x.level).toLowerCase()); if (lv) b.lvl = lv;
+        if (b.toc) { for (let i = 0; i < b.toc.length; i++) await idbDel('tt:' + b.id + ':' + i).catch(() => {}); b.toc = null; b.read = {}; } n++; } }
+    save(); R.books();
+    toast(n ? '🎯 ' + tx('Done! {n} books now follow your school\'s units.', { n }) : tx('Minty could not find units for your subjects in that file.'));
+  } catch(e) { toast('⚠️ ' + (typeof aiErr === 'function' ? aiErr(e) : e.message)); }
+}
+async function ttRewriteAll() { const T = ttS(), L = Object.values(T.books).filter(b => b.kind !== 'own' && b.toc && b.ver !== TT_VER); for (const b of L) { for (let i = 0; i < b.toc.length; i++) await idbDel('tt:' + b.id + ':' + i).catch(() => {}); b.toc = null; b.read = {}; } save(); toast('✅ ' + tx('Minty will rewrite each book carefully when you open it.')); R.books(); }
+{ const _rb = R.books; R.books = function() { _rb(); const el = $('#p-books'); if (!el || (ui.tt && ui.tt.book)) return; const intro = el.querySelector('.tt-intro'); if (!intro) return;
+  const old = Object.values(ttS().books).filter(b => b.kind !== 'own' && b.toc && b.ver !== TT_VER).length;
+  const d = document.createElement('div'); d.className = 'card tt-plan';
+  d.innerHTML = `<div class="grow"><b>🎯 ${tx('Make every book follow your real lessons')}</b><p class="small muted" style="margin:2px 0 0">${tx('Upload your unit planners or course outlines from school (PDF). Minty reads them and gives each subject its real units and phase. You can also set them in each book under Match my class.')}</p></div><label class="btn sm"><i class='bx bx-upload'></i> ${tx('Upload planners')}<input type="file" accept=".pdf,.txt,.md" multiple hidden onchange="ttPlanner(this)"></label>`
+    + (old ? `<div class="tt-old" style="width:100%;margin:8px 0 0">⚠️ ${tx('{n} books were written before Minty checked its books.', { n:old })} <button class="sm" onclick="ttRewriteAll()">${tx('Rewrite them all')}</button></div>` : '');
+  intro.after(d); }; }
 
 syncStartup();
 gmStartup();
