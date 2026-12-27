@@ -2183,6 +2183,19 @@ body.dark .tt-hl{color:#111}
 .tt-plan{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .tt-up{display:inline!important;margin:0!important;color:var(--accent,#2f9e77);cursor:pointer;font-weight:700}
 #sidebar .nav-item[data-page="mail"]:not(.nf){display:flex!important}
+/* v5.19 courses that teach */
+.cox-card{text-align:left}.cox-learn{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:26px}
+.cox-big{font-size:34px;line-height:1.2}.cox-mean{font-size:18px;font-weight:600;opacity:.85}
+.cox-emo{font-size:64px;line-height:1;min-height:10px}.cox-num{font-size:64px;font-weight:800;color:var(--accent,#2f9e77);line-height:1}
+.cox-sw{width:84px;height:84px;border-radius:50%;border:3px solid rgba(0,0,0,.08);display:block}
+.cox-line{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.08))}.cox-line small{display:block}
+.cox-who{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:#ffd6e4;color:#b3245a;flex:0 0 auto}.cox-line.B .cox-who{background:#c9f5e2;color:#1f8a5c}
+.cox-part{display:flex;gap:14px;align-items:flex-start;margin-top:10px}.cox-pe{font-size:34px;line-height:1}.cox-part p{margin:4px 0}.cox-part ol{margin:6px 0 0;padding-left:20px}
+.cox-try{margin-top:10px;background:color-mix(in srgb,var(--accent,#2f9e77) 12%,transparent)}
+.cox-trace{position:relative;width:100%;max-width:640px;aspect-ratio:640/220;border:2px dashed var(--line,rgba(0,0,0,.15));border-radius:16px;background:#fff;overflow:hidden}
+.cox-ghost{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(48px,11vw,120px);color:rgba(0,0,0,.13);pointer-events:none;white-space:nowrap}
+.cox-trace canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#cox-wr{width:100%}
 /* v5.9 sidebar: find a page, and groups that fold away */
 .side-find { position:relative; margin:2px 4px 6px; }
 .side-find > i { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
@@ -2769,6 +2782,7 @@ const LOCALE = { en:'en-GB', fr:'fr-FR', tr:'tr-TR', es:'es-ES', pt:'pt-PT', de:
 const LANG_NAME = { en:'English', fr:'French', tr:'Turkish', es:'Spanish', pt:'Portuguese', de:'German', it:'Italian', nl:'Dutch', ar:'Arabic', wo:'Wolof', sw:'Swahili', ru:'Russian', pl:'Polish', zh:'Simplified Chinese', ja:'Japanese', ko:'Korean', hi:'Hindi', id:'Indonesian' };
 const RTL_LANGS = ['ar'];
 const I18N_ROWS = [
+['Sign languages','Langues des signes','İşaret dilleri'],['New word','Nouveau mot','Yeni kelime'],['New sign','Nouveau signe','Yeni işaret'],['Watch the sign','Voir le signe','İşareti izle'],['I tried it','J\'ai essayé','Denedim'],['Got it','Compris','Anladım'],['Before you start','Avant de commencer','Başlamadan önce'],['Start learning','Commencer','Öğrenmeye başla'],['Read it to me','Lis-le-moi','Bana oku'],['Learn first','D\'abord apprendre','Önce öğren'],['I am ready for the quiz','Je suis prêt pour le quiz','Teste hazırım'],['Try it now','Essaie maintenant','Şimdi dene'],['Listen to a conversation','Écoute une conversation','Bir konuşma dinle'],['Play all','Tout écouter','Hepsini çal'],['Show the words','Montrer les mots','Kelimeleri göster'],['Hide the words','Cacher les mots','Kelimeleri gizle'],['Writing practice','Écriture','Yazma alıştırması'],['Check my writing','Vérifier mon texte','Yazımı kontrol et'],['Write it yourself','Écris-le toi-même','Kendin yaz'],['Clear','Effacer','Temizle'],['Done','Terminé','Bitti'],['Write here…','Écris ici…','Buraya yaz…'],['Rikkie is preparing your lesson…','Rikkie prépare ta leçon…','Rikkie dersini hazırlıyor…'],['Rikkie is writing a conversation…','Rikkie écrit une conversation…','Rikkie bir konuşma yazıyor…'],['Trace over the grey letters with your mouse, finger or pen.','Repasse les lettres grises avec la souris, le doigt ou un stylet.','Gri harflerin üzerinden fare, parmak ya da kalemle geç.'],['Signs can differ by region. The video shows how it is really signed.','Les signes varient selon les régions. La vidéo montre le vrai signe.','İşaretler bölgeye göre değişebilir. Video gerçek işareti gösterir.'],
 ['There is no page called "{p}".','Il n\'y a pas de page « {p} ».','"{p}" adında bir sayfa yok.'],['For safety, only you can do that yourself.','Par sécurité, toi seul peux faire ça.','Güvenlik için bunu yalnızca sen yapabilirsin.'],['For safety, only you can type passwords and keys.','Par sécurité, toi seul peux taper les mots de passe et les clés.','Güvenlik için şifreleri ve anahtarları yalnızca sen yazabilirsin.'],['See all Minty pages','Voir toutes les pages','Tüm Minty sayfaları'],['Read a page in Minty','Lire une page de Minty','Minty\'de bir sayfayı oku'],['Open a page','Ouvrir une page','Bir sayfa aç'],['Press a button','Appuyer sur un bouton','Bir düğmeye bas'],['Type into a box','Écrire dans une case','Bir kutuya yaz'],['Look at my Minty data','Voir mes données Minty','Minty verilerime bak'],['Read the Minty team inbox','Lire la boîte de l\'équipe Minty','Minty ekibi gelen kutusunu oku'],['Read anything in Minty (pages, my data, the team inbox if I am on the team)','Tout lire dans Minty (pages, mes données, la boîte de l\'équipe si j\'en fais partie)','Minty\'deki her şeyi oku (sayfalar, verilerim, ekipteysem ekip gelen kutusu)'],['Change things in Minty (press buttons, type, add homework, events and notes)','Modifier Minty (boutons, écrire, devoirs, événements, notes)','Minty\'de değişiklik yap (düğmeler, yazma, ödev, etkinlik, not)'],
 ['Textbook','Manuel','Ders kitabı'],['Test book','Cahier d\'exercices','Test kitabı'],['Textbooks','Manuels','Ders kitapları'],['Test books','Cahiers d\'exercices','Test kitapları'],['My book','Mon livre','Kitabım'],['This year','Cette année','Bu yıl'],['Earlier years','Années précédentes','Önceki yıllar'],['My own books','Mes livres','Kendi kitaplarım'],['Highlights and bookmarks','Surlignages et signets','Vurgular ve yer imleri'],['Add my own book','Ajouter mon livre','Kendi kitabımı ekle'],['Your books for','Tes livres pour','Kitapların:'],['Change grade','Changer de classe','Sınıfı değiştir'],['Library','Bibliothèque','Kütüphane'],['Contents','Sommaire','İçindekiler'],['Bookmark','Signet','Yer imi'],['Bookmarked','Marqué','İşaretlendi'],['Highlight','Surligner','Vurgula'],['Note','Note','Not'],['Remove','Retirer','Kaldır'],['Open the book','Ouvrir le livre','Kitabı aç'],['Check my answers','Vérifier mes réponses','Cevaplarımı kontrol et'],['Your answer','Ta réponse','Cevabın'],['A good answer','Une bonne réponse','İyi bir cevap'],['Answer','Réponse','Cevap'],['Last time','La dernière fois','Geçen sefer'],['Make a new version of this test','Nouvelle version de ce test','Bu testin yeni sürümünü yap'],['Not started','Pas commencé','Başlanmadı'],['Not opened yet','Pas encore ouvert','Henüz açılmadı'],['chapters','chapitres','bölüm'],['tests done','tests faits','test yapıldı'],['marks','points','puan'],['Added by you','Ajouté par toi','Senin eklediğin'],['Remove book','Retirer le livre','Kitabı kaldır'],['Plan the chapters again','Refaire les chapitres','Bölümleri yeniden planla'],['Try again','Réessayer','Tekrar dene'],['Minty is reading your planner…','Minty lit ton planning…','Minty planını okuyor…'],['Make every book follow your real lessons','Que chaque livre suive tes vrais cours','Her kitap gerçek derslerini takip etsin'],['Upload planners','Envoyer les plannings','Planları yükle'],['Rewrite them all','Tout réécrire','Hepsini yeniden yaz'],['from a PDF','depuis un PDF','PDF\'den'],['Minty will rewrite each book carefully when you open it.','Minty réécrira chaque livre quand tu l\'ouvres.','Minty her kitabı açtığında dikkatle yeniden yazacak.'],['The free AI needs a short break. Trying again in {s} seconds…','L\'IA gratuite fait une petite pause. Nouvel essai dans {s} secondes…','Ücretsiz yapay zekâ kısa bir mola veriyor. {s} saniye sonra tekrar denenecek…'],['Report a mistake','Signaler une erreur','Hata bildir'],['Fix it','Corriger','Düzelt'],['Checking…','Vérification…','Kontrol ediliyor…'],['Rewrite this book','Réécrire ce livre','Bu kitabı yeniden yaz'],['Follows','Suit','Takip ettiği program'],['Minty is looking up your curriculum…','Minty cherche ton programme…','Minty müfredatını araştırıyor…'],['Minty is checking every answer…','Minty vérifie chaque réponse…','Minty her cevabı kontrol ediyor…'],['Minty is checking this chapter for mistakes…','Minty vérifie ce chapitre…','Minty bu bölümde hata arıyor…'],['Thanks! Minty checked it and fixed this part.','Merci ! Minty a vérifié et corrigé.','Teşekkürler! Minty kontrol edip düzeltti.'],['Tell Minty what is wrong. It checks it and fixes this part of the book.','Dis à Minty ce qui ne va pas. Il vérifie et corrige.','Minty\'ye neyin yanlış olduğunu söyle. Kontrol edip düzeltir.'],['Match my class','Comme ma classe','Sınıfıma uyarla'],['my topics','mes thèmes','konularım'],['My phase','Ma phase','Seviyem (phase)'],['My level','Mon niveau','Seviyem'],['Not sure','Je ne sais pas','Emin değilim'],['What is your class learning this year? (optional)','Que fait ta classe cette année ? (facultatif)','Sınıfın bu yıl ne öğreniyor? (isteğe bağlı)'],['Minty writes the book for this level and these topics.','Minty écrit le livre pour ce niveau et ces thèmes.','Minty kitabı bu seviye ve konulara göre yazar.'],['Nothing changed','Rien n\'a changé','Hiçbir şey değişmedi'],['Saved. Minty will write this book for your class.','Enregistré. Minty écrit ce livre pour ta classe.','Kaydedildi. Minty bu kitabı sınıfına göre yazacak.'],
 ['Minty Agent','Agent Minty','Minty Ajanı'],['Minty Elite','Minty Elite','Minty Elite'],['Minty plans','Formules Minty','Minty planları'],['Do Not Disturb','Ne pas déranger','Rahatsız Etme'],['AI Priority Notifications','Notifications IA prioritaires','Öncelikli yapay zekâ bildirimleri'],
@@ -10565,7 +10579,8 @@ Tap **🎤** to talk instead of typing, and **⏹** to stop an answer. Inside th
 **3D design** (like Tinkercad): add boxes, cylinders, spheres, cones, roofs, rings, stars and more on the blue workplane (in mm). Drag to move, the black cone lifts, the white squares resize. Turn any shape into a **Hole**, put it inside a solid, select both (Shift-click) and press **Group** to cut it out. Save a picture or an **STL** file to 3D print.
 More: 9 brushes (pen, pencil, marker, highlighter, crayon, spray, rainbow, glow, dotted), outline shapes, and a 🪣 **paint bucket** to fill areas. Backgrounds: colours, colour mixes, your own picture or an **AI background**; "Use this background on every slide". 🪄 **AI picture** makes a picture from your words (it uses an online picture service; never type names or private things). **Share** sends a copy to Minty friends from Contacts (they find it under "Shared with me"), or save a .minty file and they press **Open a Minty file**.
 Everywhere: **Copy image** puts a picture on the clipboard so you can paste it (Ctrl+V) into your real presentation, Google Docs or Canva. Undo with Ctrl+Z.`],
-  ['courses', '🎓', 'Courses', 'courses', `Learn **languages** (about 45), **music** (guitar, piano, ukulele, theory, singing), **science**, **creative** and **practical** skills. A course only appears in **Courses** after you pick it, and you can take several at once.
+  ['courses', '🎓', 'Courses', 'courses', `**Lessons teach first, then quiz:** every new word comes on a learn card with a picture, the sound (🔊, and 🐢 slower) and its meaning. Skills and sign languages start with a short **mini-lesson** that Rikkie can read to you. Language lessons have a **conversation to listen to**, **writing practice** that Rikkie checks, and **tracing** for languages with other alphabets (like Japanese, Arabic or Russian). **Sign languages:** BSL, ASL, Turkish (TİD), French (LSF), Auslan, NZSL, Irish, German, Spanish, Brazilian (Libras), Japanese and Indian sign languages, each sign with a **▶ Watch the sign** video.
+Learn **languages** (about 45), **music** (guitar, piano, ukulele, theory, singing), **science**, **creative** and **practical** skills. A course only appears in **Courses** after you pick it, and you can take several at once.
 **Starting:** press **Add a course**, then answer a few questions: are you new, start from scratch or take a **placement test**, and why you are learning.
 **Your plan:** pick your **learning days** (for example Mon, Wed, Thu, Sat) and a **daily goal** of 5, 10, 15 or 20 minutes. The goal only counts on learning days. **Rest days never break your Courses streak** and you never get a reminder on them. Learning on a rest day is a bonus.
 **Lessons:** each unit has 3 lessons on your path. Exercises: pick the answer, listen and pick, match pairs, build the sentence, write it, and say it out loud (the microphone checks you). Wrong answers come back at the end, and **Why?** asks Rikkie to explain. **Review** practises the words you find hardest. **💡 Tips** shows the grammar help and every word of a unit (tap to hear it).
@@ -17764,6 +17779,156 @@ Object.assign(AG_TOOLS, {
 AG_PERMS.read = ['👀', 'Read anything in Minty (pages, my data, the team inbox if I am on the team)'];
 AG_PERMS.write = ['✍️', 'Change things in Minty (press buttons, type, add homework, events and notes)'];
 function agArgsDoc() { return Object.entries(AG_TOOLS).filter(([, t]) => t.args).map(([k, t]) => `${k} ${t.args}`).join('; ') + '. Pages: ' + agPages().map(p => p.id).join(', ') + '. To change something, first read_page to see the buttons, then press/fill, then read_page again. For feature requests and feedback, use read_team_inbox.'; }
+
+/* ===== v5.19 Courses that TEACH (Asya): learn cards before quizzes (picture, sound, meaning), mini-lessons for skills read aloud,
+   listening dialogues, writing practice with AI feedback, tracing for other alphabets, and many sign languages with real sign videos. ===== */
+const CO_SIGNS = [
+  ['sign', 'British Sign Language (BSL)', '🇬🇧', 'BSL', w => `https://www.signbsl.com/sign/${encodeURIComponent(w.toLowerCase().replace(/\s+/g, '-'))}`],
+  ['asl', 'American Sign Language (ASL)', '🇺🇸', 'ASL', w => `https://www.signasl.org/sign/${encodeURIComponent(w.toLowerCase().replace(/\s+/g, '-'))}`],
+  ['tid', 'Turkish Sign Language (TİD)', '🇹🇷', 'Türk İşaret Dili', w => `https://www.google.com/search?tbm=vid&q=${encodeURIComponent(w + ' türk işaret dili')}`],
+  ['lsf', 'French Sign Language (LSF)', '🇫🇷', 'langue des signes française', w => `https://www.google.com/search?tbm=vid&q=${encodeURIComponent(w + ' LSF langue des signes')}`],
+  ['auslan', 'Auslan (Australia)', '🇦🇺', 'Auslan', w => `https://auslan.org.au/dictionary/search/?query=${encodeURIComponent(w)}`],
+  ['nzsl', 'New Zealand Sign Language', '🇳🇿', 'NZSL', w => `https://www.google.com/search?tbm=vid&q=${encodeURIComponent(w + ' NZSL sign')}`],
+  ['isl', 'Irish Sign Language (ISL)', '🇮🇪', 'Irish Sign Language', w => `https://www.google.com/search?tbm=vid&q=${encodeURIComponent(w + ' Irish Sign Language')}`],
+  ['dgs', 'German Sign Language (DGS)', '🇩🇪', 'Deutsche Gebärdensprache', w => `https://www.google.com/search?tbm=vid&q=${encodeURIComponent(w + ' DGS Gebärde')}`],
+  ['lse', 'Spanish Sign Language (LSE)', '🇪🇸', 'lengua de signos española', w => `https://www.google.com/search?tbm=vid&q=${encodeURIComponent(w + ' lengua de signos española')}`],
+  ['libras', 'Brazilian Sign Language (Libras)', '🇧🇷', 'Libras', w => `https://www.google.com/search?tbm=vid&q=${encodeURIComponent(w + ' Libras sinal')}`],
+  ['jsl', 'Japanese Sign Language (JSL)', '🇯🇵', 'Japanese Sign Language', w => `https://www.google.com/search?tbm=vid&q=${encodeURIComponent(w + ' Japanese Sign Language')}`],
+  ['isl_in', 'Indian Sign Language', '🇮🇳', 'Indian Sign Language', w => `https://www.google.com/search?tbm=vid&q=${encodeURIComponent(w + ' Indian Sign Language')}`],
+];
+CO_CATS.splice(1, 0, ['sign', '🤟', 'Sign languages']);
+{ const i = CO_SKILLS.findIndex(s => s[0] === 'sign'); if (i >= 0) CO_SKILLS.splice(i, 1); CO_SIGNS.forEach(s => CO_SKILLS.push([s[0], 'sign', s[1], s[2]])); }
+function coSignOf(cid) { return CO_SIGNS.find(s => s[0] === cid); }
+const CO_NONLATIN = /^(ja|zh|yue|ko|ar|hi|ur|bn|ru|uk|el|th|fa|am|ta|pa)$/;
+const CO_COL = { red:'#e53935', blue:'#1e88e5', green:'#43a047', yellow:'#fdd835', orange:'#fb8c00', purple:'#8e24aa', pink:'#ec407a', black:'#212121', white:'#fafafa', brown:'#795548', grey:'#9e9e9e', gray:'#9e9e9e' };
+const CO_EMO = { hello:'👋', hi:'👋', goodbye:'👋', bye:'👋', 'thank you':'🙏', thanks:'🙏', please:'🙏', yes:'✅', no:'❌', sorry:'😔', mother:'👩', mum:'👩', mom:'👩', father:'👨', dad:'👨', brother:'👦', sister:'👧', baby:'👶', friend:'🧑‍🤝‍🧑', family:'👨‍👩‍👧', grandmother:'👵', grandfather:'👴', water:'💧', bread:'🍞', apple:'🍎', milk:'🥛', coffee:'☕', tea:'🍵', rice:'🍚', cheese:'🧀', egg:'🥚', fish:'🐟', meat:'🍖', cat:'🐱', dog:'🐶', bird:'🐦', horse:'🐴', cow:'🐮', house:'🏠', school:'🏫', book:'📖', car:'🚗', bus:'🚌', train:'🚆', sun:'☀️', rain:'🌧️', snow:'❄️', day:'🌞', night:'🌙', morning:'🌅', today:'📅', tomorrow:'📆', happy:'😊', sad:'😢', eat:'🍽️', drink:'🥤', sleep:'😴', go:'🚶', love:'❤️', name:'🏷️', good:'👍', bad:'👎', big:'🐘', small:'🐭', hot:'🔥', cold:'🥶' };
+function coC2(c) { c.vis = c.vis || {}; c.teach = c.teach || {}; c.dlg = c.dlg || {}; c.seen = c.seen || {}; return c; }
+function coPic(c, item, u, k) {
+  const en = String(item.en || item.word || '').toLowerCase().replace(/[!?.]/g, '').trim(), V = (coC2(c).vis[u] || [])[k];
+  if (CO_COL[en]) return `<span class="cox-sw" style="background:${CO_COL[en]}"></span>`;
+  const n = en.match(/^(\d+)$/) || (/^numbers/i.test((coUnits(c)[u] || {}).title || '') && ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'].indexOf(en) + 1);
+  if (n && (Array.isArray(n) ? n[1] : n)) return `<span class="cox-num">${Array.isArray(n) ? n[1] : n}</span>`;
+  return `<span class="cox-emo">${esc(V || item.e || CO_EMO[en] || CO_EMO[en.split(' ')[0]] || '')}</span>`;
+}
+/* one AI call per unit gives every word a picture (emoji); kept with the course */
+async function coVis(c, u) { coC2(c); if (c.vis[u] || c.vis['_' + u]) return; c.vis['_' + u] = 1; const U = coUnits(c)[u]; if (!U) return;
+  try { const j = await coAIJSON(`For each meaning below, give the ONE emoji that best pictures it (or "" if none fits). Return JSON {"e":["…"]} in the same order.\n${U.items.map((x, i) => (i + 1) + '. ' + (x.en || x.word || x.a || '')).join('\n')}`);
+    if (Array.isArray(j.e)) { c.vis[u] = j.e.map(x => String(x || '').slice(0, 8)); save(); if (CO.les && CO.les.u === u) coLesPaint(); } } catch(e) {} finally { delete c.vis['_' + u]; } }
+/* the mini-lesson for skills and sign languages, and a dialogue for languages */
+async function coTeachGet(c, u) {
+  coC2(c); if (c.teach[u]) return c.teach[u];
+  const K = coCat(c.cid), U = coUnits(c)[u], me = LANG_NAME[D.lang] || 'English', S = coSignOf(c.cid);
+  const j = await coAIJSON(`Write a short, friendly mini-lesson in ${me} for a school student who is a beginner, for the unit "${U.title}" of a "${K.name}" course. It must teach everything needed to answer these questions, BEFORE the student is quizzed: ${U.items.map(x => (x.q || x.word || '') + ' → ' + (x.a || x.how || '')).join(' | ').slice(0, 3000)}.
+${S ? 'This is a SIGN LANGUAGE (' + S[3] + '). Describe each sign by handshape, where it is made, movement and facial expression. Be careful and accurate; say "watch the video to check" where helpful. Include one tip about Deaf culture.' : 'Use clear steps and examples. If it is a hands-on skill, describe exactly what to do with your hands, body or tools.'}
+Return JSON: {"parts":[{"h":"short heading","e":"one emoji","p":"2 to 4 short sentences","steps":["optional short steps"]}],"try":"one small thing to try right now"} with 3 to 5 parts. Facts must be correct.`);
+  const parts = (j.parts || []).filter(p => p && (p.p || p.h)).slice(0, 6).map(p => ({ h:String(p.h || '').slice(0, 80), e:String(p.e || '📌').slice(0, 6), p:String(p.p || '').slice(0, 600), steps:Array.isArray(p.steps) ? p.steps.slice(0, 6).map(s => String(s).slice(0, 160)) : [] }));
+  if (!parts.length) throw new Error(tx('Rikkie could not make this lesson. Try again.'));
+  c.teach[u] = { parts, try:String(j.try || '').slice(0, 300) }; save(); return c.teach[u];
+}
+async function coDlgGet(c, u) {
+  coC2(c); if (c.dlg[u]) return c.dlg[u];
+  const K = coCat(c.cid), U = coUnits(c)[u], me = LANG_NAME[D.lang] || 'English';
+  const j = await coAIJSON(`Write a very short, natural everyday dialogue in ${K.name} for a beginner, using words from this unit: ${U.items.map(x => x.t).join(', ')}. Two speakers, A and B, 4 to 6 lines, short sentences. Return JSON {"lines":[{"who":"A","t":"line in ${K.name}","r":"romanisation if not Latin alphabet, else empty","m":"meaning in ${me}"}]}. Be correct and natural.`);
+  const L = (j.lines || []).filter(x => x && x.t).slice(0, 8).map(x => ({ who:x.who === 'B' ? 'B' : 'A', t:String(x.t).slice(0, 160), r:String(x.r || '').slice(0, 160), m:String(x.m || '').slice(0, 200) }));
+  if (L.length < 2) throw new Error(tx('Rikkie could not make this dialogue. Try again.'));
+  c.dlg[u] = L; save(); return L;
+}
+function coSayAll(cid, lines) { if (!('speechSynthesis' in window)) return toast(tx('This browser cannot read out loud.')); speechSynthesis.cancel(); const loc = coLoc(cid); lines.forEach(t => { const x = new SpeechSynthesisUtterance(t); x.lang = loc; x.rate = .85; const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith(loc.toLowerCase().slice(0, 2))); if (v) x.voice = v; speechSynthesis.speak(x); }); }
+function coReadAloud(lines) { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const loc = LOCALE[D.lang] || 'en-GB'; lines.forEach(t => { const x = new SpeechSynthesisUtterance(t); x.lang = loc; x.rate = .95; speechSynthesis.speak(x); }); }
+function coHasVoice(cid) { try { const loc = coLoc(cid).toLowerCase().slice(0, 2); const V = speechSynthesis.getVoices(); return !V.length || V.some(v => v.lang && v.lang.toLowerCase().startsWith(loc)); } catch(e) { return true; } }
+/* lessons: learn first, then practise */
+{ const _mk = coMakeLesson; coMakeLesson = function(c, u, l, mode) {
+  const ex = _mk(c, u, l, mode); if (mode || u < 0) return ex; coC2(c); const K = coCat(c.cid), U = coUnits(c)[u]; if (!U) return ex;
+  const pre = [];
+  if (K.kind === 'lang') {
+    const all = U.items.map((x, k) => ({ x, k })), h = Math.ceil(all.length / 2), part = l === 0 ? all.slice(0, h) : l === 1 ? all.slice(h) : [];
+    if (l === 0 && U.tip) pre.push({ type:'tip', tip:U.tip });
+    part.forEach(({ x, k }) => pre.push({ type:'learn', item:x, k }));
+    if (l === 1) pre.push({ type:'dialogue' });
+    const post = [];
+    if (CO_NONLATIN.test(c.cid) && l < 2) part.slice(0, 2).forEach(({ x }) => post.push({ type:'trace', item:x }));
+    if (l === 2) post.push({ type:'write' });
+    return pre.concat(ex, post);
+  }
+  if (l === 0) pre.push({ type:'teach' });
+  if (coSignOf(c.cid)) U.items.slice(l === 0 ? 0 : 4, l === 0 ? 4 : 8).forEach((x, k) => x.word && pre.push({ type:'sign', item:x }));
+  if (l === 2) ex.push({ type:'write' });
+  return pre.concat(ex);
+}; }
+{ const _st = coStart; coStart = function(id, u, l) { const c = coById(id); if (c && coCat(c.cid).kind === 'lang') coVis(c, u); return _st(id, u, l); }; }
+{ const _lp = coLesPaint; coLesPaint = function() {
+  const L = CO.les; const ex = L && L.ex[L.i]; if (!ex || !/^(learn|tip|teach|dialogue|sign|write|trace)$/.test(ex.type)) return _lp();
+  const c = coById(L.cid), K = coCat(c.cid), el = $('#p-courses'), pct = Math.round(L.i / L.ex.length * 100), u = L.u, P = coD().prefs;
+  const q = s => JSON.stringify(s).replace(/"/g, '&quot;');
+  const head = `<div class="co-les"><div class="co-lbar"><button class="icon" onclick="coQuit()" title="${tx('Stop')}"><i class='bx bx-x'></i></button><div class="co-prog"><i style="width:${pct}%"></i></div><span class="small">⚡ ${L.xp}</span></div>
+    <div class="co-ltitle tiny muted">${K.e} ${tx(K.name)} · ${esc(coUnits(c)[u].title)} · ${tx('Lesson {n}', { n:L.l + 1 })}</div>`;
+  const next = (lab) => `<div class="row mt"><span class="spacer"></span><button onclick="coNextEx()">${lab || tx('Got it')} →</button></div>`;
+  let body = '';
+  if (ex.type === 'tip') body = `<h3 class="co-q">💡 ${tx('Before you start')}</h3><div class="card cox-card"><p class="no-tr">${esc(ex.tip)}</p><button class="ghost sm" onclick="coReadAloud([${q(ex.tip)}])">🔊 ${tx('Read it to me')}</button></div>${next(tx('Start learning'))}`;
+  else if (ex.type === 'learn') { const x = ex.item; coC2(c).seen[u + '.' + ex.k] = 1;
+    body = `<h3 class="co-q">✨ ${tx('New word')}</h3><div class="card cox-card cox-learn">${coPic(c, x, u, ex.k)}<b class="cox-big no-tr">${esc(x.t)}</b>${x.r && P.roman ? `<small class="no-tr muted">${esc(x.r)}</small>` : ''}<span class="cox-mean no-tr">${esc(x.en)}</span>
+      <div class="row" style="justify-content:center"><button class="co-bigsay" onclick="coSay('${c.cid}', ${q(x.t)})"><i class='bx bx-volume-full'></i></button><button class="ghost sm" onclick="coSay('${c.cid}', ${q(x.t)}, .55)">🐢 ${tx('Slower')}</button></div>
+      ${coHasVoice(c.cid) ? '' : `<p class="tiny muted">${tx('Your device has no {x} voice yet, so it may sound wrong. You can add one in your computer\'s language or speech settings.', { x:tx(K.name) })}</p>`}</div>${next()}`;
+    if (P.listen) setTimeout(() => coSay(c.cid, x.t), 300); }
+  else if (ex.type === 'dialogue') { const D2 = coC2(c).dlg[u];
+    if (!D2) { body = `<h3 class="co-q">🎧 ${tx('Listen to a conversation')}</h3><div class="card cox-card"><p class="muted">⏳ ${tx('Rikkie is writing a conversation…')}</p></div>`; coDlgGet(c, u).then(() => CO.les === L && coLesPaint()).catch(e => { if (CO.les === L) { toast('⚠️ ' + coAIErr(e)); coNextEx(); } }); }
+    else { const hide = !L.dlgShow; body = `<h3 class="co-q">🎧 ${tx('Listen to a conversation')}</h3><p class="small muted">${tx('Press play and listen first. Then show the words and meanings.')}</p><div class="card cox-card">
+      <div class="row"><button onclick="coSayAll('${c.cid}', ${q(D2.map(x => x.t))})">▶ ${tx('Play all')}</button><button class="ghost sm" onclick="CO.les.dlgShow = !CO.les.dlgShow; coLesPaint()">${hide ? '👀 ' + tx('Show the words') : '🙈 ' + tx('Hide the words')}</button></div>
+      ${D2.map(x => `<div class="cox-line ${x.who}"><span class="cox-who">${x.who}</span><div class="grow">${hide ? `<i class="muted">· · ·</i>` : `<b class="no-tr">${esc(x.t)}</b>${x.r && P.roman ? `<small class="no-tr muted">${esc(x.r)}</small>` : ''}<small class="no-tr">${esc(x.m)}</small>`}</div><button class="icon" onclick="coSay('${c.cid}', ${q(x.t)})"><i class='bx bx-volume-full'></i></button></div>`).join('')}</div>${next(tx('Continue'))}`; } }
+  else if (ex.type === 'teach') { const T = coC2(c).teach[u];
+    if (!T) { body = `<h3 class="co-q">📖 ${tx('Learn first')}</h3><div class="card cox-card"><p class="muted">⏳ ${tx('Rikkie is preparing your lesson…')}</p></div>`; coTeachGet(c, u).then(() => CO.les === L && coLesPaint()).catch(e => { if (CO.les === L) { toast('⚠️ ' + coAIErr(e)); coNextEx(); } }); }
+    else { const say = T.parts.map(p => p.h + '. ' + p.p + ' ' + p.steps.join('. ')).concat(T.try ? [T.try] : []);
+      body = `<h3 class="co-q">📖 ${esc(coUnits(c)[u].title)}</h3><div class="row"><button class="ghost sm" onclick="coReadAloud(${q(say)})">🔊 ${tx('Read it to me')}</button><button class="ghost sm" onclick="speechSynthesis.cancel()">⏹</button></div>
+      ${T.parts.map(p => `<div class="card cox-card cox-part"><span class="cox-pe">${esc(p.e)}</span><div class="grow"><b class="no-tr">${esc(p.h)}</b><p class="no-tr">${esc(p.p)}</p>${p.steps.length ? `<ol class="no-tr">${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}</div></div>`).join('')}
+      ${T.try ? `<div class="card cox-card cox-try">🙌 <b>${tx('Try it now')}:</b> <span class="no-tr">${esc(T.try)}</span></div>` : ''}${next(tx('I am ready for the quiz'))}`; } }
+  else if (ex.type === 'sign') { const x = ex.item, S = coSignOf(c.cid);
+    body = `<h3 class="co-q">🤟 ${tx('New sign')}</h3><div class="card cox-card cox-learn"><span class="cox-emo">${esc(x.e || '🤟')}</span><b class="cox-big no-tr">${esc(x.word)}</b>
+      <a class="btn" href="${esc(S[4](x.word))}" target="_blank" rel="noopener">▶ ${tx('Watch the sign')}</a>
+      ${x.how ? `<p class="small no-tr" style="max-width:480px">✋ ${esc(x.how)}</p><p class="tiny muted">${tx('Signs can differ by region. The video shows how it is really signed.')}</p>` : ''}</div>${next(tx('I tried it'))}`; }
+  else if (ex.type === 'write') { const U = coUnits(c)[u];
+    body = `<h3 class="co-q">✍️ ${tx('Writing practice')}</h3><div class="card cox-card"><p>${K.kind === 'lang' ? tx('Write 2 or 3 short sentences in {x} using words from this unit. Rikkie will check them and help you fix mistakes.', { x:tx(K.name) }) : tx('In your own words, explain what you learned in this unit. Rikkie will check it.')}</p>
+      ${K.kind === 'lang' ? `<p class="small muted no-tr">${U.items.slice(0, 10).map(x => esc(x.t)).join(' · ')}</p>` : ''}<textarea id="cox-wr" rows="4" maxlength="1200" placeholder="${tx('Write here…')}">${esc(L.wr || '')}</textarea>
+      <div id="cox-wfb"></div><div class="row mt"><button class="ghost sm" onclick="coNextEx()">${tx('Skip')}</button><span class="spacer"></span><button id="cox-wb" onclick="coWriteCheck()">${tx('Check my writing')}</button></div></div>`; }
+  else if (ex.type === 'trace') { const x = ex.item;
+    body = `<h3 class="co-q">✏️ ${tx('Write it yourself')}</h3><p class="small muted">${tx('Trace over the grey letters with your mouse, finger or pen.')}</p><div class="card cox-card cox-learn"><span class="cox-mean no-tr">${esc(x.en)}</span>
+      <div class="cox-trace"><span class="cox-ghost no-tr">${esc(x.t)}</span><canvas id="cox-cv" width="640" height="220"></canvas></div><div class="row" style="justify-content:center"><button class="ghost sm" onclick="coTraceClear()">🧽 ${tx('Clear')}</button><button class="ghost sm" onclick="coSay('${c.cid}', ${q(x.t)})">🔊</button></div></div>${next(tx('Done'))}`; }
+  el.innerHTML = head + body + '</div>';
+  if (ex.type === 'trace') coTraceInit();
+}; }
+function coTraceInit() { const cv = $('#cox-cv'); if (!cv) return; const g = cv.getContext('2d'); g.lineWidth = 9; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#d9467a'; let on = false;
+  const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+  cv.onpointerdown = e => { on = true; cv.setPointerCapture(e.pointerId); const [x, y] = pt(e); g.beginPath(); g.moveTo(x, y); CO.lastAct = Date.now(); };
+  cv.onpointermove = e => { if (!on) return; const [x, y] = pt(e); g.lineTo(x, y); g.stroke(); };
+  cv.onpointerup = () => { on = false; }; }
+function coTraceClear() { const cv = $('#cox-cv'); if (cv) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); }
+async function coWriteCheck() {
+  const L = CO.les, c = coById(L.cid), K = coCat(c.cid), t = ($('#cox-wr').value || '').trim(); if (t.length < 3) return toast(tx('Write something first.')); L.wr = t; CO.lastAct = Date.now();
+  const b = $('#cox-wb'); b.disabled = true; b.textContent = '⏳ ' + tx('Checking…'); const me = LANG_NAME[D.lang] || 'English', U = coUnits(c)[L.u];
+  try { const j = await coAIJSON(K.kind === 'lang'
+      ? `A beginner student learning ${K.name} wrote this for the unit "${U.title}":\n"""${t}"""\nCheck it like a kind teacher. Reply in ${me}. Return JSON {"ok":true or false,"fixed":"the corrected text in ${K.name}","notes":["short explanations of each mistake, in ${me}"],"praise":"one short encouraging sentence"}. If it is already correct, "fixed" is the same text and notes is empty.`
+      : `A student wrote this to explain what they learned in the "${U.title}" unit of a "${K.name}" course:\n"""${t}"""\nCheck it like a kind teacher. Reply in ${me}. Return JSON {"ok":true or false,"fixed":"","notes":["anything wrong or missing, short"],"praise":"one short encouraging sentence"}.`);
+    const fb = $('#cox-wfb'); if (!fb) return;
+    fb.innerHTML = `<div class="co-fb ${j.ok ? 'ok' : ''}" style="position:static;margin-top:10px"><b>${j.ok ? '🎉' : '💡'} ${esc(String(j.praise || ''))}</b>${j.fixed && j.fixed !== t ? `<span class="no-tr">✏️ ${esc(String(j.fixed))}</span>${K.kind === 'lang' ? `<button class="ghost sm" onclick="coSay('${c.cid}', ${JSON.stringify(String(j.fixed)).replace(/"/g, '&quot;')})">🔊</button>` : ''}` : ''}${(j.notes || []).length ? `<ul class="small no-tr">${j.notes.slice(0, 6).map(n => `<li>${esc(String(n))}</li>`).join('')}</ul>` : ''}<button onclick="coNextEx()">${tx('Continue')}</button></div>`;
+    L.xp += 5; b.remove();
+  } catch(e) { b.disabled = false; b.textContent = tx('Check my writing'); toast('⚠️ ' + coAIErr(e)); }
+}
+/* sign language units: words with how to sign them and a real video link */
+{ const _more = coMore; coMore = async function(id, btn) {
+  const c = coById(id), S = c && coSignOf(c.cid); if (!S) return _more(id, btn);
+  const U = coUnits(c), me = LANG_NAME[D.lang] || 'English';
+  if (btn) { btn.disabled = true; btn.innerHTML = `⏳ ${tx('Rikkie is making lessons…')}`; } else toast('⏳ ' + tx('Rikkie is making lessons…'), 4000);
+  try {
+    const j = await coAIJSON(`Make unit ${U.length + 1} of a ${S[1]} course for a hearing school student who is a beginner. Explanations in ${me}.${U.length ? ` Units so far: ${U.map(u => u.title).join(', ')}. Do not repeat them.` : ' Start with greetings and the fingerspelling alphabet basics.'}
+Return JSON {"title":"short unit title in ${me}","emoji":"one emoji","tip":"one or two sentences about ${S[3]} or Deaf culture, in ${me}","items":[{"word":"the word or phrase in ${['tid'].includes(c.cid) ? 'Turkish' : ['lsf'].includes(c.cid) ? 'French' : ['dgs'].includes(c.cid) ? 'German' : ['lse'].includes(c.cid) ? 'Spanish' : ['libras'].includes(c.cid) ? 'Portuguese' : 'English'} (used to find the sign video)","mean":"meaning in ${me}","e":"one emoji","how":"how to sign it in ${S[3]}: handshape, place, movement, face (1 or 2 sentences)"}]}
+Exactly 8 common, useful items. Be accurate for ${S[3]} specifically (signs differ between sign languages).`);
+    const items = (j.items || []).filter(x => x && x.word).slice(0, 10);
+    if (items.length < 4) throw new Error(tx('Rikkie could not make a good unit. Try again.'));
+    const mapped = items.map(x => ({ word:String(x.word).slice(0, 60), e:String(x.e || '🤟').slice(0, 6), how:String(x.how || '').slice(0, 300), q:tx('Which word is signed like this? {x}', { x:String(x.how || '').slice(0, 200) }), a:String(x.mean || x.word).slice(0, 80) }));
+    mapped.forEach(x => { x.w = coShuf(mapped.filter(y => y.a !== x.a).map(y => y.a)).slice(0, 3); });
+    c.units = c.units || []; c.units.push({ title:String(j.title || tx('Unit {n}', { n:U.length + 1 })).slice(0, 60), e:String(j.emoji || '🤟').slice(0, 4), tip:String(j.tip || '').slice(0, 400), items:mapped, ai:1 });
+    save(); toast('✨ ' + tx('New unit ready: {x}', { x:c.units[c.units.length - 1].title })); if (ui.page === 'courses' && !CO.les) R.courses();
+  } catch(e) { toast('⚠️ ' + coAIErr(e), 6000); if (btn) { btn.disabled = false; btn.innerHTML = `✨ ${tx('Rikkie makes more lessons')}`; } }
+}; }
 
 syncStartup();
 gmStartup();
