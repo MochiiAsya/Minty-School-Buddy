@@ -2121,6 +2121,63 @@ body[data-page="devbox"] .fab{display:none!important}
 .pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:10px 0}
 .pl-card{display:flex;flex-direction:column;gap:6px;border-top:5px solid var(--c)}.pl-card.on{box-shadow:0 0 0 2px var(--c),var(--shadow)}
 .pl-card ul{margin:4px 0 8px 18px;padding:0;font-size:13.5px;flex:1}.pl-card h3{margin:0}
+/* v5.18 Text & Test */
+.tt-intro{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tt-tabs{margin:12px 0}
+.tt-shelf-h{margin:18px 0 8px;font-size:15px}
+.tt-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:16px}
+.tt-book{background:none;border:0;padding:0;display:flex;flex-direction:column;gap:6px;cursor:pointer;color:inherit;box-shadow:none;text-align:left}
+.tt-book:hover .tt-cover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.tt-bk-p{font-size:12px;opacity:.7;padding-left:4px}
+.tt-cover{position:relative;aspect-ratio:3/4;border-radius:6px 12px 12px 6px;background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));color:#fff;padding:12px 12px 10px 20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s;font-family:Poppins,system-ui,sans-serif}
+.tt-cover::after{content:"";position:absolute;right:-30%;bottom:-20%;width:90%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1)}
+.tt-cover.test{background:linear-gradient(150deg,color-mix(in srgb,var(--c) 85%,#000),color-mix(in srgb,var(--c) 45%,#000))}
+.tt-cover.test::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 17px,rgba(255,255,255,.07) 17px 18px)}
+.tt-spine{position:absolute;left:0;top:0;bottom:0;width:9px;background:rgba(0,0,0,.25);box-shadow:inset -2px 0 3px rgba(255,255,255,.15)}
+.tt-cv-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.tt-msb{display:inline-flex;align-items:center;gap:3px;background:#fff;color:var(--c);font-weight:800;font-size:11px;letter-spacing:1px;padding:2px 7px 2px 5px;border-radius:999px}
+.tt-cv-e{font-size:20px}
+.tt-cv-mid{margin-top:auto;position:relative;z-index:1;display:flex;flex-direction:column;gap:2px}
+.tt-cv-s{font-size:17px;font-weight:800;line-height:1.1;letter-spacing:.5px;word-break:break-word}
+.tt-cv-k{font-size:11px;font-weight:700;letter-spacing:2px;opacity:.9}
+.tt-cv-g{position:relative;z-index:1;font-size:30px;font-weight:800;line-height:1;margin-top:6px}
+.tt-cv-bot{position:relative;z-index:1;font-size:9px;opacity:.75;margin-top:6px;letter-spacing:.5px}
+.tt-cover.big{width:220px;padding:18px 18px 14px 28px}.tt-cover.big .tt-cv-s{font-size:26px}.tt-cover.big .tt-cv-g{font-size:48px}.tt-cover.big .tt-cv-k{font-size:13px}.tt-cover.big .tt-spine{width:13px}
+.tt-home{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}.tt-home>.card{min-width:260px}
+.tt-toc{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.tt-ch{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:var(--bg2,rgba(0,0,0,.03));color:inherit;border:1px solid var(--line,rgba(0,0,0,.08));box-shadow:none;padding:10px 12px;border-radius:10px}
+.tt-ch small{display:block;font-weight:400}.tt-ch:hover{border-color:var(--accent,#2f9e77)}
+.tt-done{color:#2f9e77;font-weight:800}
+.tt-rhead{gap:6px}.tt-rt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt-page{max-width:760px;margin:0 auto;padding:28px 34px}
+.tt-text{font-size:17px;line-height:1.75;user-select:text;-webkit-user-select:text}
+.tt-text h2{font-size:26px;margin:0 0 14px}.tt-text h3{font-size:19px;margin:22px 0 8px}
+.tt-text p{margin:0 0 12px}.tt-text .tt-li{padding-left:22px;position:relative;margin-bottom:6px}.tt-text .tt-li::before{content:"•";position:absolute;left:6px}
+.tt-hl{color:inherit;border-radius:3px;padding:0 1px;cursor:pointer}.tt-hl sup{font-size:10px}
+.hl-y{background:#ffe58a}.hl-g{background:#b9f0c8}.hl-b{background:#bcdcff}.hl-p{background:#ffc8e0}
+body.dark .tt-hl{color:#111}
+.tt-tip{position:fixed;z-index:9999;display:flex;gap:6px;align-items:center;background:#262624;padding:6px 8px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.tt-tip button{width:24px;height:24px;min-width:0;border-radius:50%;border:2px solid #fff;padding:0;box-shadow:none}
+.tt-tip .tt-tipn{width:auto;border-radius:8px;border:0;background:#3d3c39;color:#fff;font-size:12px;padding:4px 8px;height:26px}
+.tt-q{border-left:3px solid #ffe58a;margin:0 0 10px;padding:4px 10px;opacity:.85}
+.tt-marks{display:flex;flex-direction:column;gap:6px}
+.tt-mark{display:flex;gap:10px;align-items:flex-start;text-align:left;background:none;color:inherit;border:0;border-bottom:1px solid var(--line,rgba(0,0,0,.08));box-shadow:none;padding:10px 4px;border-radius:0}
+.tt-mark small{display:block}.tt-dot{display:inline-block;width:12px;height:12px;border-radius:50%}
+.tt-q1{padding:14px;border-radius:12px;border:1px solid var(--line,rgba(0,0,0,.1));margin-bottom:12px}
+.tt-q1>b{display:block;margin-bottom:8px}
+.tt-opt{display:flex;gap:10px;align-items:center;padding:10px 12px;margin:6px 0;border-radius:10px;border:2px solid var(--line,rgba(0,0,0,.1));cursor:pointer;user-select:none;transition:border-color .15s,background .15s}
+.tt-opt:hover{border-color:var(--accent,#2f9e77)}
+.tt-opt input{width:18px;height:18px;margin:0;accent-color:var(--accent,#2f9e77);cursor:pointer}
+.tt-opt:has(input:checked){border-color:var(--accent,#2f9e77);background:color-mix(in srgb,var(--accent,#2f9e77) 12%,transparent);font-weight:600}
+.tt-q1.ok{border-color:#2f9e77}.tt-q1.bad{border-color:#e05555}
+.tt-q1 textarea{width:100%}
+.tt-fb{margin-top:6px}.tt-fb small{display:block;opacity:.8}
+.tt-score{margin-top:12px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--accent,#2f9e77) 12%,transparent)}
+.tt-note{margin-top:20px;text-align:center}
+.tt-cv-l{font-size:10px;font-weight:700;letter-spacing:1px;background:rgba(255,255,255,.22);border-radius:6px;padding:1px 6px;align-self:flex-start;margin-top:3px}
+.tt-match{border:1px dashed var(--line,rgba(0,0,0,.15));border-radius:12px;padding:10px 12px;margin:0 0 12px;display:block}
+.tt-match summary{cursor:pointer;font-weight:700}
+.tt-match label{display:block;margin:10px 0 4px}.tt-match select,.tt-match textarea{width:100%}
 /* v5.9 sidebar: find a page, and groups that fold away */
 .side-find { position:relative; margin:2px 4px 6px; }
 .side-find > i { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
@@ -2432,7 +2489,7 @@ const MODELS = ['gemini-flash-latest','gemini-3.8-flash','gemini-3.5-flash-lite'
 const NAV = [
   { g:'', items:[ ['dashboard','bx-grid-alt','Home'], ['notifs','bx-bell','Notifications'] ] },
   { g:'Plan', items:[ ['homework','bx-task','Homework'], ['planner','bx-calendar-check','Plan my day'], ['week','bx-calendar-edit','My Week'], ['timetable','bx-table','Timetable'], ['calendar','bx-calendar','Calendar'], ['school','bx-buildings','My School'] ] },
-  { g:'Study', items:[ ['chat','bx-paw','Rikkie'], ['agent','bx-bot','Minty Agent'], ['maths','bx-math','Daily maths'], ['dailyread','bx-book-reader','Daily reading'], ['courses','bx-graduation','Courses'], ['arena','bx-joystick','Quiz Arena'], ['lab','bx-bulb','Study Lab'], ['notebooks','bx-book-content','Notebooks'], ['projects','bx-slideshow','Projects'], ['files','bx-folder','Files'], ['geography','bx-world','Geography'], ['translate','bx-transfer','Translator'], ['notes','bx-notepad','Notes'], ['flashcards','bx-layer','Flashcards'], ['focus','bx-timer','Focus Timer'], ['calculator','bx-calculator','Calculator'], ['grades','bx-bar-chart-alt-2','Grades'] ] },
+  { g:'Study', items:[ ['chat','bx-paw','Rikkie'], ['agent','bx-bot','Minty Agent'], ['maths','bx-math','Daily maths'], ['dailyread','bx-book-reader','Daily reading'], ['courses','bx-graduation','Courses'], ['books','bx-book-open','Text & Test'], ['arena','bx-joystick','Quiz Arena'], ['lab','bx-bulb','Study Lab'], ['notebooks','bx-book-content','Notebooks'], ['projects','bx-slideshow','Projects'], ['files','bx-folder','Files'], ['geography','bx-world','Geography'], ['translate','bx-transfer','Translator'], ['notes','bx-notepad','Notes'], ['flashcards','bx-layer','Flashcards'], ['focus','bx-timer','Focus Timer'], ['calculator','bx-calculator','Calculator'], ['grades','bx-bar-chart-alt-2','Grades'] ] },
   { g:'Life', items:[ ['reading','bx-book-reader','Reading Log'], ['wellbeing','bx-happy-heart-eyes','Wellbeing'], ['meet','bx-video','Minty Meet'], ['friends','bx-book-contact','Contacts'], ['mmail','bx-envelope','Minty Mail'], ['mail','bx-mail-send','Email (Gmail)'] ] },
   { g:'Me', items:[ ['elite','bx-crown','Minty Elite'], ['plans','bx-diamond','Minty plans'], ['shop','bx-store','Minty Shop'], ['studio','bx-palette','Avatar Studio'], ['settings','bx-cog','Settings'], ['help','bx-book-open','Manual'] ] },
 ];
@@ -2494,12 +2551,12 @@ const BADGES = [
   { id:'lv5',  e:'⭐', n:'Rising Star',      d:'Reach level 5',                t:()=>level().n>=5 },
   { id:'lv10', e:'👑', n:'Mint Royalty',     d:'Reach level 10',               t:()=>level().n>=10 },
   { id:'st365', e:'🗓️', n:'One Whole Year',  d:'365-day streak',               t:()=>streak()>=365 },
-  { id:'pro',  e:'💎', n:'Minty Pro',        d:'Keep a 2-year streak',         t:()=>isPro() },
+  { id:'pro',  e:'💎', n:'Minty Legend',        d:'Keep a 2-year streak',         t:()=>isPro() },
 ];
 const THEMES = [ ['minty','#ff7aa2','#9ae5c9','Minty'], ['ocean','#3aa0e0','#8fe3d8','Ocean'], ['lavender','#9b7bea','#a8e6cf','Lavender'], ['sunset','#ff8a4c','#ffd166','Sunset'], ['night','#221e2b','#ff7aa2','Night'],
   ['galaxy','#1a1033','#c084fc','Galaxy',1], ['golden','#e0a100','#fff3d1','Golden',1], ['rainbow','#ff6fae','#7ab8ff','Rainbow',1] ];
 const PRO_DAYS = 730;
-const PRO_BREAKS = 15;  // streak breaks per calendar month for the Pro streak
+const PRO_BREAKS = 15;  // streak breaks per calendar month for the Legend streak
 const DARK_THEMES = { night:'#16131d', galaxy:'#1a1033' };
 function isPro() { return D.pro === true; }
 
@@ -2707,6 +2764,7 @@ const LOCALE = { en:'en-GB', fr:'fr-FR', tr:'tr-TR', es:'es-ES', pt:'pt-PT', de:
 const LANG_NAME = { en:'English', fr:'French', tr:'Turkish', es:'Spanish', pt:'Portuguese', de:'German', it:'Italian', nl:'Dutch', ar:'Arabic', wo:'Wolof', sw:'Swahili', ru:'Russian', pl:'Polish', zh:'Simplified Chinese', ja:'Japanese', ko:'Korean', hi:'Hindi', id:'Indonesian' };
 const RTL_LANGS = ['ar'];
 const I18N_ROWS = [
+['Textbook','Manuel','Ders kitabı'],['Test book','Cahier d\'exercices','Test kitabı'],['Textbooks','Manuels','Ders kitapları'],['Test books','Cahiers d\'exercices','Test kitapları'],['My book','Mon livre','Kitabım'],['This year','Cette année','Bu yıl'],['Earlier years','Années précédentes','Önceki yıllar'],['My own books','Mes livres','Kendi kitaplarım'],['Highlights and bookmarks','Surlignages et signets','Vurgular ve yer imleri'],['Add my own book','Ajouter mon livre','Kendi kitabımı ekle'],['Your books for','Tes livres pour','Kitapların:'],['Change grade','Changer de classe','Sınıfı değiştir'],['Library','Bibliothèque','Kütüphane'],['Contents','Sommaire','İçindekiler'],['Bookmark','Signet','Yer imi'],['Bookmarked','Marqué','İşaretlendi'],['Highlight','Surligner','Vurgula'],['Note','Note','Not'],['Remove','Retirer','Kaldır'],['Open the book','Ouvrir le livre','Kitabı aç'],['Check my answers','Vérifier mes réponses','Cevaplarımı kontrol et'],['Your answer','Ta réponse','Cevabın'],['A good answer','Une bonne réponse','İyi bir cevap'],['Answer','Réponse','Cevap'],['Last time','La dernière fois','Geçen sefer'],['Make a new version of this test','Nouvelle version de ce test','Bu testin yeni sürümünü yap'],['Not started','Pas commencé','Başlanmadı'],['Not opened yet','Pas encore ouvert','Henüz açılmadı'],['chapters','chapitres','bölüm'],['tests done','tests faits','test yapıldı'],['marks','points','puan'],['Added by you','Ajouté par toi','Senin eklediğin'],['Remove book','Retirer le livre','Kitabı kaldır'],['Plan the chapters again','Refaire les chapitres','Bölümleri yeniden planla'],['Try again','Réessayer','Tekrar dene'],['Match my class','Comme ma classe','Sınıfıma uyarla'],['my topics','mes thèmes','konularım'],['My phase','Ma phase','Seviyem (phase)'],['My level','Mon niveau','Seviyem'],['Not sure','Je ne sais pas','Emin değilim'],['What is your class learning this year? (optional)','Que fait ta classe cette année ? (facultatif)','Sınıfın bu yıl ne öğreniyor? (isteğe bağlı)'],['Minty writes the book for this level and these topics.','Minty écrit le livre pour ce niveau et ces thèmes.','Minty kitabı bu seviye ve konulara göre yazar.'],['Nothing changed','Rien n\'a changé','Hiçbir şey değişmedi'],['Saved. Minty will write this book for your class.','Enregistré. Minty écrit ce livre pour ta classe.','Kaydedildi. Minty bu kitabı sınıfına göre yazacak.'],
 ['Minty Agent','Agent Minty','Minty Ajanı'],['Minty Elite','Minty Elite','Minty Elite'],['Minty plans','Formules Minty','Minty planları'],['Do Not Disturb','Ne pas déranger','Rahatsız Etme'],['AI Priority Notifications','Notifications IA prioritaires','Öncelikli yapay zekâ bildirimleri'],
 ['Approve','Approuver','Onayla'],['Approve all steps','Tout approuver','Tüm adımları onayla'],['Skip','Passer','Atla'],['Make a plan','Faire un plan','Plan yap'],['Permissions','Autorisations','İzinler'],['Always allow','Toujours autoriser','Her zaman izin ver'],['Ask me','Me demander','Bana sor'],
 ['My status','Mon statut','Durumum'],['Levels and benefits','Niveaux et avantages','Seviyeler ve avantajlar'],['Coming soon','Bientôt','Yakında'],['My plan','Ma formule','Planım'],['Free forever','Gratuit pour toujours','Sonsuza dek ücretsiz'],['Price to be decided','Prix à définir','Fiyat henüz belli değil'],
@@ -2885,8 +2943,8 @@ const I18N_ROWS = [
 ['Round','Ronds','Yuvarlak'],['Happy','Joyeux','Mutlu'],['Sparkly','Pétillants','Pırıltılı'],['Wink','Clin d\'œil','Göz kırpma'],['Sleepy','Endormis','Uykulu'],['Smile','Sourire','Gülümseme'],['Big grin','Grand sourire','Kocaman gülüş'],['Wow','Waouh','Vay'],['Cheeky','Coquin','Yaramaz'],['Cat','Chat','Kedi'],
 ['Glasses','Lunettes','Gözlük'],['Sunglasses','Lunettes de soleil','Güneş gözlüğü'],['Bow','Nœud','Fiyonk'],['Headband','Serre-tête','Saç bandı'],['Flower','Fleur','Çiçek'],['Cap','Casquette','Şapka'],['Crown','Couronne','Taç'],['Cat ears','Oreilles de chat','Kedi kulakları'],['Halo','Auréole','Hale'],['Unicorn horn','Corne de licorne','Tek boynuz'],['Wizard hat','Chapeau de sorcier','Büyücü şapkası'],['Star glasses','Lunettes étoiles','Yıldız gözlük'],
 ['App theme','Thème de l\'appli','Uygulama teması'],['Minty','Minty','Minty'],['Ocean','Océan','Okyanus'],['Lavender','Lavande','Lavanta'],['Sunset','Coucher de soleil','Gün batımı'],['Night','Nuit','Gece'],['Galaxy','Galaxie','Galaksi'],['Golden','Doré','Altın'],['Rainbow','Arc-en-ciel','Gökkuşağı'],
-['💎 Galaxy, Golden and Rainbow are Minty Pro themes.','💎 Galaxie, Doré et Arc-en-ciel sont des thèmes Minty Pro.','💎 Galaksi, Altın ve Gökkuşağı Minty Pro temalarıdır.'],['My level','Mon niveau','Seviyem'],
-['Trophy room','Salle des trophées','Kupa odası'],['First Win','Première victoire','İlk Zafer'],['On a Roll','Sur la lancée','Seri Başladı'],['Homework Hero','Héroïne des devoirs','Ödev Kahramanı'],['Focus Starter','Débutante en concentration','Odak Başlangıcı'],['Deep Thinker','Grande penseuse','Derin Düşünür'],['Card Shark','As des cartes','Kart Ustası'],['Memory Master','Maître de la mémoire','Hafıza Ustası'],['Bookworm','Rat de bibliothèque','Kitap Kurdu'],['Super Bookworm','Super rat de bibliothèque','Süper Kitap Kurdu'],['Habit Builder','Bâtisseuse d\'habitudes','Alışkanlık Ustası'],['Week Streak','Série d\'une semaine','Haftalık Seri'],['Unstoppable','Inarrêtable','Durdurulamaz'],['Rising Star','Étoile montante','Yükselen Yıldız'],['Mint Royalty','Reine Menthe','Nane Kraliçesi'],['One Whole Year','Une année entière','Koca Bir Yıl'],['Minty Pro','Minty Pro','Minty Pro'],
+['💎 Galaxy, Golden and Rainbow are Minty Legend themes.','💎 Galaxie, Doré et Arc-en-ciel sont des thèmes Minty Legend.','💎 Galaksi, Altın ve Gökkuşağı Minty Legend temalarıdır.'],['My level','Mon niveau','Seviyem'],
+['Trophy room','Salle des trophées','Kupa odası'],['First Win','Première victoire','İlk Zafer'],['On a Roll','Sur la lancée','Seri Başladı'],['Homework Hero','Héroïne des devoirs','Ödev Kahramanı'],['Focus Starter','Débutante en concentration','Odak Başlangıcı'],['Deep Thinker','Grande penseuse','Derin Düşünür'],['Card Shark','As des cartes','Kart Ustası'],['Memory Master','Maître de la mémoire','Hafıza Ustası'],['Bookworm','Rat de bibliothèque','Kitap Kurdu'],['Super Bookworm','Super rat de bibliothèque','Süper Kitap Kurdu'],['Habit Builder','Bâtisseuse d\'habitudes','Alışkanlık Ustası'],['Week Streak','Série d\'une semaine','Haftalık Seri'],['Unstoppable','Inarrêtable','Durdurulamaz'],['Rising Star','Étoile montante','Yükselen Yıldız'],['Mint Royalty','Reine Menthe','Nane Kraliçesi'],['One Whole Year','Une année entière','Koca Bir Yıl'],['Minty Legend','Minty Legend','Minty Legend'],
 ['Finish your first homework','Termine ton premier devoir','İlk ödevini bitir'],['Finish 10 homework tasks','Termine 10 devoirs','10 ödev bitir'],['Finish 50 homework tasks','Termine 50 devoirs','50 ödev bitir'],['Focus for 60 minutes','Concentre-toi 60 minutes','60 dakika odaklan'],['Focus for 10 hours in total','Concentre-toi 10 heures au total','Toplam 10 saat odaklan'],['Review 50 flashcards','Révise 50 cartes','50 kart çalış'],['Review 500 flashcards','Révise 500 cartes','500 kart çalış'],['Finish a book','Termine un livre','Bir kitap bitir'],['Finish 10 books','Termine 10 livres','10 kitap bitir'],['Tick 20 habits','Coche 20 habitudes','20 alışkanlık işaretle'],['Use Minty 7 days in a row','Utilise Minty 7 jours d\'affilée','Minty\'yi 7 gün üst üste kullan'],['30-day streak','Série de 30 jours','30 günlük seri'],['365-day streak','Série de 365 jours','365 günlük seri'],['Reach level 5','Atteins le niveau 5','5. seviyeye ulaş'],['Reach level 10','Atteins le niveau 10','10. seviyeye ulaş'],['Keep a 2-year streak','Garde une série de 2 ans','2 yıllık seriyi sürdür'],
 // ---- settings
 ['Rikkie key (Google Gemini)','Clé Rikkie (Google Gemini)','Rikkie anahtarı (Google Gemini)'],['Powers Rikkie chat, flashcards, summaries and spell-check. Ask a parent to create a free key at','Fait marcher la discussion, les cartes, les résumés et l\'orthographe. Demande à un parent de créer une clé gratuite sur','Rikkie sohbetini, kartları, özetleri ve yazım denetimini çalıştırır. Bir ebeveynden ücretsiz anahtar oluşturmasını iste:'],['. It stays on this device only.','. Elle reste uniquement sur cet appareil.','. Anahtar sadece bu cihazda kalır.'],
@@ -2897,13 +2955,13 @@ const I18N_ROWS = [
 ['Restore from backup','Restaurer une sauvegarde','Yedekten geri yükle'],['No backup yet.','Pas encore de sauvegarde.','Henüz yedek yok.'],['Danger zone','Zone dangereuse','Tehlikeli bölge'],['Reset all app data','Effacer toutes les données','Tüm verileri sıfırla'],['made by {x}','créé par {x}','yapan: {x}'],['Minty School Buddy 2.0','Minty School Buddy 2.0','Minty Okul Arkadaşı 2.0'],
 ['Language','Langue','Dil'],['Choose the language for the whole app. Rikkie will answer in it too.','Choisis la langue de toute l\'appli. Rikkie répondra aussi dans cette langue.','Tüm uygulamanın dilini seç. Rikkie de bu dilde cevap verir.'],
 // ---- pro
-['LOCKED','VERROUILLÉ','KİLİTLİ'],['PRO','PRO','PRO'],['Minty Pro is yours!','Minty Pro est à toi !','Minty Pro artık senin!'],['Pro isn\'t free. You unlock it by building a','Pro n\'est pas gratuit. Tu le débloques en construisant une','Pro ücretsiz değil. Kilidini açmak için'],['730-day Pro streak','série Pro de 730 jours','730 günlük Pro serisi'],
-['(about 2 years of using Minty every day). You get','(environ 2 ans à utiliser Minty chaque jour). Tu as','gerekir (yaklaşık 2 yıl her gün Minty kullanmak). Her ay'],['15 streak breaks every month','15 jokers de série par mois','15 seri molası'],['for days you miss. Use them all and miss one more day that month, and your Pro streak starts again!','pour les jours manqués. Si tu les utilises tous et rates encore un jour ce mois-là, ta série Pro recommence à zéro !','hakkın var. Hepsini kullanıp o ay bir gün daha kaçırırsan Pro serin baştan başlar!'],
-['{a} / {b} days','{a} / {b} jours','{a} / {b} gün'],['{n} days to go','encore {n} jours','{n} gün kaldı'],['Streak breaks this month','Jokers de série ce mois-ci','Bu ayki seri molaları'],['{a} / {b} left','{a} / {b} restants','{a} / {b} kaldı'],['Refills on {d}','Rechargés le {d}','{d} yenilenir'],['Best Pro streak: {n} days','Meilleure série Pro : {n} jours','En iyi Pro serisi: {n} gün'],
-['Use Minty every day and Pro unlocks on','Utilise Minty chaque jour et Pro se débloque le','Her gün Minty kullanırsan Pro\'nun kilidi şu gün açılır:'],['Pro themes','Thèmes Pro','Pro temalar'],['Galaxy, Golden and Rainbow','Galaxie, Doré et Arc-en-ciel','Galaksi, Altın ve Gökkuşağı'],['Pro avatar extras','Accessoires Pro','Pro avatar aksesuarları'],['Cat ears, halo, unicorn horn, wizard hat, star glasses','Oreilles de chat, auréole, corne de licorne, chapeau de sorcier, lunettes étoiles','Kedi kulakları, hale, tek boynuz, büyücü şapkası, yıldız gözlük'],
-['Pro avatar backgrounds','Fonds Pro','Pro avatar arka planları'],['Galaxy and Rainbow','Galaxie et Arc-en-ciel','Galaksi ve Gökkuşağı'],['Double XP','Double XP','Çift XP'],['Every bit of XP you earn counts twice','Chaque XP gagné compte double','Kazandığın her XP iki kat sayılır'],['Pro badge','Badge Pro','Pro rozeti'],['A PRO tag on your name and the Minty Pro trophy','Un badge PRO sur ton nom et le trophée Minty Pro','Adının yanında PRO etiketi ve Minty Pro kupası'],
-['Peek at the Pro themes (10 seconds)','Aperçu des thèmes Pro (10 secondes)','Pro temalara göz at (10 saniye)'],['A day counts when you earn any XP. A missed day uses a streak break automatically; break days keep your streak safe but don\'t add to the 730.','Un jour compte dès que tu gagnes des XP. Un jour manqué utilise automatiquement un joker ; ces jours protègent ta série mais ne comptent pas dans les 730.','XP kazandığın her gün sayılır. Kaçırdığın bir gün otomatik olarak bir seri molası kullanır; mola günleri serini korur ama 730\'a eklenmez.'],
-['Unlocked on {d} after a 730-day streak. Legend! 🏆','Débloqué le {d} après une série de 730 jours. Légende ! 🏆','{d} tarihinde 730 günlük seriyle açıldı. Efsane! 🏆'],['You unlocked Minty Pro!','Tu as débloqué Minty Pro !','Minty Pro\'nun kilidini açtın!'],['Try my Pro stuff','Essayer mes trucs Pro','Pro özelliklerimi dene'],
+['LOCKED','VERROUILLÉ','KİLİTLİ'],['LEGEND','LÉGENDE','EFSANE'],['Minty Legend is yours!','Minty Legend est à toi !','Minty Legend artık senin!'],['Legend isn\'t free. You unlock it by building a','Legend n\'est pas gratuit. Tu le débloques en construisant une','Legend ücretsiz değil. Kilidini açmak için'],['730-day Legend streak','série Legend de 730 jours','730 günlük Legend serisi'],
+['(about 2 years of using Minty every day). You get','(environ 2 ans à utiliser Minty chaque jour). Tu as','gerekir (yaklaşık 2 yıl her gün Minty kullanmak). Her ay'],['15 streak breaks every month','15 jokers de série par mois','15 seri molası'],['for days you miss. Use them all and miss one more day that month, and your Legend streak starts again!','pour les jours manqués. Si tu les utilises tous et rates encore un jour ce mois-là, ta série Legend recommence à zéro !','hakkın var. Hepsini kullanıp o ay bir gün daha kaçırırsan Legend serin baştan başlar!'],
+['{a} / {b} days','{a} / {b} jours','{a} / {b} gün'],['{n} days to go','encore {n} jours','{n} gün kaldı'],['Streak breaks this month','Jokers de série ce mois-ci','Bu ayki seri molaları'],['{a} / {b} left','{a} / {b} restants','{a} / {b} kaldı'],['Refills on {d}','Rechargés le {d}','{d} yenilenir'],['Best Legend streak: {n} days','Meilleure série Legend : {n} jours','En iyi Legend serisi: {n} gün'],
+['Use Minty every day and Legend unlocks on','Utilise Minty chaque jour et Legend se débloque le','Her gün Minty kullanırsan Legend\'ın kilidi şu gün açılır:'],['Legend themes','Thèmes Legend','Legend temalar'],['Galaxy, Golden and Rainbow','Galaxie, Doré et Arc-en-ciel','Galaksi, Altın ve Gökkuşağı'],['Legend avatar extras','Accessoires Legend','Legend avatar aksesuarları'],['Cat ears, halo, unicorn horn, wizard hat, star glasses','Oreilles de chat, auréole, corne de licorne, chapeau de sorcier, lunettes étoiles','Kedi kulakları, hale, tek boynuz, büyücü şapkası, yıldız gözlük'],
+['Legend avatar backgrounds','Fonds Legend','Legend avatar arka planları'],['Galaxy and Rainbow','Galaxie et Arc-en-ciel','Galaksi ve Gökkuşağı'],['Double XP','Double XP','Çift XP'],['Every bit of XP you earn counts twice','Chaque XP gagné compte double','Kazandığın her XP iki kat sayılır'],['Legend badge','Badge Legend','Legend rozeti'],['A LEGEND tag on your name and the Minty Legend trophy','Un badge LÉGENDE sur ton nom et le trophée Minty Legend','Adının yanında EFSANE etiketi ve Minty Legend kupası'],
+['Peek at the Legend themes (10 seconds)','Aperçu des thèmes Legend (10 secondes)','Legend temalara göz at (10 saniye)'],['A day counts when you earn any XP. A missed day uses a streak break automatically; break days keep your streak safe but don\'t add to the 730.','Un jour compte dès que tu gagnes des XP. Un jour manqué utilise automatiquement un joker ; ces jours protègent ta série mais ne comptent pas dans les 730.','XP kazandığın her gün sayılır. Kaçırdığın bir gün otomatik olarak bir seri molası kullanır; mola günleri serini korur ama 730\'a eklenmez.'],
+['Unlocked on {d} after a 730-day streak. Legend! 🏆','Débloqué le {d} après une série de 730 jours. Légende ! 🏆','{d} tarihinde 730 günlük seriyle açıldı. Efsane! 🏆'],['You unlocked Minty Legend!','Tu as débloqué Minty Legend !','Minty Legend\'ın kilidini açtın!'],['Try my Legend stuff','Essayer mes trucs Legend','Legend özelliklerimi dene'],
 // ---- quick add & misc
 ['✨ Quick add','✨ Ajout rapide','✨ Hızlı ekle'],['Focus now','Se concentrer','Şimdi odaklan'],['Ask Rikkie','Demander à Rikkie','Rikkie\'ye sor'],['Grade','Note','Not'],
 ['Small steps every day add up to big wins. 🌱','Des petits pas chaque jour font de grandes victoires. 🌱','Her gün küçük adımlar büyük zaferler getirir. 🌱'],['Mistakes are proof you are trying. Keep going! 💪','Les erreurs prouvent que tu essaies. Continue ! 💪','Hatalar denediğinin kanıtı. Devam et! 💪'],['Start with the hardest task while your brain is fresh. 🧠','Commence par le plus difficile quand ton cerveau est frais. 🧠','Beynin dinçken en zor işle başla. 🧠'],
@@ -2913,7 +2971,7 @@ const I18N_ROWS = [
 ['Read a little every day; it makes everything else easier. 📚','Lis un peu chaque jour ; tout le reste devient plus facile. 📚','Her gün biraz oku; geri kalan her şeyi kolaylaştırır. 📚'],['Believe you can, and you\'re halfway there. 🚀','Crois en toi, et tu es déjà à mi-chemin. 🚀','Yapabileceğine inan, yolun yarısındasın. 🚀'],['Be proud of how far you\'ve come. 🌟','Sois fière du chemin parcouru. 🌟','Ne kadar yol aldığınla gurur duy. 🌟'],
 ['Hehe, that tickles! 🌿','Hihi, ça chatouille ! 🌿','Hihi, gıdıklanıyorum! 🌿'],['You\'ve got this! 💪','Tu vas y arriver ! 💪','Yapabilirsin! 💪'],['Don\'t forget to drink water 💧','N\'oublie pas de boire de l\'eau 💧','Su içmeyi unutma 💧'],['I believe in you! ⭐','Je crois en toi ! ⭐','Sana inanıyorum! ⭐'],['Mint condition and ready to help! 😄','En pleine forme et prête à aider ! 😄','Taze nane gibiyim, yardıma hazırım! 😄'],['Boop! 🍃','Bip ! 🍃','Bip! 🍃'],
 ['Hi! I\'m','Salut ! Je suis','Merhaba! Ben'],[', your study buddy. Ask me anything about your schoolwork!',', ta copine d\'études. Pose-moi n\'importe quelle question sur tes cours !',', ders arkadaşın. Okulla ilgili bana her şeyi sorabilirsin!'],
-['{a}/{b} XP to next level','{a}/{b} XP avant le niveau suivant','Sonraki seviyeye {a}/{b} XP'],['Hair colour {c}','Couleur des cheveux {c}','Saç rengi {c}'],['Skin {c}','Peau {c}','Ten {c}'],['Extras colour {c}','Couleur des accessoires {c}','Aksesuar rengi {c}'],['T-shirt {c}','T-shirt {c}','Tişört {c}'],['Background {c}','Fond {c}','Arka plan {c}'],['{x} (Pro)','{x} (Pro)','{x} (Pro)'],['{x} theme','Thème {x}','{x} teması'],
+['{a}/{b} XP to next level','{a}/{b} XP avant le niveau suivant','Sonraki seviyeye {a}/{b} XP'],['Hair colour {c}','Couleur des cheveux {c}','Saç rengi {c}'],['Skin {c}','Peau {c}','Ten {c}'],['Extras colour {c}','Couleur des accessoires {c}','Aksesuar rengi {c}'],['T-shirt {c}','T-shirt {c}','Tişört {c}'],['Background {c}','Fond {c}','Arka plan {c}'],['{x} (Legend)','{x} (Legend)','{x} (Legend)'],['{x} theme','Thème {x}','{x} teması'],
 ['e.g. PE kit, trainers','ex. tenue de sport, baskets','ör. spor kıyafeti, spor ayakkabı'],['Avatar','Avatar','Avatar'],['Hi! I\'m **Minty** 🌿, your study buddy. Ask me anything about your schoolwork!','Salut ! Je suis **Minty** 🌿, ta copine d\'études. Pose-moi n\'importe quelle question sur tes cours !','Merhaba! Ben **Minty** 🌿, ders arkadaşın. Okulla ilgili bana her şeyi sorabilirsin!'],
 ['New chat! {m} mode is on. What shall we work on?','Nouvelle discussion ! Mode {m} activé. On travaille sur quoi ?','Yeni sohbet! {m} modu açık. Ne üzerinde çalışalım?'],
 ['break','pause','teneffüs'],['your study buddy. Ask me anything about your schoolwork!','ta copine d\'études. Pose-moi n\'importe quelle question sur tes cours !','ders arkadaşın. Okulla ilgili bana her şeyi sorabilirsin!'],['School organisation','Établissement scolaire','Okul kurumu'],['Each school keeps its own calendar, subjects, bell times, timetable and grading. Your homework, notes, flashcards, books, trophies and streaks stay with you whichever school you choose.','Chaque école garde son calendrier, ses matières, ses horaires, son emploi du temps et sa notation. Tes devoirs, notes, cartes, livres, trophées et séries restent avec toi, quelle que soit l\'école.','Her okulun kendi takvimi, dersleri, ders saatleri, programı ve not sistemi vardır. Ödevlerin, notların, kartların, kitapların, kupaların ve serilerin hangi okulu seçersen seç seninle kalır.'],
@@ -2975,7 +3033,7 @@ const I18N_ROWS = [
 ['Give it a name first ✏️','Donne-lui d\'abord un nom ✏️','Önce bir ad ver ✏️'],['Event added 📅','Événement ajouté 📅','Etkinlik eklendi 📅'],['Saved to Notes 📝','Enregistré dans les notes 📝','Notlara kaydedildi 📝'],['Chat saved to Notes 📝','Discussion enregistrée dans les notes 📝','Sohbet notlara kaydedildi 📝'],['Nothing to save yet','Rien à enregistrer','Kaydedilecek bir şey yok'],
 ['Write a bit more first ✏️','Écris un peu plus d\'abord ✏️','Önce biraz daha yaz ✏️'],['Pick a subject','Choisis une matière','Bir ders seç'],['Enter your score','Indique ta note','Puanını gir'],['🌟 Amazing result!','🌟 Super résultat !','🌟 Harika sonuç!'],['💾 Backup downloaded','💾 Sauvegarde téléchargée','💾 Yedek indirildi'],['Key saved 🔑','Clé enregistrée 🔑','Anahtar kaydedildi 🔑'],['Passcode saved 🔒','Code enregistré 🔒','Şifre kaydedildi 🔒'],['Model updated','Modèle mis à jour','Model güncellendi'],
 ['🧹 Swept {n} finished tasks','🧹 {n} tâches terminées rangées','🧹 {n} biten görev temizlendi'],['Nothing to sweep yet','Rien à ranger pour l\'instant','Henüz temizlenecek bir şey yok'],['🎉 Level up! You are now Level {n}: {x}','🎉 Niveau supérieur ! Tu es maintenant niveau {n} : {x}','🎉 Seviye atladın! Artık {n}. seviyedesin: {x}'],['New trophy: {x}!','Nouveau trophée : {x} !','Yeni kupa: {x}!'],
-['💎 That\'s a Minty Pro item. Unlock Pro with a 730-day streak (see Settings)','💎 C\'est un objet Minty Pro. Débloque Pro avec une série de 730 jours (voir Réglages)','💎 Bu bir Minty Pro öğesi. Pro\'yu 730 günlük seriyle aç (Ayarlar\'a bak)'],['👀 Sneak peek of Pro themes...','👀 Aperçu des thèmes Pro...','👀 Pro temalara kısa bir bakış...'],['Keep your streak going to unlock Pro! 💎','Garde ta série pour débloquer Pro ! 💎','Pro\'yu açmak için serini sürdür! 💎'],
+['💎 That\'s a Minty Legend item. Unlock Legend with a 730-day streak (see Settings)','💎 C\'est un objet Minty Legend. Débloque Legend avec une série de 730 jours (voir Réglages)','💎 Bu bir Minty Legend öğesi. Legend\'ı 730 günlük seriyle aç (Ayarlar\'a bak)'],['👀 Sneak peek of Legend themes...','👀 Aperçu des thèmes Legend...','👀 Legend temalara kısa bir bakış...'],['Keep your streak going to unlock Legend! 💎','Garde ta série pour débloquer Legend ! 💎','Legend\'ı açmak için serini sürdür! 💎'],
 ['🛟 You missed yesterday, so Minty used a streak break. {n} left this month.','🛟 Tu as manqué hier, Minty a utilisé un joker. Il en reste {n} ce mois-ci.','🛟 Dün gelmedin, Minty bir seri molası kullandı. Bu ay {n} tane kaldı.'],['🏫 {n} school dates added!','🏫 {n} dates d\'école ajoutées !','🏫 {n} okul tarihi eklendi!'],
 ['Type your school name in the School profile first','Écris d\'abord le nom de ton école dans le profil','Önce okul bilgilerine okulunun adını yaz'],['Paste the calendar text first','Colle d\'abord le texte du calendrier','Önce takvim metnini yapıştır'],['Choose a photo or PDF first','Choisis d\'abord une photo ou un PDF','Önce bir fotoğraf ya da PDF seç'],['Minty is reading the calendar. This can take up to a minute...','Minty lit le calendrier. Ça peut prendre jusqu\'à une minute...','Minty takvimi okuyor. Bu bir dakika kadar sürebilir...'],
 ['Minty is thinking...','Minty réfléchit...','Minty düşünüyor...'],['✨ Minty is thinking...','✨ Minty réfléchit...','✨ Minty düşünüyor...'],['Thinking...','Je réfléchis...','Düşünüyorum...'],['Making cards...','Création des cartes...','Kartlar hazırlanıyor...'],['Checking...','Vérification...','Kontrol ediliyor...'],
@@ -3629,12 +3687,12 @@ const I18N_ROWS = [
 ["20+ minutes of focus","20 minutes de concentration ou plus","20+ dakika odaklanma"],
 ["A free Mystery box every month","Une boîte mystère gratuite chaque mois","Her ay ücretsiz bir Gizemli kutu"],
 ["Add a photo or file","Ajouter une photo ou un fichier","Fotoğraf veya dosya ekle"],
-["All Pro avatar extras and app themes","Tous les extras d'avatar et thèmes Pro","Tüm Pro avatar ekstraları ve uygulama temaları"],
+["All Legend avatar extras and app themes","Tous les extras d'avatar et thèmes Legend","Tüm Legend avatar ekstraları ve uygulama temaları"],
 ["Blind box","Boîte surprise","Sürpriz kutu"],
 ["Box only","Seulement en boîte","Sadece kutuda"],
 ["Buy","Acheter","Satın al"],
 ["Buy and open","Acheter et ouvrir","Satın al ve aç"],
-["Comes with Minty Pro","Inclus avec Minty Pro","Minty Pro ile gelir"],
+["Comes with Minty Legend","Inclus avec Minty Legend","Minty Legend ile gelir"],
 ["Every 7 days of streak","Tous les 7 jours de série","Her 7 günlük seride"],
 ["Find it in blind boxes","Trouve-le dans les boîtes surprises","Sürpriz kutularda bul"],
 ["Finish a homework","Finir un devoir","Bir ödev bitir"],
@@ -3653,7 +3711,7 @@ const I18N_ROWS = [
 ["I lost my page. Let's keep going!","J'ai perdu ma page. On continue !","Sayfamı kaybettim. Devam edelim!"],
 ["I'll read while you work.","Je lis pendant que tu travailles.","Sen çalışırken ben okuyacağım."],
 ["Let's focus together! 📚","Concentrons-nous ensemble ! 📚","Birlikte odaklanalım! 📚"],
-["MINTY PRO!! 👑🎉","MINTY PRO !! 👑🎉","MINTY PRO!! 👑🎉"],
+["MINTY LEGEND!! 👑🎉","MINTY LEGEND !! 👑🎉","MINTY LEGEND!! 👑🎉"],
 ["Minties only come from studying. Nobody can buy them with real money.","Les Minties se gagnent seulement en étudiant. Personne ne peut les acheter avec de l'argent.","Minties sadece çalışarak kazanılır. Kimse gerçek parayla alamaz."],
 ["More in the Minty Shop","Plus dans la boutique Minty","Minty Mağazasında daha fazlası"],
 ["My brain (the AI) isn't working right now. Try again soon.","Mon cerveau (l'IA) ne marche pas en ce moment. Réessaie bientôt.","Beynim (yapay zeka) şu an çalışmıyor. Biraz sonra tekrar dene."],
@@ -3670,7 +3728,7 @@ const I18N_ROWS = [
 ["Open Minty inside the Claude app so I can think.","Ouvre Minty dans l'app Claude pour que je puisse réfléchir.","Düşünebilmem için Minty'yi Claude uygulamasında aç."],
 ["Owned","À toi","Senin"],
 ["Pick something and tap \"Save for this\" to track your goal.","Choisis quelque chose et appuie sur « Économiser pour ça » pour suivre ton objectif.","Bir şey seç ve hedefini takip etmek için \"Bunun için biriktir\"e dokun."],
-["Pro badge and the Minty Pro frame","Badge Pro et cadre Minty Pro","Pro rozeti ve Minty Pro çerçevesi"],
+["Legend badge and the Minty Legend frame","Badge Legend et cadre Minty Legend","Legend rozeti ve Minty Legend çerçevesi"],
 ["Profile picture","Photo de profil","Profil resmi"],
 ["Remove goal","Retirer l'objectif","Hedefi kaldır"],
 ["Rename","Renommer","Yeniden adlandır"],
@@ -3725,7 +3783,7 @@ const I18N_ROWS = [
 ["⚡ Power-ups","⚡ Bonus","⚡ Güçlendiriciler"],
 ["🎁 Blind boxes","🎁 Boîtes surprises","🎁 Sürpriz kutular"],
 ["❄️ Winter","❄️ Hiver","❄️ Kış"],
-["👑 Minty Pro","👑 Minty Pro","👑 Minty Pro"],
+["👑 Minty Legend","👑 Minty Legend","👑 Minty Legend"],
 ["🎒 My stuff","🎒 Mes affaires","🎒 Eşyalarım"],
 ["Mostly common, sometimes rare","Surtout commun, parfois rare","Çoğunlukla sıradan, bazen nadir"],
 ["At least rare, sometimes epic","Au moins rare, parfois épique","En az nadir, bazen epik"],
@@ -3800,7 +3858,7 @@ const I18N_ROWS = [
 ["Fire frame (animated)","Cadre de feu (animé)","Ateş çerçeve (hareketli)"],
 ["Golden frame","Cadre doré","Altın çerçeve"],
 ["Lucky clover frame","Cadre trèfle","Yonca çerçeve"],
-["Minty Pro frame","Cadre Minty Pro","Minty Pro çerçevesi"],
+["Minty Legend frame","Cadre Minty Legend","Minty Legend çerçevesi"],
 ["Galaxy app theme","Thème galaxie","Galaksi teması"],
 ["Golden app theme","Thème doré","Altın tema"],
 ["Rainbow app theme","Thème arc-en-ciel","Gökkuşağı teması"],
@@ -3918,14 +3976,14 @@ const I18N_ROWS = [
 ["25% more Minties for everything you do","25 % de Minties en plus pour tout ce que tu fais","Yaptığın her şey için %25 daha fazla Minties"],
 ["20% off everything in the shop, forever","20 % de réduction sur tout, pour toujours","Mağazada her şeye sonsuza kadar %20 indirim"],
 ["A free Golden box every month","Une boîte dorée gratuite chaque mois","Her ay ücretsiz bir Altın kutu"],
-["Golden Rikkie, the Pro crown and the Royal Pro room","Rikkie dorée, la couronne Pro et la chambre royale Pro","Altın Rikkie, Pro tacı ve Kraliyet Pro odası"],
+["Golden Rikkie, the Legend crown and the Royal Legend room","Rikkie dorée, la couronne Legend et la chambre royale Legend","Altın Rikkie, Legend tacı ve Kraliyet Legend odası"],
 ["Every Rikkie move unlocked","Tous les mouvements de Rikkie débloqués","Rikkie'nin tüm hareketleri açık"],
 ["2 extra streak savers every month","2 sauveurs de série en plus chaque mois","Her ay 2 ekstra seri kurtarıcı"],
 ["Gift up to 300 Minties a day","Offrir jusqu'à 300 Minties par jour","Günde 300 Minties'e kadar hediye et"],
-["Pro frame, all Pro avatar extras and app themes","Cadre Pro, tous les extras d'avatar et thèmes Pro","Pro çerçeve, tüm Pro avatar ekstraları ve temalar"],
-["Or keep a 730-day streak and Minty Pro is yours for free!","Ou garde une série de 730 jours et Minty Pro est à toi gratuitement !","Ya da 730 günlük seri yap, Minty Pro bedavaya senin olsun!"],
-["Pro crown","Couronne Pro","Pro tacı"],
-["Royal Pro room","Chambre royale Pro","Kraliyet Pro odası"],
+["Legend frame, all Legend avatar extras and app themes","Cadre Legend, tous les extras d'avatar et thèmes Legend","Legend çerçeve, tüm Legend avatar ekstraları ve temalar"],
+["Or keep a 730-day streak and Minty Legend is yours for free!","Ou garde une série de 730 jours et Minty Legend est à toi gratuitement !","Ya da 730 günlük seri yap, Minty Legend bedavaya senin olsun!"],
+["Legend crown","Couronne Legend","Legend tacı"],
+["Royal Legend room","Chambre royale Legend","Kraliyet Legend odası"],
 ["New words","Nouveaux mots","Yeni kelimeler"],
 ["Save as flashcards","Enregistrer en cartes mémoire","Bilgi kartı olarak kaydet"],
 ["{a} of {b} right!","{a} sur {b} justes !","{b} sorudan {a} doğru!"],
@@ -4854,7 +4912,7 @@ function streak() {
   let n = 0; while (set.has(ds(d))) { n++; d = addDays(d, -1); }
   return n;
 }
-/* Pro streak: like the normal streak, but each calendar month allows up to 15 missed days ("streak breaks").
+/* Legend streak: like the normal streak, but each calendar month allows up to 15 missed days ("streak breaks").
    Break days keep the chain alive but do not count towards the 730. Breaks refill on the 1st of every month. */
 function proStreakInfo() {
   const set = new Set(D.activeDays), first = D.activeDays.length ? D.activeDays.reduce((a, b) => a < b ? a : b) : null;
@@ -4883,10 +4941,10 @@ function checkPro() {
   D.pro = true; D.proSince = today(); save(true);
   setTimeout(() => {
     confetti(); setTimeout(confetti, 700); chime();
-    modal(`<div class="center"><div class="pro-gem">💎</div><h3 style="justify-content:center">You unlocked Minty Pro!</h3><p>730 days on your Pro streak. Two whole years! That is amazing dedication, ${esc(D.name)}.</p><p class="small muted mt">Pro themes, Pro avatar extras and double XP are now yours forever.</p><button class="mt" onclick="closeModal(); nav('studio')">Try my Pro stuff</button></div>`);
+    modal(`<div class="center"><div class="pro-gem">💎</div><h3 style="justify-content:center">You unlocked Minty Legend!</h3><p>730 days on your Legend streak. Two whole years! That is amazing dedication, ${esc(D.name)}.</p><p class="small muted mt">Legend themes, Legend avatar extras and double XP are now yours forever.</p><button class="mt" onclick="closeModal(); nav('studio')">Try my Legend stuff</button></div>`);
   }, 600);
 }
-function proNudge() { toast(`💎 That's a Minty Pro item. Unlock Pro with a ${PRO_DAYS}-day streak (see Settings)`); }
+function proNudge() { toast(`💎 That's a Minty Legend item. Unlock Legend with a ${PRO_DAYS}-day streak (see Settings)`); }
 function avBgCss(c) {
   if (c === 'pro-galaxy') return 'radial-gradient(circle at 30% 25%, #5b3fa8, #140b2e)';
   if (c === 'pro-rainbow') return 'linear-gradient(135deg, #ffb3c8, #ffd8a8, #fff3b0, #b8f0d0, #b9d8ff)';
@@ -4992,7 +5050,7 @@ function birthdaysOn(s) { const md = s.slice(5); return D.friends.filter(f => f.
    ========================================================= */
 function dueCount() { const t = today(); return D.tasks.filter(x => !x.done && !x.archived && x.due && x.due <= t).length; }
 function buildShell() {
-  let html = `<div class="brand" onclick="nav('dashboard')" style="cursor:pointer">${mintyLogo(62)}<span>Minty School Buddy <span class="pro-pill ${isPro() ? '' : 'hidden'}" id="brand-pro">PRO</span></span><span class="tag-row"><span class="school-tag no-tr" title="${esc(D.school.name)}" onclick="event.stopPropagation(); nav('settings')">${esc(schoolShort())}</span>${schoolYearLabel() ? `<small>${schoolYearLabel()}</small>` : ''}</span></div>`;
+  let html = `<div class="brand" onclick="nav('dashboard')" style="cursor:pointer">${mintyLogo(62)}<span>Minty School Buddy <span class="pro-pill ${isPro() ? '' : 'hidden'}" id="brand-pro">LEGEND</span></span><span class="tag-row"><span class="school-tag no-tr" title="${esc(D.school.name)}" onclick="event.stopPropagation(); nav('settings')">${esc(schoolShort())}</span>${schoolYearLabel() ? `<small>${schoolYearLabel()}</small>` : ''}</span></div>`;
   html += `<div class="side-find"><i class='bx bx-search'></i><input id="side-find" placeholder="${tx('Find a page…')}" autocomplete="off" oninput="sideFind(this.value)" onkeydown="sideFindKey(event)"><button class="side-find-x hidden" id="side-find-x" title="${tx('Clear')}" onclick="sideFindClear(true)"><i class='bx bx-x'></i></button></div><div class="side-none hidden" id="side-none">${tx('No page with that name.')} <button class="linkish" onclick="sideFindAsk()">${tx('Ask Rikkie')}</button></div>`;
   NAV.forEach(g => {
     if (g.g) html += `<button class="nav-group fold ${navFolded(g.g) ? 'shut' : ''}" data-g="${g.g}" onclick="navFold('${g.g}')"><span>${g.g}</span><i class='bx bx-chevron-right'></i></button>`;
@@ -5171,7 +5229,7 @@ R.dashboard = () => {
     <section class="dx-hero">
       <div class="dx-mascot" onclick="mascotPoke(this)" title="Hi!">${mintyMascot(150, false)}</div>
       <div class="dx-bubble">
-        <div class="dx-hello">${tx('Hi {name}!', { name:esc(D.name) })}${isPro() ? ' <span class="pro-pill">PRO</span>' : ''}</div>
+        <div class="dx-hello">${tx('Hi {name}!', { name:esc(D.name) })}${isPro() ? ' <span class="pro-pill">LEGEND</span>' : ''}</div>
         <p class="dx-say">${say}</p>
         <p class="dx-sub">${sub}</p>
         <button class="ghost sm mt" onclick="briefing()">🔊 ${tx('Briefing')}</button> <button class="ghost sm mt" onclick="weeklyReport()">📊 ${tx('Weekly report')}</button>
@@ -8989,8 +9047,8 @@ function kidForm() {
 R.studio = () => {
   const L = level(), a = D.avatar;
   const lock = (pro, v) => pro && !isPro() && !shopHasAv(v);
-  const shapes = (key, list, label) => `<div class="av-row"><div class="av-lbl">${label}</div><div class="av-opts">${list.map(([v, l, pro]) => `<button class="av-opt ${a[key] === v ? 'on' : ''} ${pro ? 'pro' : ''} ${lock(pro, v) ? 'locked' : ''}" title="${l}${pro ? ' (Pro)' : ''}" aria-label="${l}" onclick="${lock(pro, v) ? 'proNudge()' : `setAv('${key}','${v}')`}">${avatarSVG({ ...a, [key]:v }, 54)}<span>${pro ? '💎 ' : ''}${l}</span></button>`).join('')}</div></div>`;
-  const swatches = (key, list, label) => `<div class="av-row"><div class="av-lbl">${label}</div><div class="av-opts">${list.map(c => { const pro = String(c).startsWith('pro-'); return `<button class="av-sw ${a[key] === c ? 'on' : ''} ${lock(pro, c) ? 'locked' : ''}" style="background:${avBgCss(c)}" aria-label="${label} ${pro ? c.slice(4) + ' (Pro)' : c}" onclick="${lock(pro, c) ? 'proNudge()' : `setAv('${key}','${c}')`}">${lock(pro, c) ? '🔒' : pro ? '💎' : ''}</button>`; }).join('')}</div></div>`;
+  const shapes = (key, list, label) => `<div class="av-row"><div class="av-lbl">${label}</div><div class="av-opts">${list.map(([v, l, pro]) => `<button class="av-opt ${a[key] === v ? 'on' : ''} ${pro ? 'pro' : ''} ${lock(pro, v) ? 'locked' : ''}" title="${l}${pro ? ' (Legend)' : ''}" aria-label="${l}" onclick="${lock(pro, v) ? 'proNudge()' : `setAv('${key}','${v}')`}">${avatarSVG({ ...a, [key]:v }, 54)}<span>${pro ? '💎 ' : ''}${l}</span></button>`).join('')}</div></div>`;
+  const swatches = (key, list, label) => `<div class="av-row"><div class="av-lbl">${label}</div><div class="av-opts">${list.map(c => { const pro = String(c).startsWith('pro-'); return `<button class="av-sw ${a[key] === c ? 'on' : ''} ${lock(pro, c) ? 'locked' : ''}" style="background:${avBgCss(c)}" aria-label="${label} ${pro ? c.slice(4) + ' (Legend)' : c}" onclick="${lock(pro, c) ? 'proNudge()' : `setAv('${key}','${c}')`}">${lock(pro, c) ? '🔒' : pro ? '💎' : ''}</button>`; }).join('')}</div></div>`;
   $('#p-studio').innerHTML = `
     <div class="page-head"><h2 class="page-title"><i class='bx bx-palette'></i>Avatar Studio</h2></div>
     <div class="studio">
@@ -9017,8 +9075,8 @@ R.studio = () => {
     </div>
     <div class="dash-grid two">
       <div class="card"><h3><i class='bx bx-brush'></i>App theme</h3>
-        <div class="row">${THEMES.map(([k, c1, c2, l, pro]) => `<div class="center"><button class="theme-sw ${D.theme === k ? 'on' : ''} ${pro && !isPro() && !owns('theme_' + k) ? 'locked' : ''}" style="background:linear-gradient(135deg, ${c1} 50%, ${c2} 50%)" onclick="${pro && !isPro() && !owns('theme_' + k) ? 'proNudge()' : `D.theme='${k}'; save(); paintChrome(); R.studio()`}" aria-label="${l} theme${pro ? ' (Pro)' : ''}">${pro && !isPro() ? '🔒' : pro ? '💎' : ''}</button><div class="tiny">${l}</div></div>`).join('')}</div>
-        <p class="tiny muted mt">💎 Galaxy, Golden and Rainbow are Minty Pro themes.</p></div>
+        <div class="row">${THEMES.map(([k, c1, c2, l, pro]) => `<div class="center"><button class="theme-sw ${D.theme === k ? 'on' : ''} ${pro && !isPro() && !owns('theme_' + k) ? 'locked' : ''}" style="background:linear-gradient(135deg, ${c1} 50%, ${c2} 50%)" onclick="${pro && !isPro() && !owns('theme_' + k) ? 'proNudge()' : `D.theme='${k}'; save(); paintChrome(); R.studio()`}" aria-label="${l} theme${pro ? ' (Legend)' : ''}">${pro && !isPro() ? '🔒' : pro ? '💎' : ''}</button><div class="tiny">${l}</div></div>`).join('')}</div>
+        <p class="tiny muted mt">💎 Galaxy, Golden and Rainbow are Minty Legend themes.</p></div>
       <div class="card"><h3><i class='bx bx-trophy'></i>My level</h3>
         <div style="font-size:1.4rem; font-weight:700; color:var(--accent-d)">⭐ Level ${L.n} · ${L.title}</div>
         <div class="xpbar mt"><div style="width:${L.pct}%"></div></div><div class="small muted mt">${D.xp} XP · ${150 - L.into} XP to Level ${L.n + 1} · 🔥 ${streak()} day streak</div>
@@ -9082,17 +9140,17 @@ function proPanel() {
   const nx = new Date(); const refill = new Date(nx.getFullYear(), nx.getMonth() + 1, 1);
   const ud = addDays(new Date(), D.activeDays.includes(today()) ? left : Math.max(0, left - 1));
   const unlockOn = `${nice(ds(ud))} ${ud.getFullYear()}`;
-  const perks = [['🌌', 'Pro themes', 'Galaxy, Golden and Rainbow'], ['🦄', 'Pro avatar extras', 'Cat ears, halo, unicorn horn, wizard hat, star glasses'], ['🌈', 'Pro avatar backgrounds', 'Galaxy and Rainbow'], ['⚡', 'Double XP', 'Every bit of XP you earn counts twice'], ['💎', 'Pro badge', 'A PRO tag on your name and the Minty Pro trophy']];
-  if (isPro()) return `<div class="pro-card unlocked"><div class="row nowrap"><div class="pro-gem">💎</div><div class="grow"><h3>Minty Pro is yours!</h3><p>Unlocked on ${nice(D.proSince || today())} after a ${PRO_DAYS}-day streak. Legend! 🏆</p></div></div>
+  const perks = [['🌌', 'Legend themes', 'Galaxy, Golden and Rainbow'], ['🦄', 'Legend avatar extras', 'Cat ears, halo, unicorn horn, wizard hat, star glasses'], ['🌈', 'Legend avatar backgrounds', 'Galaxy and Rainbow'], ['⚡', 'Double XP', 'Every bit of XP you earn counts twice'], ['💎', 'Legend badge', 'A LEGEND tag on your name and the Minty Legend trophy']];
+  if (isPro()) return `<div class="pro-card unlocked"><div class="row nowrap"><div class="pro-gem">💎</div><div class="grow"><h3>Minty Legend is yours!</h3><p>Unlocked on ${nice(D.proSince || today())} after a ${PRO_DAYS}-day streak. Legend! 🏆</p></div></div>
     <div class="pro-perks">${perks.map(([e, n, d]) => `<div class="pro-perk on"><span>${e}</span><div><b>${n}</b><small>${d}</small></div><i class='bx bx-check-circle'></i></div>`).join('')}</div></div>`;
-  return `<div class="pro-card"><div class="row nowrap"><div class="pro-gem">💎</div><div class="grow"><h3>Minty Pro <span class="pro-pill">LOCKED</span></h3>
-      <p>Pro isn't free. You unlock it by building a <b>${PRO_DAYS}-day Pro streak</b> (about 2 years of using Minty every day). You get <b>${PRO_BREAKS} streak breaks every month</b> for days you miss. Use them all and miss one more day that month, and your Pro streak starts again!</p></div></div>
+  return `<div class="pro-card"><div class="row nowrap"><div class="pro-gem">💎</div><div class="grow"><h3>Minty Legend <span class="pro-pill">LOCKED</span></h3>
+      <p>Legend isn't free. You unlock it by building a <b>${PRO_DAYS}-day Legend streak</b> (about 2 years of using Minty every day). You get <b>${PRO_BREAKS} streak breaks every month</b> for days you miss. Use them all and miss one more day that month, and your Legend streak starts again!</p></div></div>
     <div class="pro-progress"><div class="pro-bar"><div style="width:${Math.max(pct, 0.6)}%"></div></div>
       <div class="row small"><b>🔥 ${st} / ${PRO_DAYS} days</b><span class="spacer"></span><span>${left} days to go</span></div>
       <div class="pro-breaks"><span class="pb-title">🛟 Streak breaks this month</span><span class="pb-dots">${Array.from({ length:PRO_BREAKS }, (_, i) => `<i class="${i < P.usedThisMonth ? 'used' : ''}"></i>`).join('')}</span><b>${P.leftThisMonth} / ${PRO_BREAKS} left</b><span class="tiny" style="opacity:.8">Refills on ${nice(ds(refill))}</span></div>
-      <div class="row tiny" style="opacity:.85"><span>Best Pro streak: ${best} days</span><span class="spacer"></span><span>Use Minty every day and Pro unlocks on <b>${unlockOn}</b></span></div></div>
+      <div class="row tiny" style="opacity:.85"><span>Best Legend streak: ${best} days</span><span class="spacer"></span><span>Use Minty every day and Legend unlocks on <b>${unlockOn}</b></span></div></div>
     <div class="pro-perks">${perks.map(([e, n, d]) => `<div class="pro-perk"><span>${e}</span><div><b>${n}</b><small>${d}</small></div><i class='bx bxs-lock'></i></div>`).join('')}</div>
-    <div class="row mt"><button class="pro-try" onclick="previewPro()"><i class='bx bx-show'></i> Peek at the Pro themes (10 seconds)</button><span class="tiny" style="opacity:.8">A day counts when you earn any XP. A missed day uses a streak break automatically; break days keep your streak safe but don't add to the ${PRO_DAYS}.</span></div></div>`;
+    <div class="row mt"><button class="pro-try" onclick="previewPro()"><i class='bx bx-show'></i> Peek at the Legend themes (10 seconds)</button><span class="tiny" style="opacity:.8">A day counts when you earn any XP. A missed day uses a streak break automatically; break days keep your streak safe but don't add to the ${PRO_DAYS}.</span></div></div>`;
 }
 let proPeek = null;
 function previewPro() {
@@ -9100,9 +9158,9 @@ function previewPro() {
   const order = ['galaxy', 'golden', 'rainbow'];
   let i = 0; const was = D.theme;
   const step = () => { document.documentElement.dataset.theme = order[i % 3]; i++; };
-  step(); toast('👀 Sneak peek of Pro themes...');
+  step(); toast('👀 Sneak peek of Legend themes...');
   proPeek = setInterval(step, 3400);
-  setTimeout(() => { clearInterval(proPeek); proPeek = null; document.documentElement.dataset.theme = was; toast('Keep your streak going to unlock Pro! 💎'); }, 10200);
+  setTimeout(() => { clearInterval(proPeek); proPeek = null; document.documentElement.dataset.theme = was; toast('Keep your streak going to unlock Legend! 💎'); }, 10200);
 }
 async function testKey(btn) {
   D.apiKey = $('#set-api').value.trim(); save();
@@ -10363,6 +10421,7 @@ function addMics() {
 }
 /* ---- page tips ---- */
 const PAGE_TIPS = {
+  books:'Your MSB textbook and test book for every subject of your grade. Select words to highlight them or add a note, and use the bookmark on any chapter. New books appear by themselves when you move up a grade.',
   agent:'Give Minty Agent a goal. It plans the steps, you approve them, and it does the work in Minty. It always asks before reading or changing anything.',
   elite:'Minty Elite is a loyalty status you earn by using and learning with Minty, never by paying. Free users can earn it too.',
   plans:'Minty Free, Plus, Pro and Ultra. Prices are still being decided, so everyone is on Free for now.',
@@ -10515,6 +10574,13 @@ Everywhere: **Copy image** puts a picture on the clipboard so you can paste it (
   ['plans', '💎', 'Minty plans', 'plans', `**Minty Free**, **Plus**, **Pro** and **Ultra**. Free stays truly useful. Prices and limits are still being decided, so nothing can be bought yet and everyone is on Free. Plans, Minty Elite and developer access are separate.`],
   ['dnd', '🌙', 'Do Not Disturb', 'settings', `In Settings: **Do Not Disturb** mutes reminders and ordinary alerts (for 1 hour, 3 hours, until you turn it off, or every night). **AI Priority Notifications** is a separate setting: permission requests, security notices, approval requests and important AI task updates still come through. Minty never approves anything for you.`],
   ['devbox', '🛠️', 'Developer Studio', 'devbox', `Only for the Minty team. The **Founder** adds people with their normal Minty number in the **Founder Dashboard**, picks a role (Lead Developer, Developer, Tester, Designer, Support Team) and sends an invitation. When they accept, Developer Studio appears in their own account. Tabs: Overview, Team, Tasks, Bug reports, Testing, Code (with up to 5 AI coding agents and GitHub), Design, Feedback and support, Public reviews, Releases and launches, Announcements. The database checks every role.`],
+  ['books', '📚', 'Text & Test', 'books', `**Text & Test** is your library: an **MSB textbook** and an **MSB test book** for every subject in your grade, each with its own cover (like MSB MATHS TEST BOOK MYP 1).
+**Moving up a grade:** change your grade in **My School** and the new year's books are added by themselves. Your old books stay under **Earlier years**. It works for IB (MYP 1 to DP 2), British, American, French, Turkish and your own school system, in your language.
+**Reading:** open a book, pick a chapter. **Select words** to highlight them in yellow, green, blue or pink, or add a 📝 note. Tap a highlight to change or remove it. Use 🔖 **Bookmark** on a chapter. **Highlights and bookmarks** shows them all in one place.
+**Match my class** (🎯 in each book): choose your **phase** for languages (IB MYP Language acquisition Phase 1 to 6, so French can be Phase 3 even in MYP 1), your **level** (DP SL or HL, MYP maths Standard or Extended, GCSE Foundation or Higher), and type the **units your class is doing** this year. Minty then writes the book for exactly that, and keeps your phase when you move up a grade. Language books have their texts in that language and the explanations in yours.
+**Test books:** each chapter is a practice test. Tap an answer to choose it, then **Check my answers** to see what is right, with explanations and good answers for written questions. Your score is saved, and you can make a new version of a test.
+**Add my own book:** add a PDF or text file of a book you own to read and highlight it. It stays on this device.
+Minty's books are written by Minty AI for your grade and school system. They are not the official books from your school, so always check with your teacher.`],
   ['notebooks', '📒', 'Notebooks', 'notebooks', `Make a notebook for a subject or project and **add sources**: PDFs, Word files, photos of worksheets, pasted text or your notes.
 **Chat** answers only from your sources. Numbers like **[1]** show which source a fact came from; tap them to see it.
 **Studio** makes a study guide, summary, FAQ, timeline, mind map, quiz, flashcards and a podcast-style **audio overview** with Mia and Leo.`],
@@ -10542,7 +10608,7 @@ Tip: select words anywhere in Minty and tap **🌍 Translate**.`],
   ['notifs', '🔔', 'Notifications', 'notifs', `The 🔔 bell (top bar on phones, Notifications in the menu) shows how many new things there are. Notifications has: new Minty Mail and replies, homework due today or tomorrow, calendar events tomorrow, contacts' birthdays, holiday mode, and **official Minty announcements** (new versions, new features, bug fixes, maintenance), marked with a green Official Minty badge. Filters: All, Unread, Mail, Minty news, School. Tap one to open it, tap ✓ to mark it read, or **Mark all as read**. They are saved, so they are still there after signing out or going offline.`],
   ['settings2', '🆔', 'Minty number, rating and feedback', 'settings', `**My Minty ID** in Settings shows your Minty number and username. It is the same number as Minty Chat: if you already use Minty Chat, open "Already use Minty Chat?" and type your Minty Chat number and PIN to use one number everywhere. **Rate Minty**: tap 1 to 5 stars, write a review if you like, and Post. Reviews are public with your Minty name, and you can update or delete yours. **Send feedback to the Minty developer**: pick Bug report, Feature request, Improvement idea, General feedback or Other, write a subject and what happened, add a screenshot if you want, and Send. Only the Minty developer can read feedback.`],
   ['mail', '✉️', 'Email a teacher (Gmail)', 'mail', `Open it from Minty Mail. Write emails to teachers. Minty can check your spelling and make your email polite before you send it.`],
-  ['studio', '🎨', 'Avatar Studio', 'studio', `Design your avatar, choose a theme and see your trophies. **Pro** unlocks with a 730-day streak.`],
+  ['studio', '🎨', 'Avatar Studio', 'studio', `Design your avatar, choose a theme and see your trophies. **Legend** unlocks with a 730-day streak.`],
   ['guide', '🌿', 'Minty Guide', 'settings', `In **Settings > Minty Guide**:
 - **Read Minty's answers aloud**, pick a **voice** and **speed**.
 - **Select text to hear it:** select words anywhere to read, translate or ask Minty.
@@ -10554,8 +10620,8 @@ Other languages (Spanish, Arabic, Wolof, Chinese and more) are translated by Rik
   ['rikkie', '🐾', 'Rikkie, your study buddy', 'chat', `**Rikkie** is Minty's big sister, a red panda who helps you learn. She sits at the desk next to your avatar.
 Ask her anything, or tap the **📎 paperclip** to give her a photo of your work, a PDF or a Word file. She explains with speech bubbles, and for harder things she walks to the chalkboard. She gives hints, not answers.
 If the AI is not working she says she *hasn't studied yet*; if it is too busy, her paw comes up: *Stop!* Tap Rikkie to make her giggle, tap your avatar to wave. Rename her in the Minty Shop.`],
-  ['shop', '🛍️', 'Minties and the Minty Shop', 'shop', `You earn **Minties** by studying: daily maths +20 (extra rounds +5), Daily reading +15, each homework +10, 20 minutes of focus +15 (+5 more if you stay in Minty), Quiz Arena prizes up to +50, every 10 flashcards +10, a geography quiz +10, finishing a book +30, every trophy +25, each plan block +5, your mood check-in +5, habits +3, visiting every day +5 and every 7 days of streak +50. Minty Pro earns 25% more. Minties only come from studying.
-In the **Minty Shop** you can dress Rikkie and your avatar, change your room, pick a profile picture and frame, buy **streak savers** and power-ups, open **blind boxes**, and save up for **Minty Pro** (100,000 Minties). Tap anything to try it on first. Winter items leave the shop on 15 January!`],
+  ['shop', '🛍️', 'Minties and the Minty Shop', 'shop', `You earn **Minties** by studying: daily maths +20 (extra rounds +5), Daily reading +15, each homework +10, 20 minutes of focus +15 (+5 more if you stay in Minty), Quiz Arena prizes up to +50, every 10 flashcards +10, a geography quiz +10, finishing a book +30, every trophy +25, each plan block +5, your mood check-in +5, habits +3, visiting every day +5 and every 7 days of streak +50. Minty Legend earns 25% more. Minties only come from studying.
+In the **Minty Shop** you can dress Rikkie and your avatar, change your room, pick a profile picture and frame, buy **streak savers** and power-ups, open **blind boxes**, and save up for **Minty Legend** (100,000 Minties). Tap anything to try it on first. Winter items leave the shop on 15 January!`],
   ['wotd', '✨', 'Word of the day and weekly challenges', 'dashboard', `On **Home** there is a new **word of the day**: tap 🔊 to hear it, 📇 to save it, and use it in your own sentence for **+5 Minties**.
 Below it are **3 weekly challenges** that change every Monday, like finishing 5 homework tasks or reviewing 40 flashcards. Tap **Claim** when one is done; finish all 3 for a **50 Minties bonus**.`],
   ['studyroom', '👫', 'Study together', 'focus', `On the **Focus Timer** page tap **Make a room** and share the 5-letter code. Friends tap **Join**. When the host taps **Start together**, everyone's timer starts at the same time and you can see who is still focusing (📱 means they left Minty). It works in Chrome, Edge or on the Minty website.`],
@@ -10634,7 +10700,7 @@ The **🏫 School** folder shows emails from your school. A parent can limit whi
   ['privacy', '🔒', 'Safety and privacy', 'settings', `Minty keeps your things on your device and in your own account. Never share your passcode or account password.
 Rikkie can make mistakes: check important facts with your teacher or a book.`],
 ];
-const MANUAL_VER = 18;
+const MANUAL_VER = 19;
 function manualText() {
   if (D.lang === 'en') return MANUAL;
   try { const m = JSON.parse(localStorage.getItem(`mintyManual:${D.lang}:${MANUAL_VER}`)); if (m && m.length === MANUAL.length) return m; } catch(e) {}
@@ -12586,7 +12652,7 @@ const CAT = [
   I('rk_tail_ribbon', 'rk', 'Tail ribbon', 150, 'c', { slot:'tail', v:'ribbon' }), I('rk_tail_lights', 'rk', 'Tail fairy lights', 400, 'r', { slot:'tail', v:'lights' }),
   I('rk_held_balloon', 'rk', 'Balloon', 120, 'c', { slot:'held', v:'balloon' }), I('rk_held_icecream', 'rk', 'Ice cream', 150, 'c', { slot:'held', v:'icecream' }),
   I('rk_fur_snow', 'rk', 'Snow-white fur', 3000, 'e', { slot:'fur', v:'snow' }), I('rk_fur_midnight', 'rk', 'Midnight fur', 3000, 'e', { slot:'fur', v:'midnight' }), I('rk_fur_gold', 'rk', 'Golden Rikkie', 0, 'l', { slot:'fur', v:'gold', proOnly:1 }),
-  I('rk_hat_procrown', 'rk', 'Pro crown', 0, 'l', { slot:'hat', v:'procrown', proOnly:1 }),
+  I('rk_hat_procrown', 'rk', 'Legend crown', 0, 'l', { slot:'hat', v:'procrown', proOnly:1 }),
   I('rk_move_dance', 'rk', 'Dance move', 500, 'r', { move:'dance', ic:'💃' }), I('rk_move_magic', 'rk', 'Magic trick', 800, 'r', { move:'magic', ic:'✨' }), I('rk_move_flip', 'rk', 'Backflip', 900, 'r', { move:'flip', ic:'🤸' }),
   /* for you */
   I('me_top_stripes', 'me', 'Stripy top', 150, 'c', { av:'topStyle', v:'stripes' }), I('me_top_heart', 'me', 'Heart top', 150, 'c', { av:'topStyle', v:'heart' }), I('me_top_star', 'me', 'Star top', 200, 'c', { av:'topStyle', v:'star' }),
@@ -12600,14 +12666,14 @@ const CAT = [
   I('room_peach', 'room', 'Peach room', 0, 'c', { room:'peach' }), I('room_mint', 'room', 'Mint room', 400, 'r', { room:'mint' }), I('room_lavender', 'room', 'Lavender room', 400, 'r', { room:'lavender' }), I('room_ocean', 'room', 'Ocean room', 600, 'r', { room:'ocean' }),
   I('room_galaxy', 'room', 'Galaxy room', 1200, 'e', { room:'galaxy' }), I('room_snowy', 'room', 'Snowy room', 900, 'e', { room:'snowy', season:'winter' }),
   I('room_aurora', 'room', 'Northern lights room', 6000, 'l', { room:'aurora', monthly:1 }), I('room_starlight', 'room', 'Starlight room', 0, 'l', { room:'starlight', boxOnly:1 }),
-  I('room_royal', 'room', 'Royal Pro room', 0, 'l', { room:'royal', proOnly:1 }),
+  I('room_royal', 'room', 'Royal Legend room', 0, 'l', { room:'royal', proOnly:1 }),
   I('furn_beanbag', 'room', 'Beanbag', 250, 'c', { furn:'beanbag', ic:'🛋️' }), I('furn_lights', 'room', 'Fairy lights', 350, 'r', { furn:'lights', ic:'✨' }), I('furn_lavalamp', 'room', 'Lava lamp', 400, 'r', { furn:'lavalamp', ic:'🫧' }), I('furn_fishtank', 'room', 'Fish tank', 700, 'r', { furn:'fishtank', ic:'🐠' }),
   /* profile */
   I('pp_avatar', 'pp', 'My avatar', 0, 'c', { pic:'avatar' }), I('pp_leaf', 'pp', 'Minty leaf', 200, 'c', { pic:'leaf' }), I('pp_rikkie', 'pp', 'Rikkie', 300, 'r', { pic:'rikkie' }), I('pp_night', 'pp', 'Night sky', 400, 'r', { pic:'night' }),
   I('pp_sleepy', 'pp', 'Sleepy Rikkie', 400, 'r', { pic:'sleepy' }), I('pp_minties', 'pp', 'Pile of Minties', 500, 'r', { pic:'minties' }), I('pp_snowglobe', 'pp', 'Snow globe', 600, 'e', { pic:'snowglobe', season:'winter' }),
   I('pp_sparkle', 'pp', 'Sparkly me (animated)', 1500, 'e', { pic:'sparkle' }),
   I('fr_leaf', 'pp', 'Leaf frame', 400, 'r', { frame:'leaf' }), I('fr_stars', 'pp', 'Star frame', 600, 'r', { frame:'stars' }), I('fr_fire', 'pp', 'Fire frame (animated)', 1500, 'e', { frame:'fire' }),
-  I('fr_gold', 'pp', 'Golden frame', 3000, 'l', { frame:'gold' }), I('fr_lucky', 'pp', 'Lucky clover frame', 0, 'e', { frame:'lucky', boxOnly:1 }), I('fr_pro', 'pp', 'Minty Pro frame', 0, 'l', { frame:'pro', proOnly:1 }),
+  I('fr_gold', 'pp', 'Golden frame', 3000, 'l', { frame:'gold' }), I('fr_lucky', 'pp', 'Lucky clover frame', 0, 'e', { frame:'lucky', boxOnly:1 }), I('fr_pro', 'pp', 'Minty Legend frame', 0, 'l', { frame:'pro', proOnly:1 }),
   I('theme_galaxy', 'pp', 'Galaxy app theme', 1200, 'e', { theme:'galaxy' }), I('theme_golden', 'pp', 'Golden app theme', 2000, 'e', { theme:'golden' }), I('theme_rainbow', 'pp', 'Rainbow app theme', 2500, 'e', { theme:'rainbow' }),
   /* power-ups */
   I('pw_reroll', 'power', 'New daily deal', 100, 'c', { ic:'🔄', power:'reroll', d:'Swap today\'s deal for a different one' }),
@@ -12617,8 +12683,8 @@ const CAT = [
   /* blind boxes */
   I('box_mini', 'box', 'Mini box', 250, 'c', { box:'mini', d:'Mostly common, sometimes rare' }), I('box_mystery', 'box', 'Mystery box', 600, 'r', { box:'mystery', d:'At least rare, sometimes epic' }),
   I('box_golden', 'box', 'Golden box', 2000, 'e', { box:'golden', d:'At least epic, a chance of legendary' }), I('box_winter', 'box', 'Winter box', 900, 'r', { box:'winter', season:'winter', d:'Only winter items and the crystal crown' }),
-  /* Minty Pro */
-  I('pro', 'pro', 'Minty Pro', 100000, 'l', { ic:'👑' }),
+  /* Minty Legend */
+  I('pro', 'pro', 'Minty Legend', 100000, 'l', { ic:'👑' }),
 ];
 const itemBy = id => CAT.find(x => x.id === id);
 function seasonOn(k) { const s = SEASONS[k]; if (!s) return true; const md = today().slice(5); return s.from <= s.to ? md >= s.from && md <= s.to : md >= s.from || md <= s.to; }
@@ -12678,7 +12744,7 @@ function boxSVG(kind) { const c = { mini:['#9ae5c9', '#5cc497'], mystery:['#b9a0
   return `<svg viewBox="0 0 100 100" class="bx-svg"><rect x="18" y="42" width="64" height="46" rx="6" fill="${c[0]}"/><rect x="44" y="42" width="12" height="46" fill="${c[1]}"/><g class="bx-lid"><rect x="12" y="30" width="76" height="16" rx="5" fill="${c[1]}"/><rect x="44" y="30" width="12" height="16" fill="${c[0]}"/><path d="M50 30 C40 14 26 20 34 28 Z M50 30 C60 14 74 20 66 28 Z" fill="${c[1]}"/></g><text x="50" y="74" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">?</text></svg>`; }
 
 /* ---------- the shop page ---------- */
-const SHOP_TABS = [['rk', '🐾 For Rikkie'], ['me', '🧑 For you'], ['room', '🏠 Rooms'], ['pp', '🖼️ Profile'], ['power', '⚡ Power-ups'], ['box', '🎁 Blind boxes'], ['season', '❄️ Winter'], ['pro', '👑 Minty Pro'], ['mine', '🎒 My stuff']];
+const SHOP_TABS = [['rk', '🐾 For Rikkie'], ['me', '🧑 For you'], ['room', '🏠 Rooms'], ['pp', '🖼️ Profile'], ['power', '⚡ Power-ups'], ['box', '🎁 Blind boxes'], ['season', '❄️ Winter'], ['pro', '👑 Minty Legend'], ['mine', '🎒 My stuff']];
 function shopTab(t) { ui.shopTab = t; ui.shopSel = null; ui.shopTry = null; R.shop(); }
 R.shop = () => {
   const S = shopState(); ui.shopTab = ui.shopTab || 'rk';
@@ -12701,7 +12767,7 @@ R.shop = () => {
     </div>
     <div class="sh-tabs">${SHOP_TABS.map(([k, l]) => `<button class="chip ${ui.shopTab === k ? 'on' : ''}" onclick="shopTab('${k}')">${tx(l)}</button>`).join('')}</div>
     ${ui.shopTab === 'season' ? `<div class="banner mint small mb">❄️ ${tx('Winter items leave the shop in {n} days. Miss them and they are gone until next winter!', { n:daysLeft(itemBy('rk_hat_winter')) })}</div>` : ''}
-    ${ui.shopTab === 'pro' ? `<div class="card sh-pro"><div class="sh-emoji big">👑</div><h3>Minty Pro</h3><p>${tx('For real study legends. It takes a lot of Minties!')}</p><ul><li>⚡ ${tx('25% more Minties for everything you do')}</li><li>🏷️ ${tx('20% off everything in the shop, forever')}</li><li>🎁 ${tx('A free Golden box every month')}</li><li>✨ ${tx('Golden Rikkie, the Pro crown and the Royal Pro room')}</li><li>💃 ${tx('Every Rikkie move unlocked')}</li><li>🧊 ${tx('2 extra streak savers every month')}</li><li>🎁 ${tx('Gift up to 300 Minties a day')}</li><li>💎 ${tx('Pro frame, all Pro avatar extras and app themes')}</li></ul><p class="small muted">${tx('Or keep a 730-day streak and Minty Pro is yours for free!')}</p></div>` : ''}
+    ${ui.shopTab === 'pro' ? `<div class="card sh-pro"><div class="sh-emoji big">👑</div><h3>Minty Legend</h3><p>${tx('For real study legends. It takes a lot of Minties!')}</p><ul><li>⚡ ${tx('25% more Minties for everything you do')}</li><li>🏷️ ${tx('20% off everything in the shop, forever')}</li><li>🎁 ${tx('A free Golden box every month')}</li><li>✨ ${tx('Golden Rikkie, the Legend crown and the Royal Legend room')}</li><li>💃 ${tx('Every Rikkie move unlocked')}</li><li>🧊 ${tx('2 extra streak savers every month')}</li><li>🎁 ${tx('Gift up to 300 Minties a day')}</li><li>💎 ${tx('Legend frame, all Legend avatar extras and app themes')}</li></ul><p class="small muted">${tx('Or keep a 730-day streak and Minty Legend is yours for free!')}</p></div>` : ''}
     <div class="sh-grid">${list.length ? list.map(shopTile).join('') : `<div class="empty">${tx('Nothing here yet. Earn Minties and come back!')}</div>`}</div>
     <div class="sh-bar ${ui.shopSel ? 'on' : ''}" id="sh-bar">${ui.shopSel ? shopBarHTML(itemBy(ui.shopSel)) : ''}</div>`;
   shopPreview(); shopMe();
@@ -12717,8 +12783,8 @@ function worn(it) { const S = shopState();
   if (it.pic) return S.pp.pic === it.pic; if (it.frame) return S.pp.frame === it.frame; if (it.theme) return D.theme === it.theme; return false; }
 function shopTile(it) {
   const own = owns(it.id) || (it.proOnly && isPro()), deal = dealItem(), on = own && worn(it);
-  const badge = it.boxOnly && !own ? `<span class="sh-badge">🎁 ${tx('Box only')}</span>` : it.proOnly && !own ? `<span class="sh-badge">👑 Pro</span>` : (it.season || it.monthly) && !own ? `<span class="sh-badge lim">⏳ ${tx('{n} days left', { n:daysLeft(it) })}</span>` : deal && deal.id === it.id ? `<span class="sh-badge deal">−30%</span>` : '';
-  const price = it.power || it.box ? `${mcCoin()} ${fmtM(priceOf(it))}` : own ? (on ? tx('Using ✓') : tx('Owned')) : it.boxOnly ? tx('Blind box') : it.proOnly ? 'Minty Pro' : it.price ? `${mcCoin()} ${fmtM(priceOf(it))}` : tx('Free');
+  const badge = it.boxOnly && !own ? `<span class="sh-badge">🎁 ${tx('Box only')}</span>` : it.proOnly && !own ? `<span class="sh-badge">👑 Legend</span>` : (it.season || it.monthly) && !own ? `<span class="sh-badge lim">⏳ ${tx('{n} days left', { n:daysLeft(it) })}</span>` : deal && deal.id === it.id ? `<span class="sh-badge deal">−30%</span>` : '';
+  const price = it.power || it.box ? `${mcCoin()} ${fmtM(priceOf(it))}` : own ? (on ? tx('Using ✓') : tx('Owned')) : it.boxOnly ? tx('Blind box') : it.proOnly ? 'Minty Legend' : it.price ? `${mcCoin()} ${fmtM(priceOf(it))}` : tx('Free');
   return `<button class="sh-item r-${it.rar} ${on ? 'on' : ''} ${ui.shopSel === it.id ? 'sel' : ''}" onclick="shopSelect('${it.id}')"><span class="sh-rar">${tx(RAR[it.rar][0])}</span>${badge}<span class="sh-ic">${itemIcon(it)}</span><b>${tx(it.name)}</b>${it.d ? `<small>${tx(it.d)}</small>` : ''}<span class="sh-price ${own && !it.power && !it.box ? 'own' : ''}">${price}</span></button>`;
 }
 function shopBarHTML(it) {
@@ -12729,7 +12795,7 @@ function shopBarHTML(it) {
   else if (it.power) btns = `<button ${can ? '' : 'disabled'} onclick="buyItem('${it.id}')">${tx('Buy')} · ${fmtM(p)}</button>`;
   else if (own || (it.move && isPro())) btns = wearable ? `<button onclick="wearItem('${it.id}')">${worn(it) ? (it.furn || it.slot || it.av === 'acc' || it.av === 'topStyle' ? tx('Take off') : tx('Using ✓')) : tx('Use it')}</button>` : it.move ? `<button onclick="rkDo(RK.shop, '${it.move}')">▶️ ${tx('Show me')}</button>` : '';
   else if (it.boxOnly) btns = `<button class="ghost" onclick="shopTab('box')">🎁 ${tx('Find it in blind boxes')}</button>`;
-  else if (it.proOnly) btns = `<button class="ghost" onclick="shopTab('pro')">👑 ${tx('Comes with Minty Pro')}</button>`;
+  else if (it.proOnly) btns = `<button class="ghost" onclick="shopTab('pro')">👑 ${tx('Comes with Minty Legend')}</button>`;
   else btns = `${S.goal !== it.id ? `<button class="ghost" onclick="shopState().goal='${it.id}'; shopState().goalMs=0; save(); R.shop(); toast('🎯 ${tx('Goal set!')}')">🎯 ${tx('Save for this')}</button>` : ''}<button ${can ? '' : 'disabled'} onclick="buyItem('${it.id}')">${tx('Buy')} · ${fmtM(p)}</button>`;
   return `<div class="sh-bar-in"><span class="sh-bar-ic">${itemIcon(it)}</span><div class="grow"><b>${tx(it.name)}</b><div class="tiny" style="color:${RAR[it.rar][1]}">${tx(RAR[it.rar][0])}${!own && !can && p ? ' · ' + tx('{n} more Minties needed', { n:fmtM(p - S.minties) }) : ''}</div></div><div class="row nowrap">${btns}<button class="icon" aria-label="${tx('Close')}" onclick="ui.shopSel=null; ui.shopTry=null; R.shop()"><i class='bx bx-x'></i></button></div></div>`;
 }
@@ -12783,7 +12849,7 @@ function buyItem(id) {
     if (it.id === 'pro') { D.pro = true; ['rk_fur_gold', 'fr_pro'].forEach(x => { if (!owns(x)) S.owned.push(x); }); S.wear.rk.fur = 'gold'; S.pp.frame = 'pro'; confetti(); confetti(); }
     if (S.goal === it.id) S.goal = '';
     save(); wearItem(it.id, true);
-    const bi = $('#sh-basket-in'); shopMeReact('jump', it.id === 'pro' ? tx('MINTY PRO!! 👑🎉') : tx('Yay! Mine now! 🛍️'));
+    const bi = $('#sh-basket-in'); shopMeReact('jump', it.id === 'pro' ? tx('MINTY LEGEND!! 👑🎉') : tx('Yay! Mine now! 🛍️'));
     if (bi) bi.innerHTML = `<text x="50" y="40" text-anchor="middle" font-size="30" class="sh-drop">🎁</text>`;
     if (['e', 'l'].includes(it.rar)) confetti(); chime();
     if (RK.shop) rkDo(RK.shop, 'win');
@@ -13065,7 +13131,7 @@ function giftList() {
    MORE WAYS TO EARN MINTIES (v4.7)
    ========================================================= */
 Object.assign(EARN_CAP, { visit:1, cards:3, geo:3, geobonus:3, book:2, mood:1, habit:5, trophy:99, maths2:3, ask:10, notes:3 });
-/* Minty Pro earns 25% more on everything */
+/* Minty Legend earns 25% more on everything */
 const _mintEarn0 = mintEarn;
 mintEarn = function(n, kind, key) { if (isPro()) n = Math.round(n * 1.25); return _mintEarn0(n, kind, key); };
 /* daily visit */
@@ -14618,7 +14684,7 @@ function titlesEarned() {
   const X = arx(), st = Object.values(arcD().st || {}).reduce((a, s) => a + Object.values(s).reduce((x, y) => x + y, 0), 0), T = ['Newcomer'];
   if (petLvl(pet().xp).l >= 5) T.push('Rikkie\'s Friend'); if (petLvl(pet().xp).l >= 15) T.push('Rikkie\'s Best Friend'); if (st >= 30) T.push('Star Collector'); if (st >= 150) T.push('Star Master');
   if (arxRank(X.xp) >= 1) T.push(ARX_RANKS[arxRank(X.xp)][2] + ' Player'); if (Object.keys(stk().pages || {}).length >= STK_PAGES.length) T.push('Sticker Legend'); if (Object.keys(X.fish || {}).length >= 10) T.push('Master Angler');
-  if ((spinS().streak || 0) >= 7) T.push('Daily Hero'); if (isPro()) T.push('Minty Pro'); return T;
+  if ((spinS().streak || 0) >= 7) T.push('Daily Hero'); if (isPro()) T.push('Minty Legend'); return T;
 }
 function profileBox() {
   const X = arx(), L = petLvl(pet().xp), st = Object.values(arcD().st || {}).reduce((a, s) => a + Object.values(s).reduce((x, y) => x + y, 0), 0), T = titlesEarned(), cur = T.includes(D.title) ? D.title : T[T.length - 1], R0 = ARX_RANKS[arxRank(X.xp)];
@@ -15755,8 +15821,8 @@ function holDel(id) { const h = hols().find(x => x.id === id); if (h && h.s < to
 
 const MH_RULES = "{\n  \"rules\": {\n    \"$legacy\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null\"\n    },\n    \"numbers\": {\n      \"$d\": {\n        \".read\": \"auth != null\",\n        \".write\": \"auth != null && ((!data.exists() && newData.val() === auth.uid) || (data.exists() && data.val() === auth.uid) || (data.exists() && !newData.exists() && !newData.parent().parent().child('members').child(data.val()).exists() && !newData.parent().parent().child('mid').child(data.val()).exists()))\",\n        \".validate\": \"$d.matches(/^[0-9]{10}$/) && newData.isString()\"\n      }\n    },\n    \"mid\": {\n      \"$uid\": {\n        \".read\": \"auth != null\",\n        \".write\": \"auth != null && auth.uid === $uid\",\n        \".validate\": \"newData.hasChildren(['name', 'number', 'at']) && root.child('numbers').child(newData.child('number').val()).val() === $uid\",\n        \"name\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 40\"\n        },\n        \"number\": {\n          \".validate\": \"newData.isString() && newData.val().matches(/^[0-9]{10}$/)\"\n        },\n        \"user\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 24\"\n        },\n        \"emoji\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 8\"\n        },\n        \"colour\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 12\"\n        },\n        \"chat\": {\n          \".validate\": \"newData.isBoolean()\"\n        },\n        \"at\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"$other\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"muser\": {\n      \"$name\": {\n        \".read\": \"auth != null\",\n        \".write\": \"auth != null && ((!data.exists() && newData.val() === auth.uid) || (data.val() === auth.uid && !newData.exists()))\",\n        \".validate\": \"$name.matches(/^[a-z0-9,_-]{3,24}$/) && newData.isString()\"\n      }\n    },\n    \"mrate\": {\n      \"$uid\": {\n        \".read\": \"auth != null && auth.uid === $uid\",\n        \".write\": \"auth != null && auth.uid === $uid\",\n        \".validate\": \"newData.isNumber() && newData.val() === now && (!data.exists() || data.val() <= now - 2000)\"\n      }\n    },\n    \"mmail\": {\n      \"$uid\": {\n        \".read\": \"auth != null && auth.uid === $uid\",\n        \"$id\": {\n          \".write\": \"auth != null && (auth.uid === $uid || (!data.exists() && newData.child('from').val() === auth.uid && newData.child('box').val() === 'in' && newData.parent().parent().parent().child('mrate').child(auth.uid).val() === now))\",\n          \".validate\": \"newData.hasChildren(['box', 'from', 'to', 'subj', 'body', 'at', 'conv']) && (!data.exists() || (data.child('from').val() === newData.child('from').val() && data.child('body').val() === newData.child('body').val() && data.child('at').val() === newData.child('at').val()))\",\n          \"box\": {\n            \".validate\": \"newData.val() === 'in' || newData.val() === 'sent'\"\n          },\n          \"from\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 40 && (newData.parent().child('box').val() === 'in' || newData.val() === $uid)\"\n          },\n          \"to\": {\n            \"$t\": {\n              \".validate\": \"$t.length <= 40 && newData.val() === true\"\n            }\n          },\n          \"subj\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 120\"\n          },\n          \"body\": {\n            \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 5000\"\n          },\n          \"at\": {\n            \".validate\": \"newData.isNumber() && (data.exists() || newData.val() === now || auth.uid === $uid)\"\n          },\n          \"conv\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 40\"\n          },\n          \"re\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 40\"\n          },\n          \"read\": {\n            \".validate\": \"newData.isBoolean() && auth.uid === $uid\"\n          },\n          \"arch\": {\n            \".validate\": \"newData.isBoolean() && auth.uid === $uid\"\n          },\n          \"$other\": {\n            \".validate\": false\n          }\n        }\n      }\n    },\n    \"mnote\": {\n      \"$uid\": {\n        \".read\": \"auth != null && auth.uid === $uid\",\n        \"$id\": {\n          \".write\": \"auth != null && (auth.uid === $uid || (!data.exists() && newData.child('from').val() === auth.uid && (newData.child('t').val() === 'mail' || newData.child('t').val() === 'share' || (newData.child('t').val() === 'fb' && $uid === '__CREATOR_UID__'))))\",\n          \".validate\": \"newData.hasChildren(['t', 'from', 'at'])\",\n          \"t\": {\n            \".validate\": \"newData.val() === 'mail' || newData.val() === 'fb' || newData.val() === 'sys' || newData.val() === 'share'\"\n          },\n          \"from\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 40\"\n          },\n          \"ref\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 40\"\n          },\n          \"conv\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 40\"\n          },\n          \"title\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 160\"\n          },\n          \"at\": {\n            \".validate\": \"newData.isNumber() && (data.exists() || newData.val() === now || auth.uid === $uid)\"\n          },\n          \"read\": {\n            \".validate\": \"newData.isBoolean() && auth.uid === $uid\"\n          },\n          \"$other\": {\n            \".validate\": false\n          }\n        }\n      }\n    },\n    \"mann\": {\n      \".read\": \"auth != null\",\n      \"$id\": {\n        \".write\": \"auth != null && auth.uid === '__CREATOR_UID__'\",\n        \".validate\": \"newData.hasChildren(['title', 'body', 'kind', 'at', 'by'])\",\n        \"title\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 100\"\n        },\n        \"body\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 3000\"\n        },\n        \"kind\": {\n          \".validate\": \"newData.val().matches(/^(release|feature|fix|maintenance|update|perf)$/)\"\n        },\n        \"ver\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 20\"\n        },\n        \"at\": {\n          \".validate\": \"newData.isNumber()\"\n        },\n        \"by\": {\n          \".validate\": \"newData.val() === auth.uid\"\n        },\n        \"$other\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"mconf\": {\n      \".read\": \"auth != null\",\n      \".write\": \"auth != null && auth.uid === '__CREATOR_UID__'\",\n      \"creator\": {\n        \".validate\": \"newData.val() === '__CREATOR_UID__'\"\n      }\n    },\n    \"mfb\": {\n      \".read\": \"auth != null && auth.uid === '__CREATOR_UID__'\",\n      \"$id\": {\n        \".write\": \"auth != null && ((!data.exists() && newData.child('from').val() === auth.uid && newData.child('status').val() === 'new') || auth.uid === '__CREATOR_UID__')\",\n        \".validate\": \"newData.hasChildren(['from', 'cat', 'subj', 'body', 'at', 'status'])\",\n        \"from\": {\n          \".validate\": \"newData.isString() && (!data.exists() || data.val() === newData.val())\"\n        },\n        \"cat\": {\n          \".validate\": \"newData.val().matches(/^(bug|feature|idea|general|other)$/)\"\n        },\n        \"subj\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 120\"\n        },\n        \"body\": {\n          \".validate\": \"newData.isString() && newData.val().length >= 1 && newData.val().length <= 4000\"\n        },\n        \"att\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 900000 && newData.val().beginsWith('data:image/')\"\n        },\n        \"ver\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 20\"\n        },\n        \"at\": {\n          \".validate\": \"newData.isNumber() && (data.exists() || newData.val() === now)\"\n        },\n        \"status\": {\n          \".validate\": \"newData.val().matches(/^(new|seen|done)$/)\"\n        },\n        \"$other\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"mrev\": {\n      \".read\": \"auth != null\",\n      \"$uid\": {\n        \".write\": \"auth != null && (auth.uid === $uid || (auth.uid === '__CREATOR_UID__' && !newData.exists()))\",\n        \".validate\": \"newData.hasChildren(['stars', 'at'])\",\n        \"stars\": {\n          \".validate\": \"newData.isNumber() && newData.val() >= 1 && newData.val() <= 5 && newData.val() % 1 === 0\"\n        },\n        \"text\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 600\"\n        },\n        \"ver\": {\n          \".validate\": \"newData.isString() && newData.val().length <= 20\"\n        },\n        \"at\": {\n          \".validate\": \"newData.isNumber() && newData.val() === now\"\n        },\n        \"$other\": {\n          \".validate\": false\n        }\n      }\n    },\n    \"mshare\": {\n      \"$uid\": {\n        \".read\": \"auth != null && auth.uid === $uid\",\n        \"$id\": {\n          \".write\": \"auth != null && (auth.uid === $uid || (!data.exists() && newData.child('from').val() === auth.uid && newData.parent().parent().parent().child('mrate').child(auth.uid).val() === now))\",\n          \".validate\": \"newData.hasChildren(['from', 'title', 'type', 'at', 'data'])\",\n          \"from\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 40\"\n          },\n          \"title\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 80\"\n          },\n          \"note\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 200\"\n          },\n          \"type\": {\n            \".validate\": \"newData.val() === 'slides' || newData.val() === 'diagram' || newData.val() === 'anim' || newData.val() === '3d'\"\n          },\n          \"at\": {\n            \".validate\": \"newData.isNumber() && (data.exists() || newData.val() === now)\"\n          },\n          \"data\": {\n            \".validate\": \"newData.isString() && newData.val().length <= 3000000\"\n          },\n          \"$other\": {\n            \".validate\": false\n          }\n        }\n      }\n    }\n  }\n}";
 /* =========================================================
-   v5.13 STREAKS: one chain for the daily streak and the Pro streak.
-   A missed day uses a streak break (15 a month, more with streak savers or Pro), holiday days are
+   v5.13 STREAKS: one chain for the daily streak and the Legend streak.
+   A missed day uses a streak break (15 a month, more with streak savers or Legend), holiday days are
    skipped, and today never counts as missed. So a used break keeps the 🔥 streak instead of resetting it.
    ========================================================= */
 function streakAllow(m) { return PRO_BREAKS + ((D.extraBreaks || {})[m] || 0) + (isPro() ? 2 : 0); }
@@ -16990,7 +17056,7 @@ function navFold(g, open) {
   try { localStorage.setItem('mintyNavFold', JSON.stringify(st)); } catch(e) {}
   $$(`#sidebar [data-g="${g}"]`).forEach(el => el.classList.toggle('shut', shut));
 }
-const NAV_WORDS = { agent:'agent ai agent assistant automate automation tasks do it for me plan permission background helper', elite:'elite loyalty status points member elite plus infinity miles rewards level benefits', plans:'plan plans free plus pro ultra subscription upgrade price premium', courses:'course courses learn learning language languages spanish french german italian portuguese indonesian turkish japanese korean chinese arabic duolingo lesson lessons vocabulary words grammar guitar piano music ukulele singing science space body coding drawing chess first aid cooking xp streak leaderboard learning days rest day daily goal cours langue apprendre kurs dil öğren', projects:'project projects slides slideshow presentation present powerpoint google slides keynote diagram flowchart flow chart mind map venn timeline cycle animation animate gif flipbook cartoon stop motion 3d tinkercad model design print 3d printing stl canva draw drawing poster studio diaporama présentation animation dessin sunum slayt animasyon çizim tasarım', arena:'games play fun break mini arcade quiz friends brick space jump stack mole fruit lane paddle jeux oyun', meet:'call video camera phone screen share draw friends together appel arama', homework:'tasks assignments due devoirs ödev', planner:'plan schedule day', timetable:'classes lessons schedule emploi ders programı', calendar:'events dates holidays', chat:'ai help ask tutor', maths:'math sums numbers', arena:'quiz game play friends', focus:'timer pomodoro study room together', flashcards:'cards revise memory', notes:'write notebook', files:'documents upload pdf pictures', friends:'contacts contact people friends friend book birthdays add number minty number phone book address book find user search contacts amis répertoire kişiler rehber arkadaş', mmail:'minty mail mail email message messages inbox sent archive write letter post courrier message posta mesaj e-posta', notifs:'notifications notification bell alerts news announcements updates unread notifications cloche bildirim duyuru', devbox:'developer feedback inbox announcements publish', mail:'gmail email teacher letter', shop:'buy minties coins', studio:'avatar clothes look', devbox:'developer studio developers team founder dashboard code coding github bug bugs tester testing designer support release releases tasks invite role roles', settings:'account passcode password language theme holiday holidays trip travel away vacation flight vacances tatil', help:'manual guide how', wellbeing:'feelings mood worry', reading:'books', dailyread:'reading story words' };
+const NAV_WORDS = { books:'text test text and test textbook textbooks test book test books book books library shelf read reading chapter chapters highlight highlighter bookmark bookmarks notes practice test exam revision myp dp ib igcse gcse a level msb livre manuel cahier kitap ders kitabı test kitabı', agent:'agent ai agent assistant automate automation tasks do it for me plan permission background helper', elite:'elite loyalty status points member elite plus infinity miles rewards level benefits', plans:'plan plans free plus pro ultra subscription upgrade price premium', courses:'course courses learn learning language languages spanish french german italian portuguese indonesian turkish japanese korean chinese arabic duolingo lesson lessons vocabulary words grammar guitar piano music ukulele singing science space body coding drawing chess first aid cooking xp streak leaderboard learning days rest day daily goal cours langue apprendre kurs dil öğren', projects:'project projects slides slideshow presentation present powerpoint google slides keynote diagram flowchart flow chart mind map venn timeline cycle animation animate gif flipbook cartoon stop motion 3d tinkercad model design print 3d printing stl canva draw drawing poster studio diaporama présentation animation dessin sunum slayt animasyon çizim tasarım', arena:'games play fun break mini arcade quiz friends brick space jump stack mole fruit lane paddle jeux oyun', meet:'call video camera phone screen share draw friends together appel arama', homework:'tasks assignments due devoirs ödev', planner:'plan schedule day', timetable:'classes lessons schedule emploi ders programı', calendar:'events dates holidays', chat:'ai help ask tutor', maths:'math sums numbers', arena:'quiz game play friends', focus:'timer pomodoro study room together', flashcards:'cards revise memory', notes:'write notebook', files:'documents upload pdf pictures', friends:'contacts contact people friends friend book birthdays add number minty number phone book address book find user search contacts amis répertoire kişiler rehber arkadaş', mmail:'minty mail mail email message messages inbox sent archive write letter post courrier message posta mesaj e-posta', notifs:'notifications notification bell alerts news announcements updates unread notifications cloche bildirim duyuru', devbox:'developer feedback inbox announcements publish', mail:'gmail email teacher letter', shop:'buy minties coins', studio:'avatar clothes look', devbox:'developer studio developers team founder dashboard code coding github bug bugs tester testing designer support release releases tasks invite role roles', settings:'account passcode password language theme holiday holidays trip travel away vacation flight vacances tatil', help:'manual guide how', wellbeing:'feelings mood worry', reading:'books', dailyread:'reading story words' };
 function sideWords(id, label) {
   const m = MANUAL.find(x => x[3] === id);
   return [label, tx(label), id, PAGE_TIPS[id] || '', m ? m[2] : '', NAV_WORDS[id] || ''].join(' ').toLowerCase();
@@ -17287,13 +17353,240 @@ R.plans = () => {
     <p class="small muted">${tx('Minty Free stays truly useful. Paid plans are coming: prices and limits are still being decided, so nothing can be bought yet.')}</p>
     <div class="pl-grid">${PL.map(p => `<div class="card pl-card ${p.k === cur ? 'on' : ''}" style="--c:${p.c}"><span class="el-big">${p.e}</span><h3>${tx(p.n)}</h3><small class="muted">${p.k === 'free' ? tx('Free forever') : tx('Price to be decided')}</small><ul>${p.f.map(x => `<li>${tx(x)}</li>`).join('')}</ul>
       ${p.k === cur ? `<span class="badge mint">✓ ${tx('My plan')}</span>` : `<button class="ghost" disabled>${tx('Coming soon')}</button>`}</div>`).join('')}</div>
-    <p class="tiny muted">${tx('Your plan, your Minty Elite status and Minty developer access are three separate things: one never changes the others.')}${D.pro ? ' ' + tx('Your Minty Pro reward (from your streak or the Minty Shop) is a different thing and you keep it.') : ''}</p>`;
+    <p class="tiny muted">${tx('Your plan, your Minty Elite status and Minty developer access are three separate things: one never changes the others.')}${D.pro ? ' ' + tx('Your Minty Legend reward (from your streak or the Minty Shop) is a different thing and you keep it.') : ''}</p>`;
 };
 /* Plans live in Settings (not the menu): a "Your plan" card opens the plans page */
 function planCardHTML() { const cur = PL.find(p => p.k === (D.plan || 'free')) || PL[0]; let lv = null; try { lv = elLevel().lvl; } catch(e) {}
   return `<div class="card" id="plan-card"><div class="row nowrap"><h3 style="margin:0">💎 ${tx('Your plan')}</h3><span class="spacer"></span><button onclick="nav('plans')">${tx('See all plans')}</button></div>
   <p class="small" style="margin:8px 0 0">${tx('You are on')} <b>${esc(tx(cur.n))}</b>. ${tx('Paid plans are coming soon: nothing can be bought yet.')}</p>
   ${lv ? `<p class="small muted" style="margin:6px 0 0">${lv.e} ${tx('Your Minty Elite status')}: <b>${esc(tx(lv.n))}</b> · <a href="#" onclick="event.preventDefault(); nav('elite')">${tx('Open Minty Elite')}</a></p>` : ''}</div>`; }
+
+/* ===== Text & Test (v5.18): Minty's own textbooks and test books for every grade, with highlights, notes and bookmarks.
+   Books are written by Minty AI for the student's school system and grade (never copies of published books).
+   Chapters are kept on this device (IndexedDB); the shelf, highlights, bookmarks and scores live in D.tt. ===== */
+const TT_LV = {
+  ib:['MYP 1', 'MYP 2', 'MYP 3', 'MYP 4', 'MYP 5', 'DP 1', 'DP 2'],
+  british:['Year 7', 'Year 8', 'Year 9', 'Year 10', 'Year 11', 'Year 12', 'Year 13'],
+  american:['Grade 6', 'Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12'],
+  french:['6e', '5e', '4e', '3e', 'Seconde', 'Première', 'Terminale'],
+  turkish:['6. Sınıf', '7. Sınıf', '8. Sınıf', '9. Sınıf', '10. Sınıf', '11. Sınıf', '12. Sınıf'] };
+const TT_COL = ['#2f9e77', '#3d7be0', '#e07a3d', '#9b5cf0', '#d9467a', '#1f9bb5', '#c2912b', '#5a6b7d', '#e05555', '#4f8a3a'];
+const TT_HL = [['y', '#ffe58a'], ['g', '#b9f0c8'], ['b', '#bcdcff'], ['p', '#ffc8e0']];
+function ttS() { const T = D.tt = D.tt && typeof D.tt === 'object' ? D.tt : {}; ['books', 'hl', 'bm', 'res', 'pos'].forEach(k => { if (!T[k] || typeof T[k] !== 'object') T[k] = {}; }); if (!Array.isArray(T.seen)) T.seen = []; return T; }
+function ttSys() { return (D.school && D.school.system) || 'ib'; }
+function ttSysLabel(sys) { const S = SYSTEMS[sys || ttSys()]; return S ? S.label : tx('My school'); }
+function ttGrade() { return String((D.school && D.school.grade) || (SYSTEMS[ttSys()] || {}).grade || '').trim(); }
+function ttHash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); }
+function ttSubjects() { const L = (D.subjects || []).filter(s => s && s.name); return L.length ? L.map(s => ({ n:s.name, e:s.icon || '📘', c:s.color })) : ((SYSTEMS[ttSys()] || SYSTEMS.ib).subjects || []).map(([n, e]) => ({ n, e })); }
+function ttLvIdx(sys, g) { const L = TT_LV[sys] || [], k = String(g).toLowerCase().replace(/\s+/g, ''); return L.findIndex(x => x.toLowerCase().replace(/\s+/g, '') === k); }
+/* every grade gets its books: adds a textbook and a test book for each subject the first time a grade is seen */
+function ttSync(quiet) {
+  const T = ttS(), g = ttGrade(), sys = ttSys(); if (!g) return 0; let n = 0; const first = !T.seen.length;
+  ttSubjects().forEach((s, i) => ['text', 'test'].forEach(k => { const id = 'b' + ttHash([sys, g, s.n, k].join('|')); if (!T.books[id]) { const nb = T.books[id] = { id, sys, g, subj:s.n, e:s.e, c:s.c || TT_COL[i % TT_COL.length], kind:k, added:Date.now() }; const prev = Object.values(T.books).filter(x => x !== nb && x.subj === s.n && x.lvl).sort((a, z) => z.added - a.added)[0]; if (prev && ttLevels(nb).includes(prev.lvl)) nb.lvl = prev.lvl; n++; } }));
+  const isNew = !T.seen.includes(g); if (isNew) T.seen.push(g);
+  if (n) { save(); if (!quiet && !first && isNew) toast('📚 ' + tx('New books for {g} are in Text & Test!', { g })); }
+  return n;
+}
+function ttList(f) { return Object.values(ttS().books).filter(f).sort((a, b) => a.kind === b.kind ? String(a.subj).localeCompare(String(b.subj)) : a.kind === 'text' ? -1 : 1); }
+function ttTitle(b) { return b.kind === 'own' ? b.title : b.subj; }
+function ttKind(b) { return b.kind === 'text' ? tx('Textbook') : b.kind === 'test' ? tx('Test book') : tx('My book'); }
+/* the Minty School Buddy cover */
+function ttShortG(g) { return String(g || '').replace(/^(grade|year)\s*/i, '').replace(/\.\s*sınıf$/i, '').trim(); }
+function ttCover(b, big) {
+  const c = b.c || TT_COL[parseInt(ttHash(b.subj || b.title), 36) % TT_COL.length];
+  const kind = b.kind === 'text' ? 'TEXTBOOK' : b.kind === 'test' ? 'TEST BOOK' : 'MY BOOK';
+  return `<div class="tt-cover ${big ? 'big' : ''} ${b.kind}" style="--c:${c}" aria-label="MSB ${esc(ttTitle(b))} ${kind} ${esc(b.g || '')}"><i class="tt-spine"></i>
+    <div class="tt-cv-top"><span class="tt-msb"><svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M20 3C10 3 4 8 4 15c0 2 .6 3.7 1.5 5 .9-4.5 4-8.4 8.5-10.5-3.6 2.7-6 6.4-6.7 10.8C8.6 20.8 10 21 11 21c6 0 10-5 10-13 0-2-.4-3.7-1-5z"/></svg>MSB</span><span class="tt-cv-e">${b.kind === 'test' ? '📝' : esc(b.e || '📘')}</span></div>
+    <div class="tt-cv-mid"><b class="no-tr tt-cv-s">${esc(String(ttTitle(b)).toUpperCase())}</b><span class="tt-cv-k">${kind}</span>${b.lvl ? `<span class="tt-cv-l no-tr">${esc(b.lvl.toUpperCase())}</span>` : ''}</div>
+    ${b.g ? `<div class="tt-cv-g no-tr">${esc(ttShortG(b.g))}</div>` : ''}<div class="tt-cv-bot">Minty School Buddy</div></div>`;
+}
+R.books = () => {
+  const el = $('#p-books'); if (!el) return;
+  ttSync(true);
+  ui.tt = ui.tt || { shelf:'now' };
+  if (ui.tt.book && ttS().books[ui.tt.book]) return ui.tt.ch != null ? ttReader() : ttBookHome();
+  const T = ttS(), g = ttGrade(), sh = ui.tt.shelf;
+  const now = ttList(b => b.kind !== 'own' && b.g === g && b.sys === ttSys()), old = ttList(b => b.kind !== 'own' && !(b.g === g && b.sys === ttSys())), own = ttList(b => b.kind === 'own');
+  const L = sh === 'old' ? old : sh === 'own' ? own : now;
+  const shelf = (title, arr) => arr.length ? `<h3 class="tt-shelf-h">${title}</h3><div class="tt-shelf">${arr.map(b => `<button class="tt-book" onclick="ttOpen('${b.id}')">${ttCover(b)}<span class="tt-bk-p">${ttProg(b)}</span></button>`).join('')}</div>` : '';
+  const groups = sh === 'old' ? [...new Set(old.map(b => b.g))].sort((a, b) => ttLvIdx(ttSys(), b) - ttLvIdx(ttSys(), a)).map(gg => shelf(esc(gg), old.filter(b => b.g === gg))).join('') : sh === 'own' ? shelf(tx('My own books'), own) : shelf('📘 ' + tx('Textbooks'), L.filter(b => b.kind === 'text')) + shelf('📝 ' + tx('Test books'), L.filter(b => b.kind === 'test'));
+  const marks = ttAllMarks();
+  el.innerHTML = `<div class="page-head"><h2 class="page-title"><i class='bx bx-book-open'></i>Text &amp; Test</h2><span class="spacer"></span><label class="btn ghost sm"><i class='bx bx-upload'></i> ${tx('Add my own book')}<input type="file" accept=".pdf,.txt,.md" hidden onchange="ttImport(this)"></label></div>
+    <div class="card tt-intro"><div class="grow"><b>${tx('Your books for')} <span class="no-tr">${esc(g || '?')}</span></b> · <span class="muted no-tr">${esc(ttSysLabel())}${D.school && D.school.country ? ' · ' + esc(D.school.country) : ''}</span>
+      <p class="small muted" style="margin:4px 0 0">${tx('A textbook and a test book for every subject. When you move up a grade in My School, the new books appear here by themselves, and your old ones stay under Earlier years.')}</p></div><button class="ghost sm" onclick="nav('school')">${tx('Change grade')}</button></div>
+    <div class="mh-tabs tt-tabs">${[['now', tx('This year'), now.length], ['old', tx('Earlier years'), old.length], ['own', tx('My own books'), own.length], ['marks', tx('Highlights and bookmarks'), marks.length]].map(([k, n, c]) => `<button class="${sh === k ? 'on' : ''}" onclick="ui.tt.shelf = '${k}'; R.books()">${n}${c ? ` <span class="count">${c}</span>` : ''}</button>`).join('')}</div>
+    ${sh === 'marks' ? ttMarksHTML(marks) : groups || `<div class="card empty"><span class="big">📚</span>${sh === 'own' ? tx('Add a PDF or text file of a book you own. It stays on this device.') : sh === 'old' ? tx('Books from earlier grades will show up here.') : tx('Add your subjects in My School to get your books.')}</div>`}
+    <p class="tiny muted tt-note">${tx('Minty books are written by Minty AI for your grade and school system. They are not the official books from your school, so always check with your teacher.')}</p>`;
+};
+function ttProg(b) { if (b.kind === 'test') { const r = Object.values(ttS().res[b.id] || {}); return r.length ? `${r.length} ${tx('tests done')}` : tx('Not started'); } const n = (b.toc || []).length, d = Object.keys(b.read || {}).length; return n ? `${d}/${n} ${tx('chapters')}` : tx('Not opened yet'); }
+function ttOpen(id) { ui.tt.book = id; ui.tt.ch = null; R.books(); }
+function ttBack() { if (ui.tt.ch != null) { ui.tt.ch = null; } else { ui.tt.book = null; } R.books(); }
+async function ttAI(prompt, system, json) { return askGemini([{ role:'user', parts:[{ text:prompt }] }], system, json); }
+const TT_LANGS = /french|fran[cç]ais|english|anglais|spanish|espa[nñ]ol|german|deutsch|arabic|chinese|mandarin|italian|portuguese|japanese|korean|russian|turkish|t[üu]rk[çc]e|wolof|hindi|dutch|latin|language|langue|dil\b/i;
+function ttIsLang(b) { return b.kind !== 'own' && TT_LANGS.test(b.subj || ''); }
+function ttGi(b) { return ttLvIdx(b.sys, b.g); }
+/* the choices that change what a class learns: IB language phases, DP SL/HL, MYP maths standard/extended, GCSE tiers */
+function ttLevels(b) {
+  const i = ttGi(b), lang = ttIsLang(b), maths = /math/i.test(b.subj || '');
+  if (b.sys === 'ib') { if (i >= 5) return lang ? ['Language ab initio SL', 'Language B SL', 'Language B HL', 'Language A SL', 'Language A HL'] : maths ? ['Analysis and approaches SL', 'Analysis and approaches HL', 'Applications and interpretation SL', 'Applications and interpretation HL'] : ['SL', 'HL'];
+    if (lang) return ['Phase 1', 'Phase 2', 'Phase 3', 'Phase 4', 'Phase 5', 'Phase 6', 'Language and literature'];
+    if (maths && i >= 3) return ['Standard', 'Extended']; return []; }
+  if (b.sys === 'british' && (i === 3 || i === 4)) return ['Foundation tier', 'Higher tier'];
+  if (b.sys === 'british' && i >= 5) return ['AS level', 'A level'];
+  if (b.sys === 'american' && i >= 3) return ['Regular', 'Honors', 'AP'];
+  if (lang) return ['Beginner', 'Elementary', 'Intermediate', 'Advanced', 'Native speaker'];
+  return [];
+}
+function ttWho(b) { let w = `${b.subj}, ${b.g}, ${ttSysLabel(b.sys)}${D.school && D.school.country ? ' (' + D.school.country + ')' : ''}`;
+  if (b.lvl) w += `, level: ${b.lvl}`;
+  if (ttIsLang(b)) w += `. This is a LANGUAGE book for learning ${b.subj}: pitch every text, word list and exercise at exactly this level${/Phase/.test(b.lvl || '') ? ' (IB MYP Language acquisition ' + b.lvl + ')' : ''}; write the reading texts and examples in ${b.subj} and the explanations in ${ttLang()}`;
+  if (b.topics) w += `. The student's class is studying these units/topics this year; follow them in this order and do not add other topics: ${b.topics}`;
+  return w; }
+const TT_SYS = 'You write ORIGINAL school books for Minty School Buddy. Never copy or imitate published textbooks, their wording or their exercises. Be accurate: use only facts you are sure of, and never invent names, dates, statistics or quotes. Write clearly for the student\'s age, in the language requested.';
+function ttLang() { return (typeof LANG_NAME !== 'undefined' && LANG_NAME[D.lang]) || 'English'; }
+async function ttMakeToc(b) {
+  const box = $('#tt-toc'); if (box) box.innerHTML = `<p class="muted">⏳ ${tx('Minty is planning the chapters for this book…')}</p>`;
+  try {
+    const raw = await ttAI(`Plan the chapters of an original ${b.kind === 'test' ? 'test book (practice tests)' : 'textbook'} for: ${ttWho(b)}. ${b.topics ? 'Build the chapters from the class topics above.' : 'Follow what students in this grade of this system usually study this year.'} Write the chapter titles in ${ttIsLang(b) ? b.subj + ' (with a short ' + ttLang() + ' translation in brackets)' : ttLang()}.
+Reply as JSON: {"chapters":[{"t":"chapter title","about":"one sentence"}]} with 8 to 12 chapters in teaching order.${b.kind === 'test' ? ' Each chapter is one practice test on one topic, and the last one is an end-of-year test.' : ''}`, TT_SYS, true);
+    const j = JSON.parse(String(raw).replace(/^```(json)?|```$/g, '').trim()); const toc = (j.chapters || []).filter(c => c && c.t).slice(0, 14).map(c => ({ t:String(c.t).slice(0, 90), about:String(c.about || '').slice(0, 200) }));
+    if (!toc.length) throw new Error(tx('Minty could not plan this book. Try again.'));
+    b.toc = toc; save(); R.books();
+  } catch(e) { if (box) box.innerHTML = `<p>⚠️ ${esc(typeof aiErr === 'function' ? aiErr(e) : e.message)}</p><button onclick="ttMakeToc(ttS().books['${b.id}'])">${tx('Try again')}</button>`; }
+}
+function ttBookHome() {
+  const b = ttS().books[ui.tt.book], el = $('#p-books'), bm = ttS().bm[b.id] || [], res = ttS().res[b.id] || {};
+  el.innerHTML = `<div class="page-head"><button class="ghost sm" onclick="ttBack()"><i class='bx bx-arrow-back'></i> ${tx('Library')}</button><span class="spacer"></span>${b.kind === 'own' ? `<button class="ghost sm" onclick="ttDelOwn('${b.id}')"><i class='bx bx-trash'></i> ${tx('Remove book')}</button>` : b.toc ? `<button class="ghost sm" onclick="ttRedo('${b.id}')">${tx('Plan the chapters again')}</button>` : ''}</div>
+    <div class="tt-home"><div>${ttCover(b, true)}</div><div class="card grow"><h2 class="no-tr" style="margin:0">${esc(ttTitle(b))}</h2><p class="muted no-tr" style="margin:2px 0 10px">${esc(ttKind(b))}${b.g ? ' · ' + esc(b.g) + ' · ' + esc(ttSysLabel(b.sys)) : ''}</p>
+      ${b.kind === 'own' ? '' : ttMatchHTML(b)}<div id="tt-toc">${b.toc ? `<ol class="tt-toc">${b.toc.map((c, i) => `<li><button class="tt-ch" onclick="ttRead(${i})"><span class="grow"><b class="no-tr">${esc(c.t)}</b>${c.about ? `<small class="muted no-tr">${esc(c.about)}</small>` : ''}</span>${bm.some(m => m.ch === i) ? '🔖' : ''}${b.kind === 'test' ? (res[i] ? `<span class="badge mint">${res[i].s}/${res[i].n}</span>` : '') : (b.read && b.read[i] ? '<span class="tt-done">✓</span>' : '')}</button></li>`).join('')}</ol>`
+        : `<p>${b.kind === 'test' ? tx('Your test book has practice tests for each topic of the year, with answers and explanations.') : tx('Your textbook explains every topic of the year, with examples, key words and quick checks.')}</p><button onclick="ttMakeToc(ttS().books['${b.id}'])"><i class='bx bx-book-open'></i> ${tx('Open the book')}</button>`}</div></div></div>`;
+  if (b.toc && b.kind !== 'own' && !b.toc.length) ttMakeToc(b);
+}
+function ttRedo(id) { confirmBox(tx('Plan the chapters again? Your highlights and scores for this book are kept, but chapters may change.'), async () => { const b = ttS().books[id]; for (let i = 0; i < (b.toc || []).length; i++) await idbDel('tt:' + id + ':' + i).catch(() => {}); b.toc = null; b.read = {}; save(); closeModal(); R.books(); ttMakeToc(b); }, tx('Plan again')); }
+function ttRead(i) { ui.tt.ch = i; R.books(); }
+async function ttChapter(b, i) {
+  const key = 'tt:' + b.id + ':' + i; let v = await idbGet(key).catch(() => null); if (v) return v;
+  if (b.kind === 'own') return null;
+  const c = b.toc[i], prev = b.toc.slice(0, i).map(x => x.t).join('; ');
+  if (b.kind === 'test') {
+    const raw = await ttAI(`Write practice test ${i + 1} "${c.t}" (${c.about}) for: ${ttWho(b)}. Earlier tests covered: ${prev || 'nothing yet'}. Write in ${ttLang()}.
+Make 8 questions that match how this subject is tested in this grade: 5 multiple choice and 3 short answer, from easier to harder.
+Reply as JSON: {"intro":"one line","qs":[{"type":"mc","q":"...","opts":["...","...","...","..."],"a":0,"why":"short explanation"},{"type":"short","q":"...","a":"model answer","marks":2,"why":"what a good answer includes"}]}`, TT_SYS, true);
+    const j = JSON.parse(String(raw).replace(/^```(json)?|```$/g, '').trim()); if (!Array.isArray(j.qs) || !j.qs.length) throw new Error(tx('Minty could not write this test. Try again.'));
+    v = { test:true, intro:String(j.intro || ''), qs:j.qs.slice(0, 12) };
+  } else {
+    const t = await ttAI(`Write chapter ${i + 1} "${c.t}" (${c.about}) of an original textbook for: ${ttWho(b)}. Earlier chapters: ${prev || 'none'}. Write in ${ttLang()}.
+Use about 900 to 1,300 words in this simple format: start with "# " and the chapter title; use "## " for each section; "- " for list items; plain paragraphs otherwise; no tables, no images, no HTML.
+Include: what you will learn, clear explanations, at least one worked example, a "## Key words" section, and a "## Check yourself" section with 3 short questions.`, TT_SYS);
+    v = { text:String(t).trim() };
+  }
+  await idbSet(key, v).catch(() => {}); return v;
+}
+function ttBlocks(text) { return String(text).split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => /^###? /.test(l) ? { k:'h3', t:l.replace(/^###? /, '') } : /^# /.test(l) ? { k:'h2', t:l.slice(2) } : /^[-*•] /.test(l) ? { k:'li', t:l.slice(2) } : { k:'p', t:l }).map(x => ({ ...x, t:x.t.replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1') })); }
+async function ttReader() {
+  const b = ttS().books[ui.tt.book], i = ui.tt.ch, el = $('#p-books'), c = (b.toc || [])[i] || { t:'' }, bm = ttS().bm[b.id] = ttS().bm[b.id] || [], marked = bm.some(m => m.ch === i);
+  el.innerHTML = `<div class="page-head tt-rhead"><button class="ghost sm" onclick="ttBack()"><i class='bx bx-arrow-back'></i> ${tx('Contents')}</button><b class="grow no-tr tt-rt">${esc(ttTitle(b))} · ${esc(c.t)}</b>
+    <button class="ghost sm" ${i > 0 ? '' : 'disabled'} onclick="ttRead(${i - 1})">‹</button><button class="ghost sm" ${i < (b.toc || []).length - 1 ? '' : 'disabled'} onclick="ttRead(${i + 1})">›</button>
+    ${b.kind === 'test' ? '' : `<button class="ghost sm ${marked ? 'on' : ''}" onclick="ttBm()" title="${tx('Bookmark')}">${marked ? '🔖 ' + tx('Bookmarked') : '🔖 ' + tx('Bookmark')}</button>`}</div>
+    <div class="card tt-page" id="tt-page"><p class="muted">⏳ ${b.kind === 'test' ? tx('Minty is writing this test…') : tx('Minty is writing this chapter… (about 20 seconds)')}</p></div>`;
+  let v; try { v = await ttChapter(b, i); } catch(e) { const p = $('#tt-page'); if (p) p.innerHTML = `<p>⚠️ ${esc(typeof aiErr === 'function' ? aiErr(e) : e.message)}</p><button onclick="R.books()">${tx('Try again')}</button>`; return; }
+  if (ui.tt.book !== b.id || ui.tt.ch !== i) return;
+  const p = $('#tt-page'); if (!p) return;
+  if (!v) { p.innerHTML = `<p>${tx('This part could not be found on this device. Add the book again.')}</p>`; return; }
+  if (v.test) return ttTestHTML(b, i, v, p);
+  const B = ttBlocks(v.text); p.innerHTML = `<div class="tt-text" id="tt-text">${B.map((x, n) => `<${x.k === 'li' ? 'p class="tt-li"' : x.k} data-i="${n}">${ttMarkUp(b.id, i, n, x.t)}</${x.k === 'li' ? 'p' : x.k}>`).join('')}</div>`;
+  b.read = b.read || {}; if (!b.read[i]) { b.read[i] = Date.now(); save(); }
+  const pos = ttS().pos[b.id + ':' + i]; if (pos) setTimeout(() => { const n = p.querySelector(`[data-i="${pos}"]`); if (n) n.scrollIntoView({ block:'center' }); }, 50);
+  ttSelHook();
+}
+/* highlights: stored per paragraph as character ranges */
+function ttHlKey(id, ch) { return id + ':' + ch; }
+function ttMarkUp(id, ch, n, t) {
+  const L = (ttS().hl[ttHlKey(id, ch)] || []).filter(h => h.p === n).sort((a, b) => a.s - b.s); let out = '', at = 0;
+  L.forEach(h => { const s = Math.max(h.s, at), e = Math.min(h.e, t.length); if (e <= s) return; out += esc(t.slice(at, s)) + `<mark class="tt-hl hl-${h.c}" data-h="${h.id}" title="${esc(h.note || '')}">${esc(t.slice(s, e))}${h.note ? '<sup>📝</sup>' : ''}</mark>`; at = e; });
+  return out + esc(t.slice(at));
+}
+function ttOff(node, off, block) { const w = document.createTreeWalker(block, NodeFilter.SHOW_TEXT); let n, sum = 0; while ((n = w.nextNode())) { if (n.parentElement && n.parentElement.tagName === 'SUP') continue; if (n === node) return sum + off; sum += n.textContent.length; } return node === block ? (off ? block.textContent.length : 0) : sum; }
+function ttSelHook() {
+  const box = $('#tt-text'); if (!box) return;
+  const show = () => setTimeout(() => {
+    const sel = getSelection(); ttTipHide(); if (!sel.rangeCount || sel.isCollapsed) return; const r = sel.getRangeAt(0); if (!box.contains(r.commonAncestorContainer)) return;
+    const blk = n => (n.nodeType === 3 ? n.parentElement : n).closest('[data-i]'); const a = blk(r.startContainer), z = blk(r.endContainer); if (!a || !z) return;
+    const ia = +a.dataset.i, iz = +z.dataset.i, parts = [];
+    for (let k = ia; k <= iz; k++) { const el = box.querySelector(`[data-i="${k}"]`); if (!el) continue; const len = el.textContent.replace(/📝/g, '').length; const s = k === ia ? ttOff(r.startContainer, r.startOffset, el) : 0, e = k === iz ? ttOff(r.endContainer, r.endOffset, el) : len; if (e > s) parts.push({ p:k, s, e }); }
+    if (!parts.length) return; ui.tt.sel = parts; ttTip(r.getBoundingClientRect(), null);
+  }, 10);
+  box.addEventListener('mouseup', show); box.addEventListener('touchend', show); box.addEventListener('keyup', e => { if (e.shiftKey) show(); });
+  box.addEventListener('click', e => { const m = e.target.closest('mark[data-h]'); if (m && getSelection().isCollapsed) ttTip(m.getBoundingClientRect(), m.dataset.h); });
+  const sc = $('main'); if (sc && !sc._ttpos) { sc._ttpos = 1; sc.addEventListener('scroll', () => { ttTipHide(); const bx = $('#tt-text'); if (!bx || !ui.tt || ui.tt.ch == null) return; clearTimeout(ttSelHook.t); ttSelHook.t = setTimeout(() => { const ps = [...bx.querySelectorAll('[data-i]')], top = ps.find(p => p.getBoundingClientRect().top > 80); if (top) { ttS().pos[ui.tt.book + ':' + ui.tt.ch] = +top.dataset.i; save(); } }, 400); }, { passive:true }); }
+}
+function ttTip(rect, hid) {
+  ttTipHide(); const d = document.createElement('div'); d.id = 'tt-tip'; d.className = 'tt-tip';
+  d.innerHTML = TT_HL.map(([k, c]) => `<button style="background:${c}" onmousedown="event.preventDefault()" onclick="ttHlAdd('${k}', ${hid ? `'${hid}'` : 'null'})" title="${tx('Highlight')}"></button>`).join('') + `<button class="tt-tipn" onmousedown="event.preventDefault()" onclick="ttNote(${hid ? `'${hid}'` : 'null'})">📝 ${tx('Note')}</button>` + (hid ? `<button class="tt-tipn" onclick="ttHlDel('${hid}')">✕ ${tx('Remove')}</button>` : '');
+  document.body.appendChild(d); const w = d.offsetWidth; d.style.left = Math.max(8, Math.min(innerWidth - w - 8, rect.left + rect.width / 2 - w / 2)) + 'px'; d.style.top = Math.max(8, rect.top - 48) + 'px';
+}
+function ttTipHide() { const t = $('#tt-tip'); if (t) t.remove(); }
+function ttHlAdd(c, hid, note) {
+  const T = ttS(), k = ttHlKey(ui.tt.book, ui.tt.ch), L = T.hl[k] = T.hl[k] || [];
+  if (hid) { const h = L.find(x => x.id === hid); if (h) { h.c = c || h.c; if (note !== undefined) h.note = note; } }
+  else { (ui.tt.sel || []).forEach(p => { L.splice(0, L.length, ...L.filter(h => h.p !== p.p || h.e <= p.s || h.s >= p.e)); const t = ($(`#tt-text [data-i="${p.p}"]`) || {}).textContent || ''; L.push({ id:'h' + uid().slice(0, 8), p:p.p, s:p.s, e:p.e, c:c || 'y', note:note || '', q:t.replace(/📝/g, '').slice(p.s, p.e).slice(0, 300), at:Date.now() }); }); ui.tt.sel = null; }
+  save(); ttTipHide(); getSelection().removeAllRanges(); ttRepaint();
+}
+function ttHlDel(hid) { const T = ttS(), k = ttHlKey(ui.tt.book, ui.tt.ch); T.hl[k] = (T.hl[k] || []).filter(h => h.id !== hid); save(); ttTipHide(); ttRepaint(); }
+function ttNote(hid) { const k = ttHlKey(ui.tt.book, ui.tt.ch), h = hid && (ttS().hl[k] || []).find(x => x.id === hid); const sel = ui.tt.sel; ttTipHide();
+  modal(`<h3>📝 ${tx('Note')}</h3>${h ? `<blockquote class="tt-q no-tr">${esc(h.q)}</blockquote>` : ''}<textarea id="tt-nt" rows="4" maxlength="1000" placeholder="${tx('Write your note…')}">${esc(h ? h.note : '')}</textarea><div class="row mt"><span class="spacer"></span><button onclick="ui.tt.sel = ${sel ? 'ttNote.sel' : 'null'}; ttHlAdd(null, ${hid ? `'${hid}'` : 'null'}, $('#tt-nt').value.trim()); closeModal()">${tx('Save')}</button></div>`); ttNote.sel = sel; setTimeout(() => $('#tt-nt') && $('#tt-nt').focus(), 50); }
+function ttRepaint() { const b = ttS().books[ui.tt.book], box = $('#tt-text'); if (!b || !box) return; box.querySelectorAll('[data-i]').forEach(el => { const n = +el.dataset.i, raw = el.textContent.replace(/📝/g, ''); el.innerHTML = ttMarkUp(b.id, ui.tt.ch, n, raw); }); }
+function ttBm() { const T = ttS(), L = T.bm[ui.tt.book] = T.bm[ui.tt.book] || [], i = ui.tt.ch, b = T.books[ui.tt.book]; const k = L.findIndex(m => m.ch === i); if (k >= 0) L.splice(k, 1); else L.push({ ch:i, t:(b.toc[i] || {}).t || '', at:Date.now() }); save(); toast(k >= 0 ? tx('Bookmark removed') : '🔖 ' + tx('Bookmarked')); ttReader(); }
+function ttAllMarks() { const T = ttS(), out = []; Object.entries(T.bm).forEach(([id, L]) => (L || []).forEach(m => T.books[id] && out.push({ type:'bm', id, ch:m.ch, t:m.t, at:m.at }))); Object.entries(T.hl).forEach(([k, L]) => { const [id, ch] = k.split(':'); (L || []).forEach(h => T.books[id] && out.push({ type:'hl', id, ch:+ch, h, at:h.at })); }); return out.sort((a, b) => b.at - a.at); }
+function ttMarksHTML(L) { const T = ttS(); return L.length ? `<div class="card tt-marks">${L.map(m => { const b = T.books[m.id], c = ((b.toc || [])[m.ch] || {}).t || ''; return `<button class="tt-mark" onclick="ui.tt.book = '${m.id}'; ui.tt.ch = ${m.ch}; R.books()"><span class="tt-mk-i">${m.type === 'bm' ? '🔖' : `<i class="tt-dot hl-${m.h.c}"></i>`}</span><span class="grow">${m.type === 'hl' ? `<span class="no-tr">“${esc(m.h.q)}”</span>${m.h.note ? `<small>📝 <span class="no-tr">${esc(m.h.note)}</span></small>` : ''}` : `<b class="no-tr">${esc(m.t)}</b>`}<small class="muted no-tr">${esc(ttTitle(b))}${b.g ? ' · ' + esc(b.g) : ''} · ${esc(c)}</small></span></button>`; }).join('')}</div>` : `<div class="card empty"><span class="big">🖍️</span>${tx('Select words in any book to highlight them or add a note. Use 🔖 to bookmark a chapter.')}</div>`; }
+/* test books */
+function ttTestHTML(b, i, v, p) {
+  const prev = (ttS().res[b.id] || {})[i];
+  p.innerHTML = `<div class="tt-test">${v.intro ? `<p class="muted no-tr">${esc(v.intro)}</p>` : ''}${v.qs.map((q, n) => `<div class="tt-q1" data-n="${n}"><b class="no-tr">${n + 1}. ${esc(q.q)}</b>${q.type === 'mc' && Array.isArray(q.opts) ? q.opts.map((o, k) => `<label class="tt-opt"><input type="radio" name="tq${n}" value="${k}"> <span class="no-tr">${esc(o)}</span></label>`).join('') : `<textarea rows="3" placeholder="${tx('Your answer')}${q.marks ? ' (' + q.marks + ' ' + tx('marks') + ')' : ''}"></textarea>`}<div class="tt-fb"></div></div>`).join('')}
+    <div class="row mt"><button onclick="ttMark()">${tx('Check my answers')}</button>${prev ? `<span class="muted small">${tx('Last time')}: ${prev.s}/${prev.n}</span>` : ''}<span class="spacer"></span><button class="ghost sm" onclick="ttNewTest()">${tx('Make a new version of this test')}</button></div><div id="tt-score"></div></div>`;
+  ui.tt.v = v;
+}
+function ttMark() {
+  const v = ui.tt.v, b = ttS().books[ui.tt.book]; if (!v) return; let s = 0, n = 0;
+  v.qs.forEach((q, k) => { const el = $(`.tt-q1[data-n="${k}"]`), fb = el.querySelector('.tt-fb');
+    if (q.type === 'mc' && Array.isArray(q.opts)) { n++; const c = el.querySelector('input:checked'), ok = c && +c.value === +q.a; if (ok) s++; el.classList.toggle('ok', !!ok); el.classList.toggle('bad', !ok);
+      fb.innerHTML = `${ok ? '✅' : '❌ ' + tx('Answer') + ': <b class="no-tr">' + esc(q.opts[q.a] || '') + '</b>'}${q.why ? `<small class="no-tr">${esc(q.why)}</small>` : ''}`; }
+    else fb.innerHTML = `<small>${tx('A good answer')}:</small> <span class="no-tr">${esc(q.a || '')}</span>${q.why ? `<small class="no-tr">${esc(q.why)}</small>` : ''}`; });
+  const T = ttS(); T.res[b.id] = T.res[b.id] || {}; T.res[b.id][ui.tt.ch] = { s, n, at:Date.now() }; save();
+  $('#tt-score').innerHTML = `<div class="tt-score"><b>${s}/${n}</b> ${tx('multiple-choice answers right')}. ${tx('Compare your written answers with the good answers above.')}</div>`; if (n && s === n && typeof confetti === 'function') confetti();
+}
+async function ttNewTest() { await idbDel('tt:' + ui.tt.book + ':' + ui.tt.ch).catch(() => {}); ttReader(); }
+/* your own books (PDF or text you own): kept on this device only */
+async function ttImport(inp) {
+  const f = inp.files && inp.files[0]; if (!f) return; if (f.size > 60e6) return toast(tx('That file is too big (max 60 MB).'));
+  toast('⏳ ' + tx('Opening the book…'));
+  try {
+    let text = '';
+    if (/\.pdf$/i.test(f.name) || f.type === 'application/pdf') { const r = await pdfToText(await f.arrayBuffer()); text = r.text || ''; } else text = await f.text();
+    text = text.replace(/\r/g, '').trim(); if (text.length < 20) throw new Error(tx('Minty could not find any text in that file. Scanned books need text, not only pictures.'));
+    const parts = [], SZ = 6000; let at = 0; while (at < text.length && parts.length < 400) { let e = Math.min(text.length, at + SZ); const nl = text.lastIndexOf('\n', e); if (e < text.length && nl > at + 2000) e = nl; parts.push(text.slice(at, e)); at = e; }
+    const id = 'o' + uid().slice(0, 10), title = f.name.replace(/\.[^.]+$/, '').slice(0, 60);
+    for (let k = 0; k < parts.length; k++) await idbSet('tt:' + id + ':' + k, { text:parts[k].split(/\n{2,}|\n(?=[A-Z0-9])/).join('\n') });
+    ttS().books[id] = { id, kind:'own', title, e:'📗', added:Date.now(), toc:parts.map((x, k) => ({ t:tx('Part') + ' ' + (k + 1), about:x.slice(0, 80).replace(/\s+/g, ' ') + '…' })) }; save();
+    ui.tt.shelf = 'own'; ui.tt.book = id; ui.tt.ch = null; R.books(); toast('📗 ' + tx('Book added. It stays on this device.'));
+  } catch(e) { toast('⚠️ ' + (e.message || e)); }
+}
+function ttDelOwn(id) { confirmBox(tx('Remove this book from this device? Your highlights in it are removed too.'), async () => { const T = ttS(), b = T.books[id]; for (let k = 0; k < (b.toc || []).length; k++) await idbDel('tt:' + id + ':' + k).catch(() => {}); delete T.books[id]; Object.keys(T.hl).forEach(k => k.startsWith(id + ':') && delete T.hl[k]); delete T.bm[id]; save(); closeModal(); ui.tt.book = null; R.books(); }, tx('Remove')); }
+document.addEventListener('mousedown', e => { if (!e.target.closest('#tt-tip') && !e.target.closest('#tt-text')) ttTipHide(); });
+/* when the grade changes (moving up a year), the new books are added straight away */
+setTimeout(() => { try { ttSync(false); } catch(e) {} }, 3000);
+{ const _sv = save; let last = null; save = function() { const r = _sv.apply(this, arguments); try { const g = D.school && D.school.grade; if (last !== null && g && g !== last) ttSync(false); last = g || last; } catch(e) {} return r; }; }
+
+function ttMatchHTML(b) { const L = ttLevels(b), open = !b.lvl && !b.topics && (L.length && ttIsLang(b));
+  return `<details class="tt-match" ${open ? 'open' : ''}><summary>🎯 ${tx('Match my class')}${b.lvl || b.topics ? ` <span class="muted small no-tr">${esc([b.lvl, b.topics ? tx('my topics') : ''].filter(Boolean).join(' · '))}</span>` : ''}</summary>
+    ${L.length ? `<label class="small">${ttIsLang(b) && b.sys === 'ib' && ttGi(b) < 5 ? tx('My phase') : tx('My level')}</label><select id="tt-lvl"><option value="">${tx('Not sure')}</option>${L.map(x => `<option ${b.lvl === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>` : ''}
+    <label class="small">${tx('What is your class learning this year? (optional)')}</label><textarea id="tt-top" rows="3" maxlength="1500" placeholder="${tx('For example: Unit 1 My town, Unit 2 Food and health, Unit 3 Holidays… Copy them from your unit planner or ask your teacher.')}">${esc(b.topics || '')}</textarea>
+    <div class="row mt"><span class="small muted grow">${tx('Minty writes the book for this level and these topics.')}</span><button onclick="ttMatchSave('${b.id}')">${tx('Save')}</button></div></details>`; }
+async function ttMatchSave(id) { const b = ttS().books[id], lv = ($('#tt-lvl') || {}).value || '', tp = ($('#tt-top').value || '').trim();
+  if (lv === (b.lvl || '') && tp === (b.topics || '')) return toast(tx('Nothing changed'));
+  b.lvl = lv; b.topics = tp;
+  if (b.toc) { for (let i = 0; i < b.toc.length; i++) await idbDel('tt:' + id + ':' + i).catch(() => {}); b.toc = null; b.read = {}; }
+  save(); toast('🎯 ' + tx('Saved. Minty will write this book for your class.')); R.books(); ttMakeToc(b); }
 
 syncStartup();
 gmStartup();
