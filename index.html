@@ -2199,6 +2199,11 @@ body.dark .tt-hl{color:#111}
 
 .cox-big,.cox-mean,.cox-card b,.cox-card p,.cox-card small,.co-show b,.co-ans,.co-tile{overflow-wrap:anywhere;word-break:break-word;max-width:100%}
 .cox-card{overflow:hidden}
+
+/* 5.19b: course names wrap inside their tile */
+.co-card{min-width:0;overflow:hidden}
+.co-card b{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;text-align:center;line-height:1.25}
+.co-card small{white-space:normal;text-align:center}
 /* v5.9 sidebar: find a page, and groups that fold away */
 .side-find { position:relative; margin:2px 4px 6px; }
 .side-find > i { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
