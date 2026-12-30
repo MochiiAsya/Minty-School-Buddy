@@ -2236,6 +2236,19 @@ mark,.tt-hl,.hl-y,.hl-g,.hl-b,.hl-p{color:#1f1a24!important}
 .wk-goal.done{opacity:.75}
 .rv-ch input{width:auto!important;flex:none;margin:2px 0 0}
 .rv-ch span{text-align:left;flex:1}
+/* v5.21 guest and demo */
+.gm-bar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:9000;display:flex;align-items:center;gap:8px;padding:5px 6px 5px 14px;border-radius:999px;background:#2b2433;color:#fff;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.gm-bar button{padding:4px 12px;font-size:12px;border-radius:999px;min-height:0}
+.gm-lock{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+/* v5.22 tour */
+.tour{position:fixed;inset:0;z-index:9500}
+.tour-hole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(20,14,28,.62);outline:3px solid #ff7aa2;transition:all .25s ease;pointer-events:none}
+.tour-hole.none{left:50%!important;top:50%!important;width:0!important;height:0!important;outline:none}
+.tour-card{position:fixed;width:min(340px,calc(100vw - 24px));background:var(--card,#fff);color:var(--text,#2b2433);border-radius:18px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:left .25s ease,top .25s ease}
+.tour-card.mid{left:50%!important;top:50%!important;transform:translate(-50%,-50%);text-align:center;width:min(380px,calc(100vw - 24px))}
+.tour-card h3{margin:2px 0 6px}.tour-card p{margin:0 0 12px;line-height:1.5}
+.tour-n{font-size:12px;font-weight:700;color:#ff7aa2}
+.tour-rk{width:90px;height:90px;margin:0 auto 6px;border-radius:50%;overflow:hidden}.tour-rk svg{width:100%;height:100%}
 /* v5.9 sidebar: find a page, and groups that fold away */
 .side-find { position:relative; margin:2px 4px 6px; }
 .side-find > i { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
@@ -2449,6 +2462,15 @@ This typically indicates that your device does not have a healthy Internet conne
 /* =========================================================
    CONSTANTS
    ========================================================= */
+/* v5.21 guest and demo mode: everything lives in its own corner of this device, so a guest never sees or changes the real account */
+const MINTY_MODE = (() => { try { const q = (/[?&](?:mode=)?(guest|demo)\b/.exec(location.search) || [])[1]; if (q) sessionStorage.setItem('mintyMode', q); const m = sessionStorage.getItem('mintyMode'); return m === 'guest' || m === 'demo' ? m : ''; } catch(e) { return ''; } })();
+const GM_RAW = { get:Storage.prototype.getItem, set:Storage.prototype.setItem, rm:Storage.prototype.removeItem };
+if (MINTY_MODE) { const P = MINTY_MODE + '~', S = Storage.prototype, iso = (o, k) => { try { return o === window.localStorage && typeof k === 'string' && /^minty/.test(k) ? P + k : k; } catch(e) { return k; } };
+  S.getItem = function(k) { return GM_RAW.get.call(this, iso(this, k)); }; S.setItem = function(k, v) { return GM_RAW.set.call(this, iso(this, k), v); }; S.removeItem = function(k) { return GM_RAW.rm.call(this, iso(this, k)); };
+  try { const op = indexedDB.open.bind(indexedDB); indexedDB.open = (n, v) => op(n === 'minty-school-buddy' ? n + '-' + MINTY_MODE : n, v); } catch(e) {} }
+function gmWipe(kind) { try { const ks = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(kind + '~')) ks.push(k); } ks.forEach(k => GM_RAW.rm.call(localStorage, k)); } catch(e) {} try { indexedDB.deleteDatabase('minty-school-buddy-' + kind); } catch(e) {} }
+if (!MINTY_MODE) { try { if (!sessionStorage.getItem('mintyGuestWiped')) { sessionStorage.setItem('mintyGuestWiped', '1'); gmWipe('guest'); } } catch(e) {} }
+
 const KEY = 'mintyDataOS_v3';
 const OLD_KEY = 'mintyDataOS_v2';
 const DAYS = ['Mon','Tue','Wed','Thu','Fri'];
@@ -2723,6 +2745,7 @@ function load() {
   return migrate(d || {});
 }
 
+const MINTY_NEW = (() => { try { return !localStorage.getItem(KEY) && !localStorage.getItem(OLD_KEY); } catch(e) { return false; } })();
 let D = load();
 /* =========================================================
    LANGUAGES  (English source text -> Français, Türkçe)
@@ -2736,6 +2759,7 @@ const LOCALE = { en:'en-GB', fr:'fr-FR', tr:'tr-TR', es:'es-ES', pt:'pt-PT', de:
 const LANG_NAME = { en:'English', fr:'French', tr:'Turkish', es:'Spanish', pt:'Portuguese', de:'German', it:'Italian', nl:'Dutch', ar:'Arabic', wo:'Wolof', sw:'Swahili', ru:'Russian', pl:'Polish', zh:'Simplified Chinese', ja:'Japanese', ko:'Korean', hi:'Hindi', id:'Indonesian' };
 const RTL_LANGS = ['ar'];
 const I18N_ROWS = [
+['Take the tour','Faire la visite','Turu başlat'],['Skip tour','Passer la visite','Turu atla'],['Show me','Montre-moi','Göster'],['Next','Suivant','İleri'],['Back','Retour','Geri'],['Tour done! Have fun with Minty.','Visite terminée ! Amuse-toi bien avec Minty.','Tur bitti! Minty ile iyi eğlenceler.'],['Welcome to Minty! 🌿','Bienvenue sur Minty ! 🌿','Minty\'ye hoş geldin! 🌿'],['You are ready! 🎉','Tu es prêt ! 🎉','Hazırsın! 🎉'],['Guest and demo','Invité et démo','Misafir ve demo'],['Guest mode','Mode invité','Misafir modu'],['Demo mode','Mode démo','Demo modu'],['Try as a guest','Essayer en invité','Misafir olarak dene'],['See the demo','Voir la démo','Demoyu gör'],['Try Minty as a guest','Essayer Minty en invité','Minty\'yi misafir olarak dene'],['Start the demo','Lancer la démo','Demoyu başlat'],['Start as a guest','Commencer en invité','Misafir olarak başla'],['Leave','Quitter','Çık'],['Stay','Rester','Kal'],['Leave the demo?','Quitter la démo ?','Demodan çıkılsın mı?'],['Leave guest mode?','Quitter le mode invité ?','Misafir modundan çıkılsın mı?'],['You are in the demo','Tu es dans la démo','Demodasın'],['You are a guest','Tu es invité','Misafirsin'],['Demo','Démo','Demo'],['Guest','Invité','Misafir'],['Needs a real Minty account','Il faut un vrai compte Minty','Gerçek bir Minty hesabı gerekir'],['Leave and use my own Minty','Quitter et utiliser mon Minty','Çık ve kendi Minty\'mi kullan'],['Nothing from this visit is kept after you leave.','Rien de cette visite n\'est gardé après ton départ.','Çıktığında bu ziyaretten hiçbir şey kalmaz.'],['Your own Minty stays safe and untouched. When you leave, everything from this visit is deleted.','Ton Minty reste intact. Quand tu quittes, tout ce qui vient de cette visite est supprimé.','Kendi Minty\'n güvende ve dokunulmadan kalır. Çıktığında bu ziyaretteki her şey silinir.'],
 ['Before the test','Avant le contrôle','Sınavdan önce'],['A new test','Un nouveau contrôle','Yeni bir sınav'],['What is on the test?','Qu\'y a-t-il dans le contrôle ?','Sınavda ne var?'],['Make a plan for this test','Faire un plan pour ce contrôle','Bu sınav için plan yap'],['Your week with Rikkie','Ta semaine avec Rikkie','Rikkie ile haftan'],['Pick one goal for next week','Choisis un objectif pour la semaine prochaine','Gelecek hafta için bir hedef seç'],['Save my goal','Enregistrer mon objectif','Hedefimi kaydet'],['This week\'s goal','Objectif de la semaine','Bu haftanın hedefi'],['I did it!','Je l\'ai fait !','Yaptım!'],['My week','Ma semaine','Haftam'],['Install Minty','Installer Minty','Minty\'yi yükle'],['Install','Installer','Yükle'],['Report for my parents','Rapport pour mes parents','Ailem için rapor'],['Later','Plus tard','Sonra'],['reading days','jours de lecture','okuma günü'],['Pick one goal for this week','Choisis un objectif pour cette semaine','Bu hafta için bir hedef seç'],
 ['Sign languages','Langues des signes','İşaret dilleri'],['New word','Nouveau mot','Yeni kelime'],['New sign','Nouveau signe','Yeni işaret'],['Watch the sign','Voir le signe','İşareti izle'],['I tried it','J\'ai essayé','Denedim'],['Got it','Compris','Anladım'],['Before you start','Avant de commencer','Başlamadan önce'],['Start learning','Commencer','Öğrenmeye başla'],['Read it to me','Lis-le-moi','Bana oku'],['Learn first','D\'abord apprendre','Önce öğren'],['I am ready for the quiz','Je suis prêt pour le quiz','Teste hazırım'],['Try it now','Essaie maintenant','Şimdi dene'],['Listen to a conversation','Écoute une conversation','Bir konuşma dinle'],['Play all','Tout écouter','Hepsini çal'],['Show the words','Montrer les mots','Kelimeleri göster'],['Hide the words','Cacher les mots','Kelimeleri gizle'],['Writing practice','Écriture','Yazma alıştırması'],['Check my writing','Vérifier mon texte','Yazımı kontrol et'],['Write it yourself','Écris-le toi-même','Kendin yaz'],['Clear','Effacer','Temizle'],['Done','Terminé','Bitti'],['Write here…','Écris ici…','Buraya yaz…'],['Rikkie is preparing your lesson…','Rikkie prépare ta leçon…','Rikkie dersini hazırlıyor…'],['Rikkie is writing a conversation…','Rikkie écrit une conversation…','Rikkie bir konuşma yazıyor…'],['Trace over the grey letters with your mouse, finger or pen.','Repasse les lettres grises avec la souris, le doigt ou un stylet.','Gri harflerin üzerinden fare, parmak ya da kalemle geç.'],['Signs can differ by region. The video shows how it is really signed.','Les signes varient selon les régions. La vidéo montre le vrai signe.','İşaretler bölgeye göre değişebilir. Video gerçek işareti gösterir.'],
 ['There is no page called "{p}".','Il n\'y a pas de page « {p} ».','"{p}" adında bir sayfa yok.'],['For safety, only you can do that yourself.','Par sécurité, toi seul peux faire ça.','Güvenlik için bunu yalnızca sen yapabilirsin.'],['For safety, only you can type passwords and keys.','Par sécurité, toi seul peux taper les mots de passe et les clés.','Güvenlik için şifreleri ve anahtarları yalnızca sen yazabilirsin.'],['See all Minty pages','Voir toutes les pages','Tüm Minty sayfaları'],['Read a page in Minty','Lire une page de Minty','Minty\'de bir sayfayı oku'],['Open a page','Ouvrir une page','Bir sayfa aç'],['Press a button','Appuyer sur un bouton','Bir düğmeye bas'],['Type into a box','Écrire dans une case','Bir kutuya yaz'],['Look at my Minty data','Voir mes données Minty','Minty verilerime bak'],['Read the Minty team inbox','Lire la boîte de l\'équipe Minty','Minty ekibi gelen kutusunu oku'],['Read anything in Minty (pages, my data, the team inbox if I am on the team)','Tout lire dans Minty (pages, mes données, la boîte de l\'équipe si j\'en fais partie)','Minty\'deki her şeyi oku (sayfalar, verilerim, ekipteysem ekip gelen kutusu)'],['Change things in Minty (press buttons, type, add homework, events and notes)','Modifier Minty (boutons, écrire, devoirs, événements, notes)','Minty\'de değişiklik yap (düğmeler, yazma, ödev, etkinlik, not)'],
@@ -10509,7 +10533,8 @@ const MANUAL = [
 **Going on holiday?** Open **Settings > ✈️ Holidays and trips** and add the days you are away, for example a trip or a long flight. On those days your 🔥 streaks are kept safe (they do not grow and do not break), daily maths counts as done and reminders stay quiet. You can also tap **I am away today**. Holidays can only start today or later.
 **Find a page** fast: type in the box at the top of the menu, for example "call" or "maths", and press Enter. Tap a group name like **Study** or **Life** to fold it away or open it again.
 **Ask Rikkie about the app** at the top of the **Manual**: Rikkie knows every page and button, and can open the page for you.`],
-  ['account', '☁️', 'Your account and other devices', 'settings', `Open **Settings > Account** to use Minty on another phone, tablet or computer.
+  ['account', '☁️', 'Your account and other devices', 'settings', `**Guest and demo:** Settings → Guest and demo (or the lock screen) lets a friend try Minty on your device without seeing or changing your stuff (Guest mode, a fresh empty Minty), or shows an example student's Minty (Demo mode). Online parts (Minty Meet, Contacts, Minty Mail, Gmail, sync) are off for guests. Press Leave in the top bar to go back: everything from the visit is deleted. A link ending in ?demo opens the demo straight away.
+Open **Settings > Account** to use Minty on another phone, tablet or computer.
 - **Inside the Claude app:** there is nothing to create. Your Claude account is your Minty account, and Minty saves to it automatically. Open the same Minty page on any device where you are signed in to Claude and everything is there.
 - **Minty file in Chrome or Edge:** create a **Minty account** with a username and password. On the other device, open the Minty file and tap **Sign in**. Your things are locked with your password, so keep it secret and don't forget it.
 - Minty syncs a few seconds after each change, and when you open it. Tap **Sync now** any time.
@@ -18072,6 +18097,125 @@ function wkGoalHTML() { const g = (D.wrap || {}).goal, mon = ds(wkMon(new Date()
   } catch(e) {} return r; }; }
 
 weekBox = function() { weekWrap(); };
+
+/* ---------- v5.21 guest and demo mode ---------- */
+const GM_ONLINE = ['meet', 'friends', 'mmail', 'mail', 'devbox'];
+if (MINTY_MODE) {
+  syncStartup = async () => {}; gmStartup = () => {}; mcCheckUpdate = async () => {};
+  mhStart = () => { try { MH.st = 'off'; mhPaint(); } catch(e) {} return null; };
+}
+function gmGo(kind) {
+  try { if (kind) { gmWipe(kind); sessionStorage.setItem('mintyMode', kind); } else { if (MINTY_MODE) gmWipe(MINTY_MODE); sessionStorage.removeItem('mintyMode'); sessionStorage.removeItem('mintyPage'); } } catch(e) {}
+  if (window.__started && MINTY_MODE) window.__started = false; /* the guest's data is not saved again on the way out */
+  location.href = location.pathname + location.hash;
+}
+function gmAsk(kind) {
+  closeModal();
+  modal(`<h3>${kind === 'demo' ? '🎬 ' + tx('See the demo') : '👀 ' + tx('Try Minty as a guest')}</h3>
+    <p>${kind === 'demo' ? tx('Look around a Minty that is already filled in with an example student: homework, a test plan, a timetable, flashcards and more. Change anything you like.') : tx('Use Minty with a fresh, empty start. Nothing is sent online.')}</p>
+    <p class="small muted">${tx('Your own Minty stays safe and untouched. When you leave, everything from this visit is deleted.')}</p>
+    <div class="row mt"><span class="spacer"></span><button class="ghost" onclick="closeModal()">${tx('Cancel')}</button><button onclick="gmGo('${kind}')">${kind === 'demo' ? tx('Start the demo') : tx('Start as a guest')}</button></div>`);
+}
+function gmOnlineBox() {
+  modal(`<h3>🔒 ${tx('Needs a real Minty account')}</h3><p>${MINTY_MODE === 'demo' ? tx('This part talks to other people online, so it is switched off in the demo.') : tx('This part talks to other people online, so it is switched off for guests.')}</p>
+    <div class="row mt"><span class="spacer"></span><button class="ghost" onclick="closeModal()">${tx('OK')}</button><button onclick="gmGo('')">${tx('Leave and use my own Minty')}</button></div>`);
+}
+function gmLeaveAsk() {
+  modal(`<h3>👋 ${MINTY_MODE === 'demo' ? tx('Leave the demo?') : tx('Leave guest mode?')}</h3><p>${tx('Everything from this visit is deleted, and Minty goes back to normal.')}</p>
+    <div class="row mt"><span class="spacer"></span><button class="ghost" onclick="closeModal()">${tx('Stay')}</button><button onclick="gmGo('')">${tx('Leave')}</button></div>`);
+}
+function gmCardHTML() {
+  if (MINTY_MODE) return `<div class="card" id="gm-card"><div class="row nowrap"><span style="font-size:26px">${MINTY_MODE === 'demo' ? '🎬' : '👀'}</span><div class="grow"><h3 style="margin:0">${MINTY_MODE === 'demo' ? tx('You are in the demo') : tx('You are a guest')}</h3><small class="muted">${tx('Nothing from this visit is kept after you leave.')}</small></div><button onclick="gmLeaveAsk()">${tx('Leave')}</button></div></div>`;
+  return `<div class="card" id="gm-card"><div class="row nowrap"><span style="font-size:26px">👀</span><div class="grow"><h3 style="margin:0">${tx('Guest and demo')}</h3><small class="muted">${tx('Let a friend try Minty on this device without seeing or changing your stuff, or show someone the demo.')}</small></div></div>
+    <div class="row mt"><button class="ghost" onclick="gmAsk('guest')">👀 ${tx('Guest mode')}</button><button class="ghost" onclick="gmAsk('demo')">🎬 ${tx('Demo mode')}</button></div></div>`;
+}
+{ const _s = R.settings; R.settings = function(...a) { const r = _s.apply(this, a); try { const el = $('#p-settings'); if (el && !$('#gm-card')) { const at = $('#pwa-card') || el.querySelector('.page-head'); at && at.insertAdjacentHTML('afterend', gmCardHTML()); } } catch(e) {} return r; }; }
+{ const _n = nav; nav = function(p, ...a) { if (MINTY_MODE && GM_ONLINE.includes(p)) return gmOnlineBox(); return _n.call(this, p, ...a); }; }
+{ const _a = acctBox; acctBox = function(...a) { if (MINTY_MODE) return gmOnlineBox(); return _a.apply(this, a); }; }
+/* lock screen: a friend can try Minty without the passcode */
+{ const la = document.getElementById('lock-acct'); if (la && !MINTY_MODE && !la.querySelector('.gm-lock')) la.insertAdjacentHTML('beforeend', `<div class="gm-lock"><button class="ghost" onclick="gmAsk('guest')">👀 ${tx('Try as a guest')}</button><button class="ghost" onclick="gmAsk('demo')">🎬 ${tx('See the demo')}</button></div>`); }
+function gmBar() { if (!MINTY_MODE || $('#gm-bar')) return; document.body.insertAdjacentHTML('beforeend', `<div id="gm-bar" class="gm-bar"><span>${MINTY_MODE === 'demo' ? '🎬 ' + tx('Demo') : '👀 ' + tx('Guest')}</span><button onclick="gmLeaveAsk()">${tx('Leave')}</button></div>`); }
+if (MINTY_MODE) { document.documentElement.classList.add('gm-on'); setTimeout(gmBar, 0); }
+
+/* the example student for the demo (all made up) */
+function demoBuild() {
+  const t = today(), d = n => ds(addDays(new Date(), n)), S = D.subjects.filter(s => s && s.name), sid = i => (S[i % S.length] || {}).id || '';
+  const sc = S.find(s => /sci/i.test(s.name)) || S[0], ma = S.find(s => /math/i.test(s.name)) || S[1] || S[0], en = S.find(s => /eng/i.test(s.name)) || S[0], fr = S.find(s => /fren|fran/i.test(s.name)) || S[2] || S[0];
+  D.name = 'Alex'; D.seed = 'Maple'; try { D.avatar = avatarFromSeed('Maple'); } catch(e) {}
+  const P = (D.periods || []).filter(p => !p.brk); ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].forEach((day, k) => { D.timetable[day] = D.timetable[day] || {}; P.forEach((p, i) => { D.timetable[day][p.id] = sid(i + k * 2); }); });
+  const mk = (title, s, type, due, done, extra) => ({ id:uid(), title, subjectId:s ? s.id : '', type, due, priority:type === 'test' ? 'high' : 'normal', orgId:D.orgId, done:!!done, doneAt:done ? Date.now() - done * 864e5 : null, steps:[], notes:'', created:Date.now() - 6 * 864e5, ...(extra || {}) });
+  const test = mk('Science test: cells and organisms', sc, 'test', d(5));
+  D.tasks.push(mk('Maths worksheet: fractions', ma, 'homework', d(1)), mk('Read chapter 3 of the class novel', en, 'reading', d(2)), mk('French: learn 10 food words', fr, 'homework', d(3)),
+    mk('Science lab report', sc, 'project', d(-2), 2), mk('Maths: practice decimals', ma, 'homework', d(-1), 1), mk('English: write a short poem', en, 'homework', d(-3), 3), test);
+  [['Read your notes on cells', 'read'], ['Practice questions: cells', 'test'], ['Flashcards: parts of a cell', 'cards'], ['Quiz game on organisms', 'quiz'], ['Light review of your notes', 'review']]
+    .forEach(([title, k], i) => D.tasks.push(mk(title, sc, 'reading', d(i), 0, { notes:'Revision for ' + test.title, rv:{ test:test.id, do:k, bk:null, ch:-1 } })));
+  D.xp = 640; D.xpDays = D.xpDays || {}; D.activeDays = D.activeDays || [];
+  for (let i = 9; i >= 0; i--) { const k = d(-i); if (!D.activeDays.includes(k)) D.activeDays.push(k); if (i < 7) D.xpDays[k] = [35, 60, 20, 80, 45, 55, 30][i]; }
+  D.activeDays.sort();
+  try { mathSet(); [-1, -2, -4, -5].forEach(i => D.math.days[d(i)] = { score:8, n:10 }); } catch(e) {}
+  D.focusLog = (D.focusLog || []).concat([[-1, 25], [-2, 40], [-3, 20], [-5, 30]].map(([i, m]) => ({ d:d(i), m })));
+  D.readingLog = (D.readingLog || []).concat([{ id:uid(), title:'The Secret Garden', author:'Frances Hodgson Burnett', pages:280, pagesRead:280, status:'finished', finished:d(-12), date:d(-12) }, { id:uid(), title:'Holes', author:'Louis Sachar', pages:240, pagesRead:96, status:'reading', date:d(-4) }]);
+  D.decks = (D.decks || []).concat([{ id:uid(), name:'Science: cells', subjectId:sc ? sc.id : '', cards:[['Which part controls the cell?', 'The nucleus'], ['Where is energy made in a cell?', 'The mitochondria'], ['What do plant cells have that animal cells do not?', 'A cell wall and chloroplasts'], ['What is the jelly inside a cell called?', 'Cytoplasm'], ['What does the cell membrane do?', 'It controls what goes in and out'], ['What is the smallest living unit?', 'A cell']].map(([q, a]) => ({ id:uid(), q, a, box:1, due:t })) }]);
+  D.notes = (D.notes || []).concat([{ id:uid(), title:'Cells: my notes', body:'Animal cells: nucleus, cytoplasm, cell membrane, mitochondria.\nPlant cells also have a cell wall, chloroplasts and a big vacuole.', subjectId:sc ? sc.id : '', updated:Date.now(), pinned:true }]);
+  try { const C = coD(); if (!C.list.some(c => c.cid === 'es')) C.list.push({ id:uid(), cid:'es', added:Date.now() - 5 * 864e5, paused:false, onb:{ done:true }, done:{}, units:[], stats:{}, xp:40 }); } catch(e) {}
+  D.wrap = { seen:wkRange().key, goal:{ wk:ds(wkMon(new Date())), t:'Do Daily maths on 5 days', done:false } };
+  D.demoBuilt = true; save(true);
+}
+if (MINTY_MODE === 'demo' && !D.demoBuilt) { try { demoBuild(); } catch(e) { console.warn('demo', e); } }
+
+/* ---------- v5.22 guided tour: lights up each part of Minty with a box that explains it ---------- */
+const TOUR = { i:0, steps:[] };
+function tourSteps() { return [
+  { t:'Welcome to Minty! 🌿', x:'Minty is your school buddy: homework, timetable, tests, courses, games and Rikkie the helper, all in one place. Let me show you around. It takes one minute.' },
+  { s:['#sidebar .nav-g[data-g=""]', '#bottomnav'], t:'The menu', x:'Every page of Minty is here. Home is your start page, and the bell shows your notifications.' },
+  { s:['.side-find', '#tb-search', '.topbar'], t:'Find a page', x:'Type what you want, like "test" or "maths", and Minty finds the right page for you.' },
+  { p:'dashboard', s:['.pl-dash'], t:'Today', x:'Daily maths and Plan my day. Do your daily maths to keep your 🔥 streak going.' },
+  { p:'dashboard', s:['#hub-row'], t:'Spin, quests and My week', x:'Spin the wheel once a day, finish daily quests for Minties, and open My week to see your week with Rikkie and pick a goal.' },
+  { p:'dashboard', s:['.tcd'], t:'Test countdown', x:'Your next tests. Press 📝 Before the test and Minty makes one small step for every day until the test.' },
+  { s:['.fab'], t:'Quick add', x:'Press + to add homework, a test or a note in a second.' },
+  { s:['#sidebar .nav-group[data-g="Plan"]', '#bottomnav [data-page="homework"]'], t:'Plan', x:'Homework, Plan my day, My Week, Timetable and Calendar. Add your classes once and Minty tells you what is next all day.' },
+  { s:['#sidebar .nav-group[data-g="Study"]', '#bottomnav [data-page="chat"]'], t:'Study', x:'Rikkie (ask anything), Courses (languages, sign languages, music and more), Text & Test books, Quiz Arena, Flashcards, Focus Timer and lots more.' },
+  { s:['#sidebar .nav-group[data-g="Life"]'], t:'Life', x:'Reading log, Wellbeing, Minty Meet video calls, Contacts and Minty Mail.' },
+  { s:['#sidebar .nav-group[data-g="Me"]', '#bottomnav [data-page="__more"]'], t:'Me', x:'Settings (themes, language, install Minty, guest and demo), the Minty Shop, your avatar and the Manual.' },
+  { s:['.side-tools', '.topbar'], t:'Need help?', x:'🌿 Guide reads pages aloud and explains them. The Manual has everything, and Rikkie can answer any question about Minty.' },
+  { t:'You are ready! 🎉', x:'Have fun with Minty. You can take this tour again any time: Settings → Take the tour.' },
+]; }
+function tourVis(el) { if (!el) return false; const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false; const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && r.bottom > 0 && r.top < innerHeight + 2000; }
+function tourFind(st) { for (const q of (st.s || [])) { const el = [...document.querySelectorAll(q)].find(tourVis); if (el) return el; } return null; }
+function tourStart(auto) {
+  closeModal(); if (ui.page !== 'dashboard') nav('dashboard');
+  TOUR.steps = tourSteps().filter(st => !st.s || st.p || tourFind(st)); TOUR.i = 0; TOUR.auto = !!auto;
+  if (!$('#tour')) document.body.insertAdjacentHTML('beforeend', `<div id="tour" class="tour"><div class="tour-hole" id="tour-hole"></div><div class="tour-card" id="tour-card" role="dialog" aria-live="polite"></div></div>`);
+  addEventListener('resize', tourPaint); tourPaint();
+}
+function tourEnd(done) { const t = $('#tour'); if (t) t.remove(); removeEventListener('resize', tourPaint); D.tourDone = Date.now(); save(); if (done) { try { addXP(10); } catch(e) {} toast('🎉 ' + tx('Tour done! Have fun with Minty.')); } }
+function tourGo(d) { TOUR.i += d; if (TOUR.i >= TOUR.steps.length) return tourEnd(true); if (TOUR.i < 0) TOUR.i = 0; tourPaint(); }
+function tourPaint() {
+  const st = TOUR.steps[TOUR.i]; if (!st) return;
+  if (st.p && ui.page !== st.p) nav(st.p);
+  let el = tourFind(st); const hole = $('#tour-hole'), card = $('#tour-card'), n = TOUR.steps.length;
+  if (st.s && !el) { TOUR.steps.splice(TOUR.i, 1); return TOUR.i < TOUR.steps.length ? tourPaint() : tourEnd(true); }
+  if (el) { el.scrollIntoView({ block:'nearest', behavior:'instant' }); }
+  let rk = ''; if (!el) { try { rk = `<div class="tour-rk">${rkPortrait({ vb:'20 6 160 160', bg:'#ffe7de' })}</div>`; } catch(e) {} }
+  card.innerHTML = `${rk}<div class="tour-n">${TOUR.i + 1} / ${n}</div><h3>${tx(st.t)}</h3><p>${tx(st.x)}</p>
+    <div class="row nowrap"><button class="ghost sm" onclick="tourEnd(false)">${TOUR.i === n - 1 ? tx('Close') : tx('Skip tour')}</button><span class="spacer"></span>${TOUR.i ? `<button class="ghost sm" onclick="tourGo(-1)">${tx('Back')}</button>` : ''}<button class="sm" onclick="tourGo(1)">${TOUR.i === n - 1 ? tx('Let\'s go!') : TOUR.i ? tx('Next') : tx('Show me')}</button></div>`;
+  if (!el) { hole.className = 'tour-hole none'; card.className = 'tour-card mid'; card.style.left = card.style.top = ''; return; }
+  const r = el.getBoundingClientRect(), pad = 6; hole.className = 'tour-hole';
+  Object.assign(hole.style, { left:(r.left - pad) + 'px', top:(r.top - pad) + 'px', width:(r.width + pad * 2) + 'px', height:(r.height + pad * 2) + 'px' });
+  card.className = 'tour-card'; const cw = Math.min(340, innerWidth - 24), ch = card.offsetHeight || 180;
+  let left, top;
+  if (r.right + 16 + cw < innerWidth) { left = r.right + 16; top = r.top; }
+  else if (r.bottom + 16 + ch < innerHeight) { left = r.left; top = r.bottom + 16; }
+  else if (r.top - 16 - ch > 0) { left = r.left; top = r.top - 16 - ch; }
+  else { left = (innerWidth - cw) / 2; top = Math.max(12, innerHeight - ch - 12); }
+  card.style.left = Math.max(12, Math.min(innerWidth - cw - 12, left)) + 'px'; card.style.top = Math.max(12, Math.min(innerHeight - ch - 12, top)) + 'px';
+}
+/* new people get the tour by themselves; demo visitors always get it. New people do not need the old "Minty got a big update" news. */
+if ((MINTY_NEW || MINTY_MODE) && D.seenNew !== '5.13') { D.seenNew = '5.13'; save(); }
+function tourAuto() { if (window.__tourAsked) return; window.__tourAsked = 1; if ((MINTY_NEW && !D.tourDone) || MINTY_MODE === 'demo') setTimeout(() => { if ($('#modal').classList.contains('hidden') && $('#login-overlay').classList.contains('hidden')) tourStart(true); else window.__tourAsked = 0; }, 1600); }
+{ const _d = R.dashboard; R.dashboard = function(...a) { const r = _d.apply(this, a); try { tourAuto(); } catch(e) {} return r; }; }
+/* Settings: take the tour again */
+{ const _s = R.settings; R.settings = function(...a) { const r = _s.apply(this, a); try { const g = $('#gm-card'); if (g && !$('#tour-btn')) g.querySelector('.row.mt, .row.nowrap').insertAdjacentHTML('beforeend', `<button class="ghost" id="tour-btn" onclick="tourStart()">🧭 ${tx('Take the tour')}</button>`); } catch(e) {} return r; }; }
 
 syncStartup();
 gmStartup();
